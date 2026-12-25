@@ -1,0 +1,26 @@
+(1)-(2) roots of p_k and product formula
+  n=  3  max|Im root|/(1+|root|)=0.0  max rel err sum of roots=0.0  palindromy err=1.43e-51  b_k formula err=1.52e-51
+  n=  4  max|Im root|/(1+|root|)=0.0  max rel err sum of roots=0.0  palindromy err=0.0  b_k formula err=1.35e-51
+  n=  5  max|Im root|/(1+|root|)=0.0  max rel err sum of roots=0.0  palindromy err=2.63e-51  b_k formula err=1.78e-51
+  n=  8  max|Im root|/(1+|root|)=0.0  max rel err sum of roots=2.29e-51  palindromy err=1.69e-51  b_k formula err=2.38e-51
+  n= 13  max|Im root|/(1+|root|)=0.0  max rel err sum of roots=2.08e-51  palindromy err=2.64e-51  b_k formula err=2.12e-51
+  n= 19  max|Im root|/(1+|root|)=0.0  max rel err sum of roots=1.39e-51  palindromy err=2.64e-51  b_k formula err=4.31e-51
+  n= 30  max|Im root|/(1+|root|)=0.0  max rel err sum of roots=0.0  palindromy err=2.58e-51  b_k formula err=6.1e-51
+(3)-(4) bounds and convexity at X = e^{2 y2} = 2 n^3
+  n=   3  violations=0  min_j D_j/cosh(mD)=3.095e-13  min D_1/(cosh(mD)-1)=0.6891  min rel slack in (*)=0.926
+  n=   4  violations=0  min_j D_j/cosh(mD)=2.423e-13  min D_1/(cosh(mD)-1)=0.4169  min rel slack in (*)=0.8747
+  n=   5  violations=0  min_j D_j/cosh(mD)=5.066e-15  min D_1/(cosh(mD)-1)=0.2746  min rel slack in (*)=0.8392
+  n=   8  violations=0  min_j D_j/cosh(mD)=1.195e-25  min D_1/(cosh(mD)-1)=0.1107  min rel slack in (*)=0.7798
+  n=  13  violations=0  min_j D_j/cosh(mD)=3.125e-43  min D_1/(cosh(mD)-1)=0.04259  min rel slack in (*)=0.7381
+  n=  19  violations=0  min_j D_j/cosh(mD)=3.047e-64  min D_1/(cosh(mD)-1)=0.02007  min rel slack in (*)=0.7161
+  n=  30  violations=0  min_j D_j/cosh(mD)=1.168e-102  min D_1/(cosh(mD)-1)=0.008089  min rel slack in (*)=0.6982
+  n=  60  violations=0  min_j D_j/cosh(mD)=3.435e-207  min D_1/(cosh(mD)-1)=0.00203  min rel slack in (*)=0.6825
+  n= 120  violations=0  min_j D_j/cosh(mD)=5.936e-416  min D_1/(cosh(mD)-1)=0.0005084  min rel slack in (*)=0.6746
+(5) numerical convexity threshold: smallest grid C with all D_j >= 0 at X = C n^3
+  n=  3  C_num=0.05
+  n=  5  C_num=0.02
+  n=  8  C_num=0.02
+  n= 19  C_num=0.05
+  n= 40  C_num=0.05
+  n= 80  C_num=0.07
+exit=0
