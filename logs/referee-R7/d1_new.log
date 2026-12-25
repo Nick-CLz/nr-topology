@@ -1,0 +1,20 @@
+(0) self-check of the evaluation of h_k
+    recurrence vs defining sum eq:hk (60 digits), m in {1,2,3,5,18,60,199}: max rel dev 5.13e-60
+    recurrence == defining sum in exact rational arithmetic (e^y = 2, 3/2; m in {1,2,3,7,20,45}): True
+    recurrence vs nrcore.log_h (float): max |dlog| 2.27e-13
+    self-check PASSED
+threshold in use: THR(n) = X_n  [X_n = (n-1)(3n^2-13n+16)/4 for n >= 4, X_3 = 1]
+
+(1) EXACT integer arithmetic at X = e^{2 y_2} in {THR, THR+1, 2 THR}, THR = X_n, w = e^D rational
+    1389 exact cases (n = 3..48 with 10 values of w in [1+1e-10, 1e26] and 3 values of X; n = 64, 100, 200 with w in {1+1e-6, 1.1, 2} at X = X_n): violations (some D_j < 0, or D_1 <= 0): 0
+    number of D_j (1 <= j <= n) that vanish exactly: 0;  smallest normalised D_j: 6.25e-42 at (n, X, w) = (3, Fraction(1, 1), Fraction(10000000001, 10000000000))   [elapsed 10.0s]
+
+(2) mpmath (80 digits): threshold grid and random search
+    threshold grid done: 4950 evaluations, violations so far 0   [elapsed 24.6s]
+    total evaluations 16950 (grid 4950 + random); VIOLATIONS: 0
+    smallest min_j D_j/(d_(j-1)+2d_j+d_(j+1)) / min(1,D^2): 6.25e-22 at (tag, n, X/THR(n), D, j) = ('grid', 3, '1.0', '1.0e-10', 2)
+    smallest D_1/(d_0+2d_1+d_2) / min(1,D^2):              0.216234 at ('rand', 189, '4.35973e+8', '0.9887')
+    V_0(theta) >= D_1 checked at 15625 (sample, theta) pairs: min (V_0 - D_1)/D_1 = 3.7479e-53 at (n, D, theta) = (4, '60.0', '3.14159')
+
+RESULT (threshold X_n): NO counterexample to thm:convex found
+total time 86.8s

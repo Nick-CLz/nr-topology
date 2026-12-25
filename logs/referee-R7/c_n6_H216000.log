@@ -1,0 +1,44 @@
+
+================ NR(H=216000), n = 6  ((n-1)! = 120 labelled polygon classes per norm) ================
+A1 slices |x| = rho fixed (unit-sphere form of eq:normalise), A2 free norm (original coordinates); converged: max_k|E_k|/S_k < 1e-12 in the original coordinates
+      starts          N   conv  n-gon  other  notconv  min rel(nc)  max defect  Rmin/nat  Rmax/nat    it
+   A1 gauss        1500   1496   1496      0        4    4.520e-01    5.92e-16  4.23e-04  4.07e+02    19
+   A1 unequal3      750    739    739      0       11    4.531e-01    5.35e-16  4.12e-04  4.01e+02    21
+   A1 unequal6      400    385    385      0       15    4.244e-01    5.59e-16  4.11e-04  3.96e+02    22
+   A1 cluster       400    399    399      0        1    4.531e-01    6.20e-16  4.12e-04  4.00e+02    23
+   A1 nearrep       400    400    400      0        0          nan    5.05e-16  4.11e-04  3.97e+02    29
+   A1 rep           300    251    251      0       49    2.593e-01    5.68e-16  4.26e-04  3.66e+02    34
+   A1 zero          300    240    240      0       60    2.638e-01    6.17e-16  4.22e-04  3.73e+02    33
+   A1 nearzero      400    345    345      0       55    2.638e-01    6.05e-16  4.17e-04  3.80e+02    22
+   A1 rings         400    279    279      0      121    6.124e-01    5.00e-16  4.09e-04  4.05e+02    16
+   A1 conj          400    278    278      0      122    2.526e-01    5.72e-16  4.16e-04  3.74e+02    41
+   A1 nearpoly      100    100    100      0        0          nan    4.40e-16  5.20e-04  3.98e+02     5
+   A1 subpoly       400    260    260      0      140    1.000e+00    5.56e-16  4.16e-04  4.03e+02    18
+   A2 gauss         750    750    750      0        0          nan    6.77e-16  5.45e-04  3.42e+03    19
+   A2 unequal3      375    371    371      0        4    2.638e-01    6.54e-16  8.87e-04  2.22e+04    32
+   A2 unequal6      200    191    191      0        9    4.531e-01    5.56e-16  1.58e-03  4.15e+04    42
+   A2 cluster       200    200    200      0        0          nan    5.67e-16  1.27e-03  3.54e+03    30
+   A2 nearrep       200    199    199      0        1    4.531e-01    6.61e-16  5.57e-04  3.62e+03    25
+   A2 rep           150    122    122      0       28    1.000e+00    5.61e-16  6.47e-04  3.17e+03    32
+   A2 zero          150    137    137      0       13    6.124e-01    5.12e-16  6.85e-04  5.49e+05    34
+   A2 nearzero      200    185    185      0       15    5.250e-01    5.49e-16  6.66e-04  4.07e+05    22
+   A2 rings         200    145    145      0       55    6.124e-01    5.20e-16  4.26e-04  2.25e+05    14
+   A2 conj          200    134    134      0       66    4.531e-01    5.67e-16  8.16e-04  3.03e+03    39
+   A2 nearpoly       50     50     50      0        0          nan    5.13e-16  4.84e-04  6.04e+02     5
+   A2 subpoly       200    140    140      0       60    1.000e+00    5.30e-16  5.39e-04  2.00e+04    18
+   TOTAL: starts 8625, converged 7796, regular n-gons 7796, OTHER 0; distinct labelled polygon classes reached: 120 of 120; max oscillation of f_x on the unit circle over sampled converged solutions: 2.52e-15
+   smallest relative residual among non-converged runs: 2.526e-01 (family conj); polygon defect 5.149e-01; moduli/rho_nat [0.00024547 0.00024547 0.00045232 0.00045232 0.00050597 0.00050597]
+B  28 strata (multiplicities; points pinned at 0), 200 starts each, free norm: overall min of max_k|r_k| = 0.2579 at mult (2, 1, 1, 1, 1) zeros 0; next: 0.3037 (1, 1, 1, 1, 1)/1, 0.3750 (1, 1, 1, 1)/2
+C  deflation psi = |r|_2/P on slices, 1600 runs: min psi = 0.8008, 1% quantile 0.8072, median 0.9999; ending away from polygons (defect > 1e-3): 1599, their min psi = 0.8008
+D1 scipy/MINPACK lm, square slice system, 60 starts: regular n-gon 60, other 0, not converged 0
+D2 scipy trf, raw un-normalised system, 60 starts: regular n-gon 0, zero (collapsed) 0, other 0, not converged 60
+E  mpmath (50 digits) re-polish of converged polygons: res 8.21e-62 defect 6.58e-62; res 8.48e-62 defect 1.05e-61
+   [n=6 H=216000 done, elapsed 53.8s]
+
+================ summary (generic multi-start A1+A2; strata; deflation) ================
+  n         H H/(n^3/2)  starts    conv  n-gons  other  classes  strata min  min psi  min rel(nc)   max osc
+  6    216000     2e+03    8625    7796    7796      0      120      0.2579   0.8008    2.526e-01  2.52e-15
+
+================ anomalies ================
+none: no converged solution other than regular n-gons; no stratum minimum below 1e-12; no deflated zero.
+total time 53.8s

@@ -1,0 +1,75 @@
+    n          X_c   X_c/n^3 X_c/(2n^3) e^y_c/n^1.5  first failure    j        D X_c(D->0)/n^3 X_c(D>=1e-3)/n^3 fails at y2=0  mp check
+    3                    -- convex for all y_2 >= 0 and all D on the grids (no failure found) --
+    4                    -- convex for all y_2 >= 0 and all D on the grids (no failure found) --
+    5                    -- convex for all y_2 >= 0 and all D on the grids (no failure found) --
+    6                    -- convex for all y_2 >= 0 and all D on the grids (no failure found) --
+    7                    -- convex for all y_2 >= 0 and all D on the grids (no failure found) --
+    8       5.8195   0.01137    0.00568      0.1066           D->0    2        0       0.01137          0.01137          True     ok/ok
+    9       12.274   0.01684    0.00842      0.1298           D->0    2        0       0.01684          0.01684          True     ok/ok
+   10       21.006   0.02101    0.01050      0.1449           D->0    2        0       0.02101          0.02101          True     ok/ok
+   11       32.223   0.02421    0.01210      0.1556           D->0    2        0       0.02421          0.02421          True     ok/ok
+   12       46.564   0.02695    0.01347      0.1642           D->0    2        0       0.02695          0.02695          True     ok/ok
+   13       64.023   0.02914    0.01457      0.1707           D->0    2        0       0.02914          0.02914          True     ok/ok
+   14       85.439   0.03114    0.01557      0.1765           D->0    2        0       0.03114          0.03083          True     ok/ok
+   15       110.66   0.03279    0.01639      0.1811           D->0    2        0       0.03279          0.03246          True     ok/ok
+   16       139.12   0.03397    0.01698      0.1843           D->0    2        0       0.03397          0.03397          True     ok/ok
+   17       173.17   0.03525    0.01762      0.1877           D->0    2        0       0.03525          0.03525          True     ok/ok
+   18       213.41   0.03659    0.01830      0.1913           D->0    2        0       0.03659          0.03659          True     ok/ok
+   19       257.83   0.03759    0.01879      0.1939           D->0    2        0       0.03759          0.03759          True     ok/ok
+   20        308.4   0.03855    0.01927      0.1963           D->0    2        0       0.03855          0.03817          True     ok/ok
+   21       361.62   0.03905    0.01952      0.1976           D->0    2        0       0.03905          0.03905          True     ok/ok
+   22       424.03   0.03982    0.01991      0.1996           D->0    2        0       0.03982          0.03982          True     ok/ok
+   23       492.28   0.04046    0.02023      0.2011           D->0    2        0       0.04046          0.04046          True     ok/ok
+   24       571.53   0.04134    0.02067      0.2033           D->0    2        0       0.04134          0.04134          True     ok/ok
+   30       1193.5   0.04420    0.02210      0.2102           D->0    2        0       0.04420          0.04420          True     ok/ok
+   40         3011   0.04705    0.02352      0.2169           D->0    2        0       0.04705          0.04705          True     ok/ok
+   50       6042.3   0.04834    0.02417      0.2199           D->0    2        0       0.04834          0.04834          True     ok/ok
+   60        10761   0.04982    0.02491      0.2232           D->0    2        0       0.04982          0.04982          True     ok/ok
+   70        17349   0.05058    0.02529      0.2249           D->0    2        0       0.05058          0.05058          True     ok/ok
+   80        26088   0.05095    0.02548      0.2257           D->0    2        0       0.05095          0.05095          True     ok/ok
+   90        37699   0.05171    0.02586      0.2274           D->0    2        0       0.05171          0.05171          True     ok/ok
+  100        51834   0.05183    0.02592      0.2277           D->0    2        0       0.05183          0.05183          True     ok/ok
+  110        69865   0.05249    0.02625      0.2291           D->0    2        0       0.05249          0.05197          True     ok/ok
+  120        90493   0.05237    0.02618      0.2288           D->0    2        0       0.05237          0.05237          True     ok/ok
+  130   1.1605e+05   0.05282    0.02641      0.2298           D->0    2        0       0.05282          0.05230          True     ok/ok
+  140   1.4445e+05   0.05264    0.02632      0.2294           D->0    2        0       0.05264          0.05264          True     ok/ok
+  150    1.798e+05   0.05327    0.02664      0.2308           D->0    2        0       0.05327          0.05275          True     ok/ok
+  160   2.1722e+05   0.05303    0.02652      0.2303           D->0    2        0       0.05303          0.05303          True     ok/ok
+  170   2.6242e+05   0.05341    0.02671      0.2311           D->0    2        0       0.05341          0.05289          True     ok/ok
+  180   3.1079e+05   0.05329    0.02665      0.2308           D->0    2        0       0.05329          0.05329          True     ok/ok
+  190   3.6807e+05   0.05366    0.02683      0.2317           D->0    2        0       0.05366          0.05313          True     ok/ok
+  200   4.2732e+05   0.05341    0.02671      0.2311           D->0    2        0       0.05341          0.05341          True     ok/ok
+  300   1.4676e+06   0.05435    0.02718      0.2331           D->0    2        0       0.05435          0.05382          True          
+  607   1.2219e+07   0.05464    0.02732      0.2337           D->0    2        0       0.05464          0.05251          True          
+ 1200   9.4898e+07   0.05492    0.02746      0.2343           D->0    2        0       0.05492          0.04778          True          
+
+[elapsed 115.8s]
+n with NO failure of convexity anywhere (all y_2 >= 0, all D sampled): [3, 4, 5, 6, 7]
+n with a failure: 8..1200 (196 values).  X_c/n^3: min 0.01137 (n=8), max 0.05492 (n=1200);  X_c/(2 n^3) = threshold of thm:convex is larger than needed by a factor between 36.4 and 176.0
+for n >= 50: X_c/n^3 in [0.04834, 0.05492]; e^(y_c)/n^(3/2) in [0.2199, 0.2343]
+n for which X_c/n^3 is NOT in (0.01, 0.1) [claim of rem:sharpconvex for 3 <= n <= 1200]: []  (plus the n without any failure)
+n for which e^(y_c)/n^(3/2) is NOT in [0.11, 0.32] [Section 8, 'Convexity threshold']: [(8, 0.1066)]
+type of the first failure (largest failing X): {'D->0': 196};  failing set contiguous down to y_2 = 0 for 196 of 196 n;  fails already at y_2 = 0 for 196 n
+mpmath confirmation (40 digits) of the bracket [X_c, 1.01 X_c] for n <= 200: failures of the check: []
+
+corner y_2 = 0, D -> 0 (exact rational arithmetic): L_k = kappa_k D^2/2 + O(D^4), kappa_k = h_k''(0)/h_k(0),
+   D_j = (D^4/8) Q_n(j) + O(D^6) for 2 <= j <= m-1,  Q_n(j) = c_{j-1} kappa_{j-1}^2 - 2 c_j kappa_j^2 + c_{j+1} kappa_{j+1}^2
+   n= 4: min_j Q_n(j) =    0.92000 at j=2   (exact: 23/25)
+   n= 5: min_j Q_n(j) =    0.54694 at j=2   (exact: 134/245)
+   n= 6: min_j Q_n(j) =    0.24691 at j=2   (exact: 20/81)
+   n= 7: min_j Q_n(j) =    0.03070 at j=2   (exact: 26/847)
+   n= 8: min_j Q_n(j) =   -0.12722 at j=2   (exact: -43/338)
+   n= 9: min_j Q_n(j) =   -0.24593 at j=2   (exact: -166/675)
+   n=10: min_j Q_n(j) =   -0.33772 at j=2   (exact: -488/1445)
+   n=11: min_j Q_n(j) =   -0.41048 at j=2   (exact: -1630/3971)
+   n=12: min_j Q_n(j) =   -0.46939 at j=2   (exact: -23/49)
+   kappa_k == (m^2-k^2)/(2m-1) exactly for all n <= 40: True;  smallest n with some Q_n(j) < 0: 8
+
+mpmath (60 digits) scan for the n without failure: y_2 in {0} + 97 values in [1e-8, 39.8], D: 60 values in [1e-10, 63]
+   n=3: 5880 pairs, negative second differences: 0; min over pairs of min_j mu_j / [min(1,D^2) min(1,(2 y_2+D)^2)] = 0.045605 at (y_2, D, j) = ('0.0', '1.0', 2)
+   n=4: 5880 pairs, negative second differences: 0; min over pairs of min_j mu_j / [min(1,D^2) min(1,(2 y_2+D)^2)] = 0.045605 at (y_2, D, j) = ('0.0', '1.0', 3)
+   n=5: 5880 pairs, negative second differences: 0; min over pairs of min_j mu_j / [min(1,D^2) min(1,(2 y_2+D)^2)] = 0.028486 at (y_2, D, j) = ('0.0', '1.0e-10', 2)
+   n=6: 5880 pairs, negative second differences: 0; min over pairs of min_j mu_j / [min(1,D^2) min(1,(2 y_2+D)^2)] = 0.011574 at (y_2, D, j) = ('0.0', '1.585e-10', 2)
+   n=7: 5880 pairs, negative second differences: 0; min over pairs of min_j mu_j / [min(1,D^2) min(1,(2 y_2+D)^2)] = 0.001343 at (y_2, D, j) = ('0.0', '1.585e-10', 2)
+by-product (float): eq:beta of lem:zeros, 2 s_1/X - 2 s_1^2/X^2 <= beta_k <= 2 s_1/X, all k, all grid X, all n: max relative violation 1.90e-15 (<= ~1e-12 means none)
+total time 119.7s

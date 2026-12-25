@@ -1,4 +1,4 @@
-# STATUS — handoff note (written 2026-12-25, before the move to a cloud session)
+# STATUS — handoff note (last updated 2026-12-26, before the move to a cloud session)
 
 This file is the single source of truth for "where are we". Update it whenever the state changes.
 
@@ -53,6 +53,7 @@ means: complete written proof by the coordinator + numerical sanity checks; inde
 | 18 | Sharpness of the exponent 3 for the convexity method: for fixed C < 1/18 and large n the sequence (d_k) is not convex at e^{2y_2} = Cn³, small D (index j = 2) | `rem:sharpconvex` | PROVED-IN-DRAFT (short asymptotic argument; checked at 60 digits for n = 100, 300) |
 | 19 | (a) For 3 ≤ n ≤ 7 the sequence (d_k) is convex for ALL y_1 > y_2 ≥ 0, hence PC(n) and NR(n,H) for all H ≥ 0, n ≤ 7, by the convexity lemma alone (these n are already covered by the announced results of the two preprints). (b) For 8 ≤ n ≤ 20 it is convex for e^{2y_2} ≥ ⌈n³/16⌉ | `prop:small`, `rem:small` | MACHINE-CHECKED (exact integer arithmetic: all coefficients of the numerators N_j(X_0+a, 1+b) are ≥ 0; found by referee R4, script `code/certify_convexity.py`, logs `logs/certify_convexity_*.log`); n = 3, 4 also PROVED by hand |
 | 20 | NR(3,H) for all H ≥ 0 follows from `thm:B` alone (for n = 3 the system is S_{H+1}) | end of `sec:degree` | PROVED-IN-DRAFT (known case; no pair criterion needed) |
+| 21 | No non-polygonal solution found by random search: S_∞ and S_α for n = 3..7; the shifted system for n = 3..6 at 45 values of H | `logs/referee-R7/README.md` | NUMERICAL EVIDENCE (about 970,000 starts in all, 0 non-polygonal solutions; scripts of the interrupted referee R7, not reviewed) |
 
 **The conjecture itself is NOT proved.** What is new and unconditional: items 4, 5, 6, 9, 12, 13, 14, 15.
 
@@ -63,7 +64,9 @@ means: complete written proof by the coordinator + numerical sanity checks; inde
   limit, then two restarts of the local session). Their reasoning is lost; the commands they ran and the outputs
   are in `logs/interrupted-round1/<seed>.txt`, their scripts in `code/attempts/` (UNVERIFIED, not reviewed).
 - So far: 0 completed attempts by sub-agents; the results in section 3 are the coordinator's own work.
-- Referee pass on the paper: 9 referees (`workflows/referee-paper.js`), see section 5.
+- Referee pass on the paper: 9 referees (`workflows/referee-paper.js`), see section 5. Eight reports are complete
+  (`referee/R1…R6, R8, R9`); R7 was interrupted (logs saved). The second pass is prepared but NOT yet run:
+  `workflows/referee-second-pass.js` (8 referees S1–S8 + a verifier for every serious finding).
 
 ## 5. Referee pass on the paper (2026-12-25)
 
@@ -78,7 +81,7 @@ to check numerically; reports in `referee/R*.md`, their scripts in `code/referee
 | R4 | Section 8 (convexity regime, H ≥ n³/2 as it then was, annulus) | correct with minor fixes | 8; one false *numerical* remark; supplied exact certificates (now `prop:small`) |
 | R5 | Section 9 (index, structure) | correct with minor fixes | 9; two inequivalent uses of "degenerate"; "born and die" over-stated |
 | R6 | Abstract, introduction, Section 10 (evidence) | correct with minor fixes | 11; three false sentences about non-convexity, dropped hypotheses in the abstract |
-| R7 | Counterexample hunter (numerical falsification of the theorems) | NOT YET REPORTED when this file was last updated — check `referee/R7-*.md` | — |
+| R7 | Counterexample hunter (numerical falsification of the theorems) | INTERRUPTED before writing a report (usage limit). Its raw logs were saved by the coordinator in `logs/referee-R7/` (see the README there): no counterexample to `thm:A`, `thm:B`, `thm:explicitH`, or to `thm:convex` at the new threshold | — (to be repeated by hunter S7 of the second pass) |
 | R8 | Second, independent reading of the topological part | no fatal error, no gap | 8, exposition |
 | R9 | Independent re-derivation of the explicit theorem | correct with minor fixes | 5; found that Step 2 of the first proof (convexity of u_k alone) was stated more strongly than true although the chain closed; supplied a shorter proof with the better threshold X_n < (3/4)n³ — now the proof in the paper |
 
@@ -147,15 +150,19 @@ Keep these as leads, not facts.
 
 ## 7. Next steps, in order
 
-1. DONE (first pass): referee findings applied, see section 5. Remaining: second referee pass on the rewritten
-   parts; compile the paper.
+1. DONE (first pass): referee findings applied, see section 5. NEXT: run the second referee pass,
+   `workflows/referee-second-pass.js` with args `{root: <absolute path of the clone>}` (if no workflow tool is
+   available, give each of its eight briefs to a sub-agent in parallel, then a verifier for every fatal/gap
+   finding); apply what survives verification; commit and push. Then compile the paper (item 5).
 2. Re-run round 1: both `workflows/round1-*.js` (pass `{root: <absolute path of the clone>}` as args). Twelve seeds
    will find a digest of their interrupted run. Each attempt is followed by a referee; then a frontier synthesis
    (`notes/FRONTIER-R1A.md`, `notes/FRONTIER-R1B.md`).
 3. Design rounds 2 and 3 from the frontier (about 64 more attempts) aimed at the crux, item 16: PC(n) in the range
-   e^{2y_2} < 2n³ for all n; or, on the topological side, a direct exclusion of degenerate non-polygon solutions
+   e^{2y_2} < X_n (true convexity threshold ≈ n³/18) for n ≥ 8; or, on the topological side, a direct exclusion of degenerate non-polygon solutions
    (item 15: first those with a repeated point, which are always critical), or an effective version of item 9 that
-   beats n³/2. Cheap side target: prove convexity of (d_k) for n = 5, 6, 7 (item 19).
+   beats (3/16)n³. Side targets: extend the exact certificates of item 19 beyond n = 20 and below ⌈n³/16⌉; a
+   certificate-style or interval-arithmetic proof of PC(n) for n = 8, 9, … (where convexity fails near the diagonal
+   for e^{2y_2} < C_n* n³, so a second mechanism is needed there).
 4. Adversarially verify anything new before it enters the paper; keep the labels honest.
 5. Build a readable version of the paper (PDF if a LaTeX toolchain may be installed — ask the owner first on their
    own machine; otherwise an HTML rendering), verify the bibliographic entries marked "to be verified".
@@ -166,8 +173,9 @@ Keep these as leads, not facts.
 
 - `paper/main.tex` — the paper (amsart). Author block intentionally empty.
 - `code/nrcore.py` (trusted numerics, tests in `code/test_core.py`), `code/scout_*.py` (experiments quoted in the
-  paper), `code/check_explicit.py` (50-digit check of `thm:convex`), `code/attempts/` (sub-agent scripts,
+  paper), `code/check_convex.py` (50-digit check of the current proof of `thm:convex`), `code/check_explicit.py` (the same for
+  the first proof), `code/certify_convexity.py` (exact certificates for `prop:small`), `code/attempts/` (sub-agent scripts,
   unverified), `code/referee/` (referee scripts).
 - `notes/BRIEF.md` — the brief every sub-agent reads. `notes/STATUS.md` — this file.
-- `logs/` — outputs; `logs/interrupted-round1/` digests. `referee/` — referee reports. `attempts/` — attempt reports.
+- `logs/` — outputs; `logs/interrupted-round1/` digests; `logs/referee-R7/` raw logs of the interrupted hunter. `referee/` — referee reports. `attempts/` — attempt reports.
 - `reference/` — documents of the earlier project. `workflows/` — orchestration scripts.

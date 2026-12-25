@@ -1,0 +1,12 @@
+[PASS] T1 eq:fk vs quadrature of the integral (float, error relative to f_0)  max dev 5.10e-16
+[PASS] T1 eq:fk vs nrcore.log_f_direct  max |dlog| 2.84e-14
+[PASS] T1 eq:fk vs quadrature (mpmath, 100 digits, relative to f_k)  max rel dev 1.73e-73
+[PASS] T2 lem:fourier: definition (FFT of f_x) vs E_k from eq:fk (float, relative to mean of f_x)  max dev 8.05e-16
+[PASS] T2 lem:fourier (mpmath, 100 digits, relative to S_k)  max rel dev 1.82e-77
+[PASS] T3 family eq:Ffamily specialisations and G-chart  max rel dev 2.22e-15
+[PASS] T4 analytic Jacobians vs central differences  max rel dev 3.18e-10
+[PASS] T5 polygons are zeros (rel. residual)  max 2.12e-15
+[PASS] T5 classifier and LM from perturbed polygons  
+[PASS] T6 mpmath polisher (50 digits)  Sinf3: res 5.83e-62, defect 9.82e-62, it 7; Salpha5: res 8.86e-62, defect 9.74e-62, it 7; NR4: res 2.3e-62, defect 2.18e-62, it 7; NR6: res 8.57e-62, defect 1.09e-61, it 7; family5: res 1.23e-61, defect 9.7e-62, it 7
+time 0.9s
+ALL SELF-TESTS PASSED

@@ -1,0 +1,37 @@
+
+================ S_inf, n = 4  ((n-1)! = 6 labelled polygon classes) ================
+A  generic multi-start (LM on relative residual + |a|=1; converged: max_k|r_k| < 1e-12)
+   starts          N   conv  n-gon  other  notconv  min rel(notconv)  max defect(n-gon) median it
+   gauss        6000   6000   6000      0        0               nan           4.44e-16        18
+   unequal3     3000   3000   3000      0        0               nan           4.44e-16        29
+   unequal6     2000   1994   1994      0        6         4.288e-01           4.44e-16        43
+   cluster      2000   2000   2000      0        0               nan           4.44e-16        27
+   nearrep      2000   2000   2000      0        0               nan           3.33e-16        29
+   rep          2000   1342   1342      0      658         4.183e-01           3.33e-16        31
+   zero         2000      0      0      0     2000         4.288e-01                nan        45
+   nearzero     2000   1125   1125      0      875         4.288e-01           4.44e-16        45
+   rings        2000   1504   1504      0      496         1.000e+00           4.44e-16        10
+   conj         2000   1208   1208      0      792         4.183e-01           4.44e-16        20
+   nearpoly      500    500    500      0        0               nan           2.29e-16         4
+   subpoly      2000   1491   1491      0      509         1.000e+00           4.44e-16        17
+   TOTAL n=4: starts 27500, converged 22164, regular n-gons 22164, OTHER 0; distinct labelled polygon classes reached: 6 of 6
+   smallest relative residual among non-converged runs: 4.183e-01 (start family conj); its polygon defect 5.441e-01, moduli [0.45898018 0.45898019 0.53790072 0.53790072]
+B  strata with repeated points / points at 0 (min over starts of max_k|r_k|; thm:A: must stay > 0)
+   10 strata, 600 starts each. Smallest minima (multiplicities; number of points at 0):
+      min max_k|r_k| = 0.4183   mult (2, 1, 1)  zeros 0
+      min max_k|r_k| = 0.4288   mult (1, 1, 1)  zeros 1
+      min max_k|r_k| = 0.7982   mult (2, 2)  zeros 0
+      min max_k|r_k| = 0.7982   mult (1, 1)  zeros 2
+      min max_k|r_k| = 0.8002   mult (2, 1)  zeros 1
+      min max_k|r_k| = 0.8033   mult (3, 1)  zeros 0
+   overall minimum over all strata: 0.4183 at ((2, 1, 1), 0)
+C  deflated minimisation of psi = |r|_2 / P (P = power-sum distance from the regular n-gons)
+   6000 runs: min psi = 0.8791, 1% quantile 0.8791, median 0.8951; runs ending away from the polygons (defect > 1e-3): 6000, their min psi = 0.8791
+D1 scipy/MINPACK lm on the square system (relative residuals, |a|=1, phase gauge), 300 starts: regular n-gon 300, other 0, not converged 0
+D2 scipy trf on the raw un-normalised system, 300 starts with |a|=1: regular n-gon 1, zero (collapsed to |a|<1e-2 with relative residual >= 1e-12) 204, other 0, not converged 95
+E  mpmath (50 digits) re-polish of converged polygons: res 9.72e-62 defect 1.56e-61; res 2.75e-62 defect 4.01e-62; res 2.35e-61 defect 5.5e-62
+   [n=4 done, elapsed 10.4s]
+
+================ anomalies ================
+none: no converged solution other than regular n-gons; no stratum minimum below 1e-12.
+total time 10.4s
