@@ -35,21 +35,24 @@ means: complete written proof by the coordinator + numerical sanity checks; inde
 |---|-----------|-------|--------|
 | 1 | Reduction of every shift to H = 0: f_k(r) = r^m h_k(Y_H(r)), cosh Y_H = (H+1+r²)/(2r), 1-Lipschitz in log r | `lem:reduction` | PROVED-IN-DRAFT, float-checked to 4.5e-13 |
 | 2 | Pair criterion for general radial systems (multiset form) | `prop:criterion` | PROVED-IN-DRAFT |
-| 3 | Convex coefficients ⇒ cosine sum ≥ D_1 | `lem:convex` | classical, proved |
-| 4 | Rigidity at infinity (S_∞), all n ≥ 2 | `thm:A` | PROVED-IN-DRAFT; 50-digit checks n ≤ 2000 |
+| 3 | Convex coefficients ⇒ cosine sum ≥ Δ_1 (second differences are written Δ_j in the paper since the referee pass) | `lem:convex` | classical, proved |
+| 4 | Rigidity at infinity (S_∞), all n ≥ 2; the kernel inequality V_∞ ≥ Δ_1 > 0 is now a separate lemma | `lem:Vinf`, `thm:A` | PROVED-IN-DRAFT; 50-digit checks n ≤ 2000 |
 | 5 | Rigidity of the large-shift limit (S_α), all n | `thm:B` | PROVED-IN-DRAFT |
-| 6 | Transfer: PC(n) ⇒ NR(n,H) for all H ≥ 0 | `thm:transfer` | PROVED-IN-DRAFT |
+| 6 | Transfer: PC(n) ⇒ NR(n,H) for all H ≥ 0; for H > 0 the non-strict inequality V_0 ≥ 0 on R,S ≥ √(H+1)+√H suffices | `thm:transfer`, `rem:nonstrict` | PROVED-IN-DRAFT |
 | 7 | NR(n,H) for 3 ≤ n ≤ 606, all H ≥ 0 | `cor:606` | CONDITIONAL on Khandhawit's unrefereed certificate |
 | 8 | Nondegeneracy of polygons for general profiles; local uniqueness with parameters | `lem:nondeg`, `lem:local` | PROVED-IN-DRAFT |
-| 9 | Compactness: H ≤ H_n, c_n√(1+H) ≤ ‖x‖ ≤ C_n√(1+H) for non-polygon solutions (non-effective) | `thm:compact` | PROVED-IN-DRAFT |
+| 9 | Compactness: H ≤ H_n, c_n√(1+H) ≤ ‖x‖ ≤ C_n√(1+H) for non-polygon solutions (non-effective). Since the referee pass it is written with ONE polynomial family Φ_k(a;ε,s) on the square (ε,s) ∈ [0,1]², s = δ/(1+δ) | `eq:Phifamily`, `eq:PhiF`, `thm:compact` | PROVED-IN-DRAFT |
 | 10 | Zeros of p_k (Jacobi), product formula for h_k'/h_k | `lem:zeros` | PROVED-IN-DRAFT; 50-digit checks |
-| 11 | Convexity regime: e^{2y_2} ≥ 2n³ ⇒ V_0 ≥ D_1 > 0 | `thm:convex` | PROVED-IN-DRAFT; 50-digit checks n ≤ 120 (`logs/check_explicit.log`) |
-| 12 | **NR(n,H) for all H ≥ n³/2, every n ≥ 3 (unconditional)** | `thm:explicitH` | PROVED-IN-DRAFT |
-| 13 | At H = 0 a counterexample has a point in (2n³)^{-1/2} < \|x\| < (2n³)^{1/2} | `cor:annulus` | PROVED-IN-DRAFT |
-| 14 | Index theorem: Euler number (n−1)!, polygons have index +1, non-polygon index 0 | `thm:index` | PROVED-IN-DRAFT |
-| 15 | Structure theorem; NR for all H ⇔ no degenerate non-polygon solution | `thm:structure` | PROVED-IN-DRAFT |
+| 11 | Convexity regime: e^{2y_2} ≥ X_n := (n−1)(3n²−13n+16)/4 (< (3/4)n³; no condition for n = 3) ⇒ V_0 ≥ Δ_1 > 0. Proof replaced after the referee pass by the shorter additive argument found by referee R9 (comparison with the sequence at infinity); the first proof (threshold 2n³) was verified by R4 and R9 and is in the git history | `thm:convex`, `eq:Xn` | PROVED-IN-DRAFT; re-derived line by line by the coordinator; every displayed inequality checked at 50 digits on 403 triples (n ≤ 120), rational facts exactly for n ≤ 2000 (`code/check_convex.py`, `logs/check_convex.log`). The NEW written proof has not yet been read by an independent referee |
+| 12 | **NR(n,H) for all H ≥ (3/16)n³ (precisely: (√(H+1)+√H)² ≥ X_n), every n ≥ 3 (unconditional)** | `thm:explicitH` | PROVED-IN-DRAFT |
+| 13 | At H = 0 a counterexample has a point in X_n^{-1/2} < \|x\| < X_n^{1/2}, inside ((3/4)n³)^{∓1/2} | `cor:annulus` | PROVED-IN-DRAFT |
+| 14 | Index theorem: Euler number (n−1)!, polygons have index +1, non-polygon index 0 — also within every connected family of non-polygon solutions (part (iv), added after the referee pass) | `thm:index`, `lem:rank` | PROVED-IN-DRAFT; part (iv) and `lem:rank` not yet refereed in their written form |
+| 15 | Structure theorem; NR for all H (strong form, repeated points allowed) ⇔ no *critical* non-polygon solution (d_xE not onto). Every solution with a repeated point is critical. Component-wise version of (iii) | `thm:structure`, `rem:collisions` | PROVED-IN-DRAFT; the component-wise form not yet refereed |
 | 16 | PC(n): V_0 > 0 for all n (Khandhawit's open question) | `eq:PCform` | **OPEN — the crux.** NUMERICAL EVIDENCE only (n ≤ 608, float grids) |
 | 17 | Ω = V_0 − F_n > 0, inf Ω/(cosh mD − 1) = T_n/(n−1)² ≈ 3/(2n) | `conj:Omega`, `eq:Tn` | CONJECTURED; proved only in the limit at infinity; NUMERICAL EVIDENCE n ∈ {4,19,100,607} |
+| 18 | Sharpness of the exponent 3 for the convexity method: for fixed C < 1/18 and large n the sequence (d_k) is not convex at e^{2y_2} = Cn³, small D (index j = 2) | `rem:sharpconvex` | PROVED-IN-DRAFT (short asymptotic argument; checked at 60 digits for n = 100, 300) |
+| 19 | (a) For 3 ≤ n ≤ 7 the sequence (d_k) is convex for ALL y_1 > y_2 ≥ 0, hence PC(n) and NR(n,H) for all H ≥ 0, n ≤ 7, by the convexity lemma alone (these n are already covered by the announced results of the two preprints). (b) For 8 ≤ n ≤ 20 it is convex for e^{2y_2} ≥ ⌈n³/16⌉ | `prop:small`, `rem:small` | MACHINE-CHECKED (exact integer arithmetic: all coefficients of the numerators N_j(X_0+a, 1+b) are ≥ 0; found by referee R4, script `code/certify_convexity.py`, logs `logs/certify_convexity_*.log`); n = 3, 4 also PROVED by hand |
+| 20 | NR(3,H) for all H ≥ 0 follows from `thm:B` alone (for n = 3 the system is S_{H+1}) | end of `sec:degree` | PROVED-IN-DRAFT (known case; no pair criterion needed) |
 
 **The conjecture itself is NOT proved.** What is new and unconditional: items 4, 5, 6, 9, 12, 13, 14, 15.
 
@@ -64,7 +67,48 @@ means: complete written proof by the coordinator + numerical sanity checks; inde
 
 ## 5. Referee pass on the paper (2026-12-25)
 
-(To be filled in when the reports arrive: verdict per referee, issues found, what was fixed in `paper/main.tex`.)
+Nine independent adversarial referees (`workflows/referee-paper.js`), each told to try to break the proofs and
+to check numerically; reports in `referee/R*.md`, their scripts in `code/referee/`.
+
+| Referee | Part | Verdict | Issues |
+|---|---|---|---|
+| R1 | Sections 2–4 (Fourier form, pair criterion, convex-coefficient lemma) | correct with minor fixes | 7, all wording/notation |
+| R2 | Sections 5–6 (two limits, transfer) | correct with minor fixes | 9, all wording/attribution |
+| R3 | Section 7 (nondegeneracy, compactness) | correct with minor fixes | 5, wording |
+| R4 | Section 8 (convexity regime, H ≥ n³/2 as it then was, annulus) | correct with minor fixes | 8; one false *numerical* remark; supplied exact certificates (now `prop:small`) |
+| R5 | Section 9 (index, structure) | correct with minor fixes | 9; two inequivalent uses of "degenerate"; "born and die" over-stated |
+| R6 | Abstract, introduction, Section 10 (evidence) | correct with minor fixes | 11; three false sentences about non-convexity, dropped hypotheses in the abstract |
+| R7 | Counterexample hunter (numerical falsification of the theorems) | NOT YET REPORTED when this file was last updated — check `referee/R7-*.md` | — |
+| R8 | Second, independent reading of the topological part | no fatal error, no gap | 8, exposition |
+| R9 | Independent re-derivation of the explicit theorem | correct with minor fixes | 5; found that Step 2 of the first proof (convexity of u_k alone) was stated more strongly than true although the chain closed; supplied a shorter proof with the better threshold X_n < (3/4)n³ — now the proof in the paper |
+
+**No referee found an error or a gap in any theorem, lemma or corollary.** What was wrong and has been corrected
+in `paper/main.tex`:
+- False as written (numerical statements, not theorems): "the coefficient sequence is not convex below the
+  threshold" for 3 ≤ n ≤ 1200 — in fact no non-convex pair exists for n ≤ 7, and for n ≥ 8 the threshold is
+  C_n* n³ with C_n* from 0.011 (n = 8) to 0.055 (n = 1200), limit 1/18 (now proved as a statement about the method);
+  "coincide to the displayed precision" at n = 607 (relative difference 1.2e-3); a grid described as 57 points
+  (it is 56); the 50-digit check described as "every inequality" (it covers the inequalities listed now).
+- Dropped hypotheses restored in the abstract and introduction: unit-circle normalisation, x ≠ 0, the strong
+  (repeated points allowed) form, "non-effective".
+- Missing small steps added: symmetry of V in (r,s); the case s = 1/r after Definition PC; δ_0 > 0; range of k in
+  `lem:zeros`; complex λ and the explicit neighbourhood W in `lem:local`; the proof that consecutive translates of
+  F_n have no common zero; the two-line proof of Fejér's extremal property; conventions for the bundles O(k); a
+  definition of the index of a compact open set of zeros.
+- Restructured: `lem:Vinf` split out of `thm:A`; Section 7.2 and Section 9 rewritten with the single polynomial
+  family Φ on [0,1]² (suggested by R8; identity `eq:PhiF` checked exactly for n = 3..9); "degenerate" split into
+  "critical" (d_xE not onto) and "degenerate zero of σ_μ", related by the new `lem:rank`; `thm:structure` (iii) made
+  component-wise; `thm:index` (iv) added; remark that solutions with a repeated point are always critical.
+- Statements about the two preprints softened ("announced", "we have not verified").
+- Notation: second differences Δ_j (were D_j); families 𝓕_k, Φ_k; exceptional sets 𝒩, 𝒯_n; bundles 𝒪(k);
+  number-set macros renamed \CC, \RR, \ZZ (a clash with the hyperlink package was possible).
+
+Added after the reports: the proof of `thm:convex` was replaced by R9's additive proof (threshold X_n < (3/4)n³,
+so `thm:explicitH` now reads H ≥ (3/16)n³), and `prop:small` / `rem:small` were added from R4's certificates.
+
+Still to do after this pass: (a) a second, smaller referee pass on the parts rewritten above (they changed after
+the reports), including the new proof of `thm:convex` and `prop:small`; (b) the paper has NEVER been compiled — no LaTeX on the machine where it was written; only static
+checks (labels, references, environments, braces, known commands) were run.
 
 ## 6. Unproved analysis of PC(n) (coordinator's notes; heuristic, some of it reconstructed from memory)
 
@@ -73,7 +117,7 @@ Keep these as leads, not facts.
   β_k = Σ_i 2a_{k,i}/(a_{k,i} + e^{2y}); b_k = h_k'/h_k.
 - Riccati: b_k' = −b_k² + 2m coth(y) b_k − (m² − k²); large m: b_k ≈ m coth y − √(k² + m² csch² y) (concave in k,
   flat at k = 0). This is why the coefficient sequence stops being convex for e^{2y} ≪ n³.
-- Three positivity mechanisms: (a) convexity for e^{2y_2} ≥ 2n³ (proved); (b) "boost" cosh(mD) − cosh(L_0) > 0 from
+- Three positivity mechanisms: (a) convexity for e^{2y_2} ≥ X_n < (3/4)n³ (proved; true threshold ≈ n³/18 for large n); (b) "boost" cosh(mD) − cosh(L_0) > 0 from
   the weights r^{2m} (dominates when the separation is large compared with the radii: roughly mD e^{−y} ≳ log n);
   (c) the Fejér term near the diagonal away from Fejér zeros. Gap regime where none suffices:
   roughly n^{2/3} ≲ e^{y} ≲ n^{3/2}, close to the diagonal, near Fejér zeros.
@@ -103,13 +147,15 @@ Keep these as leads, not facts.
 
 ## 7. Next steps, in order
 
-1. Apply the referee findings to `paper/main.tex`; record what changed in section 5.
+1. DONE (first pass): referee findings applied, see section 5. Remaining: second referee pass on the rewritten
+   parts; compile the paper.
 2. Re-run round 1: both `workflows/round1-*.js` (pass `{root: <absolute path of the clone>}` as args). Twelve seeds
    will find a digest of their interrupted run. Each attempt is followed by a referee; then a frontier synthesis
    (`notes/FRONTIER-R1A.md`, `notes/FRONTIER-R1B.md`).
 3. Design rounds 2 and 3 from the frontier (about 64 more attempts) aimed at the crux, item 16: PC(n) in the range
    e^{2y_2} < 2n³ for all n; or, on the topological side, a direct exclusion of degenerate non-polygon solutions
-   (item 15), or an effective version of item 9 that beats n³/2.
+   (item 15: first those with a repeated point, which are always critical), or an effective version of item 9 that
+   beats n³/2. Cheap side target: prove convexity of (d_k) for n = 5, 6, 7 (item 19).
 4. Adversarially verify anything new before it enters the paper; keep the labels honest.
 5. Build a readable version of the paper (PDF if a LaTeX toolchain may be installed — ask the owner first on their
    own machine; otherwise an HTML rendering), verify the bibliographic entries marked "to be verified".

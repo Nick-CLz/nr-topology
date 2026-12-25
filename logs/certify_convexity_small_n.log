@@ -1,0 +1,45 @@
+  n=3: cross-checks at 6 random rational points: (C1) N_j/Den_j vs direct exact D_j: 0 mismatches; (C2) exact D_j vs mpmath from eq:hk: 0 mismatches
+  n=3 j=1: 15 coefficients of N_j(1+a, 1+b), negative ones: 0; lowest power of b: 2; Den_j coefficients all >= 0: True; some pure power of b has a positive coefficient (D_1 > 0 for D > 0): True
+  n=3 j=2: 6 coefficients of N_j(1+a, 1+b), negative ones: 0; lowest power of b: 2; Den_j coefficients all >= 0: True
+n=3: CERTIFIED: D_j >= 0 for all j and D_1 > 0, for ALL y_1 > y_2 >= 0   [0 s]
+  n=4: cross-checks at 6 random rational points: (C1) N_j/Den_j vs direct exact D_j: 0 mismatches; (C2) exact D_j vs mpmath from eq:hk: 0 mismatches
+  n=4 j=1: 77 coefficients of N_j(1+a, 1+b), negative ones: 0; lowest power of b: 2; Den_j coefficients all >= 0: True; some pure power of b has a positive coefficient (D_1 > 0 for D > 0): True
+  n=4 j=2: 60 coefficients of N_j(1+a, 1+b), negative ones: 0; lowest power of b: 2; Den_j coefficients all >= 0: True
+  n=4 j=3: 6 coefficients of N_j(1+a, 1+b), negative ones: 0; lowest power of b: 2; Den_j coefficients all >= 0: True
+n=4: CERTIFIED: D_j >= 0 for all j and D_1 > 0, for ALL y_1 > y_2 >= 0   [0 s]
+  n=5: cross-checks at 6 random rational points: (C1) N_j/Den_j vs direct exact D_j: 0 mismatches; (C2) exact D_j vs mpmath from eq:hk: 0 mismatches
+  n=5 j=1: 187 coefficients of N_j(1+a, 1+b), negative ones: 0; lowest power of b: 2; Den_j coefficients all >= 0: True; some pure power of b has a positive coefficient (D_1 > 0 for D > 0): True
+  n=5 j=2: 218 coefficients of N_j(1+a, 1+b), negative ones: 0; lowest power of b: 2; Den_j coefficients all >= 0: True
+  n=5 j=3: 60 coefficients of N_j(1+a, 1+b), negative ones: 0; lowest power of b: 2; Den_j coefficients all >= 0: True
+  n=5 j=4: 6 coefficients of N_j(1+a, 1+b), negative ones: 0; lowest power of b: 2; Den_j coefficients all >= 0: True
+n=5: CERTIFIED: D_j >= 0 for all j and D_1 > 0, for ALL y_1 > y_2 >= 0   [0 s]
+  n=6: cross-checks at 6 random rational points: (C1) N_j/Den_j vs direct exact D_j: 0 mismatches; (C2) exact D_j vs mpmath from eq:hk: 0 mismatches
+  n=6 j=1: 345 coefficients of N_j(1+a, 1+b), negative ones: 0; lowest power of b: 2; Den_j coefficients all >= 0: True; some pure power of b has a positive coefficient (D_1 > 0 for D > 0): True
+  n=6 j=2: 472 coefficients of N_j(1+a, 1+b), negative ones: 0; lowest power of b: 2; Den_j coefficients all >= 0: True
+  n=6 j=3: 218 coefficients of N_j(1+a, 1+b), negative ones: 0; lowest power of b: 2; Den_j coefficients all >= 0: True
+  n=6 j=4: 60 coefficients of N_j(1+a, 1+b), negative ones: 0; lowest power of b: 2; Den_j coefficients all >= 0: True
+  n=6 j=5: 6 coefficients of N_j(1+a, 1+b), negative ones: 0; lowest power of b: 2; Den_j coefficients all >= 0: True
+n=6: CERTIFIED: D_j >= 0 for all j and D_1 > 0, for ALL y_1 > y_2 >= 0   [0 s]
+  n=7: cross-checks at 6 random rational points: (C1) N_j/Den_j vs direct exact D_j: 0 mismatches; (C2) exact D_j vs mpmath from eq:hk: 0 mismatches
+  n=7 j=1: 551 coefficients of N_j(1+a, 1+b), negative ones: 0; lowest power of b: 2; Den_j coefficients all >= 0: True; some pure power of b has a positive coefficient (D_1 > 0 for D > 0): True
+  n=7 j=2: 822 coefficients of N_j(1+a, 1+b), negative ones: 0; lowest power of b: 2; Den_j coefficients all >= 0: True
+  n=7 j=3: 472 coefficients of N_j(1+a, 1+b), negative ones: 0; lowest power of b: 2; Den_j coefficients all >= 0: True
+  n=7 j=4: 218 coefficients of N_j(1+a, 1+b), negative ones: 0; lowest power of b: 2; Den_j coefficients all >= 0: True
+  n=7 j=5: 60 coefficients of N_j(1+a, 1+b), negative ones: 0; lowest power of b: 2; Den_j coefficients all >= 0: True
+  n=7 j=6: 6 coefficients of N_j(1+a, 1+b), negative ones: 0; lowest power of b: 2; Den_j coefficients all >= 0: True
+n=7: CERTIFIED: D_j >= 0 for all j and D_1 > 0, for ALL y_1 > y_2 >= 0   [0 s]
+  n=8: cross-checks at 6 random rational points: (C1) N_j/Den_j vs direct exact D_j: 0 mismatches; (C2) exact D_j vs mpmath from eq:hk: 0 mismatches
+  n=8 j=1: 805 coefficients of N_j(1+a, 1+b), negative ones: 0; lowest power of b: 2; Den_j coefficients all >= 0: True; some pure power of b has a positive coefficient (D_1 > 0 for D > 0): True
+  n=8 j=2: 1268 coefficients of N_j(1+a, 1+b), negative ones: 298; lowest power of b: 2; Den_j coefficients all >= 0: True
+  n=8 j=3: 822 coefficients of N_j(1+a, 1+b), negative ones: 0; lowest power of b: 2; Den_j coefficients all >= 0: True
+  n=8 j=4: 472 coefficients of N_j(1+a, 1+b), negative ones: 0; lowest power of b: 2; Den_j coefficients all >= 0: True
+  n=8 j=5: 218 coefficients of N_j(1+a, 1+b), negative ones: 0; lowest power of b: 2; Den_j coefficients all >= 0: True
+  n=8 j=6: 60 coefficients of N_j(1+a, 1+b), negative ones: 0; lowest power of b: 2; Den_j coefficients all >= 0: True
+  n=8 j=7: 6 coefficients of N_j(1+a, 1+b), negative ones: 0; lowest power of b: 2; Den_j coefficients all >= 0: True
+n=8: no certificate (failing j: [2])   [1 s]
+   control n=8: X = 1 (y_2 = 0), w = e^D = 1001/1000:  D_2 = -1.587060e-14, exact sign of D_2: negative; all D_j >= 0: False
+   control n=8: X = 5 (< 0.011425 n^3 = 5.85), w = e^D = 1001/1000:  D_2 = -8.606224e-09, exact sign of D_2: negative; all D_j >= 0: False
+   control n=8: X = 6 (> 5.85), w = e^D = 1001/1000:  D_2 = 1.973053e-09, exact sign of D_2: nonnegative; all D_j >= 0: True
+summary: {3: True, 4: True, 5: True, 6: True, 7: True, 8: False}
+as expected (certificates for n = 3..7, none for n = 8): True
+python3 code/certify_convexity.py  1.05s user 0.09s system 87% cpu 1.303 total

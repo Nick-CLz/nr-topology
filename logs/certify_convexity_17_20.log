@@ -1,0 +1,6 @@
+Part C: exact certificates "D_j >= 0 for all j, D_1 > 0, for ALL e^{2 y_2} >= ceil(n^3/16), ALL D > 0"
+  n=17: X0 = ceil(n^3/16) = 308 (2 n^3 = 9826): CERTIFIED   [24 s]
+  n=18: X0 = ceil(n^3/16) = 365 (2 n^3 = 11664): CERTIFIED   [55 s]
+  n=19: X0 = ceil(n^3/16) = 429 (2 n^3 = 13718): CERTIFIED   [96 s]
+  n=20: X0 = ceil(n^3/16) = 500 (2 n^3 = 16000): CERTIFIED   [150 s]
+Part C: certificate obtained for every n tested: True

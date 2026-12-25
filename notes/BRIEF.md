@@ -214,16 +214,48 @@ SESSION / PROVED-IN-DRAFT until the referee reports in `referee/` confirm them:
   Proof: the two-parameter family F_k(a; kappa, delta), normalisation a = x/||x||, eps = 1/(1+H), delta = (1+H)/||x||^2,
   closed parameter rectangle [0,1] x [0,infinity] whose three extra sides are S_inf (delta = 0), S_delta (eps = 0) and the
   power sums (delta = infinity).
-- Theorem (convexity regime, `thm:convex`): if y_1 > y_2 > 0 and e^{2 y_2} >= 2 n^3 then all second differences of
-  (cosh mD, c_1 cosh L_1, ..., c_m cosh L_m, 0, ...) are >= 0, so V_0 >= D_1 > 0. Tools: p_k has m-k negative zeros
+- Theorem (convexity regime, `thm:convex`): if y_1 > y_2 >= 0 and e^{2 y_2} >= X_n := (n-1)(3n^2-13n+16)/4 (< (3/4) n^3;
+  no condition for n = 3) then all second differences of
+  (cosh mD, c_1 cosh L_1, ..., c_m cosh L_m, 0, ...) are >= 0, so V_0 >= Delta_1 > 0. (Until the referee pass the
+  threshold was 2 n^3; the current proof compares with the sequence c_k cosh((m-k)D) of the limit at infinity.) Tools: p_k has m-k negative zeros
   -a_{k,i} with sum m(m-k)/(k+1) (Jacobi polynomials), m - k - h_k'/h_k = sum_i 2 a_{k,i}/(a_{k,i} + e^{2y}).
-- Theorem (`thm:explicitH`): NR(n,H), strong multiset form, for all H >= n^3/2, every n >= 3. Corollary: at H = 0 a
-  non-polygon solution has a nonzero point with (2 n^3)^{-1/2} < |x_j| < (2 n^3)^{1/2}.
+- Theorem (`thm:explicitH`): NR(n,H), strong multiset form, for all H >= (3/16) n^3 (precisely (sqrt(H+1)+sqrt(H))^2 >= X_n),
+  every n >= 3. Corollary: at H = 0 a non-polygon solution has a nonzero point with X_n^{-1/2} < |x_j| < X_n^{1/2}.
+- Proposition (`prop:small`, exact computer check): for 3 <= n <= 7 the sequence is convex for ALL y_1 > y_2 >= 0, so PC(n)
+  holds; for 8 <= n <= 20 it is convex for e^{2 y_2} >= ceil(n^3/16). For n >= 8 convexity really fails below about
+  C_n* n^3, C_n* from 0.011 (n = 8) up to 1/18 (n -> infinity): below that, a different mechanism is needed.
 - Theorem (index, `thm:index`): the equations give a section of L_1 + ... + L_m over CP^{n-1}, Euler number (n-1)!;
   the (n-1)! polygon classes are nondegenerate zeros of index +1 for every parameter; non-polygon zeros have total index 0.
 - Theorem (structure, `thm:structure`): the non-polygon set is compact semialgebraic; at the largest failing H every
   non-polygon solution is degenerate; NR for all H <=> no degenerate non-polygon solution.
 What remains OPEN and is the crux: PC(n) for all n, i.e. V_0(e^{y_1}, e^{y_2}, th) > 0 for y_1 > y_2 >= 0 in the range
-e^{2 y_2} < 2 n^3 (certified in the literature only for n <= 606). Numerically even Omega = V_0 - F_n > 0, with
+e^{2 y_2} < X_n (certified in the literature only for n <= 606; proved here for n <= 7). Numerically even Omega = V_0 - F_n > 0, with
 inf Omega/(cosh mD - 1) = T_n/(n-1)^2 ~ 3/(2n) attained at y -> infinity, D -> 0, th = pi (T_n in the paper, eq:Tn).
 Current status of everything: `notes/STATUS.md`.
+
+### Corrections to section 3 found by the referee pass (2026-12-25)
+- The near-diagonal expansion is V = F_n + (D^2/2) W(y,th) + O(D^3) when y = y_2 (the remainder is O(D^4) only if y is
+  the midpoint (y_1+y_2)/2).
+- For odd n the minimum of V/(cosh mD - 1) is approached near the Fejér zero next to pi (th = pi ± pi/n), not at
+  th = pi; for Omega = V - F_n the location th = pi is right for both parities. The infimum is approached, not attained.
+- Convexity threshold: e^{y*}/n^{3/2} = 0.107, 0.194, 0.221, 0.228, 0.233, 0.2345, 0.235 for n = 8, 19, 50, 100, 300,
+  607, 1200 (bisection, float), apparently tending to 1/sqrt(18). NUMERICAL EVIDENCE.
+- "The sequence k -> c_k cosh(L_k) is not convex for moderate radii" is FALSE for n <= 7 (no non-convex pair found;
+  n = 3 is elementary, so PC(3) holds), and for n >= 8 it holds only for small separations D below a bound depending
+  on (n, y_2). The explanation "L_k is concave and flat at k = 0" applies only for e^y <~ n.
+
+### Changes to the paper after the referee pass (2026-12-25) — notation you will meet in `paper/main.tex`
+- Second differences are written Delta_j (this brief writes D_j); D is reserved for y_1 - y_2.
+- The compactification now uses ONE polynomial family on the square (eps, s) in [0,1]^2, s = delta/(1+delta):
+  Phi_k(a; eps, s) = sum_j a_j^k sum_b gamma_{k,b} eps^b [s(1-s)]^b |a_j|^{2b} (s + (1-s)|a_j|^2)^{m-2b-k}
+                   = (1+delta)^{-(m-k)} F_k(a; eps delta, delta).
+  Sides: s = 0 is S_inf, eps = 0 is S_alpha with alpha = s/(1-s), s = 1 is the power sums.
+- "Degenerate" has been split: a solution x is CRITICAL if d_x E(x;H): C^n -> C^{n-1} is not onto (real rank < 2n-2);
+  a zero of the section sigma_mu is DEGENERATE if its intrinsic derivative is singular, which is equivalent to
+  rank d(E, |x|^2) < 2n-1 (Lemma `lem:rank`). Critical implies degenerate, not conversely (turning points of the norm).
+  Every solution with a repeated point is critical. Structure theorem: NR for all H (strong form) <=> no critical
+  non-polygon solution; (iii) holds on every connected component (top always, bottom if it is at H > 0).
+- Index theorem, new part (iv): every open-and-closed family of non-polygon zeros has index 0 in every slice.
+- New remark: for fixed C < 1/18 and large n the coefficient sequence is NOT convex at e^{2 y_2} = C n^3 (small D,
+  index j = 2), so the convexity method cannot go below about n^3/18; for n = 3, 4 it is convex everywhere.
+- NR(3,H) for all H follows from Theorem B alone (for n = 3 the system is S_{H+1}).

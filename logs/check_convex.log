@@ -1,0 +1,21 @@
+[part 1] exact: R_2 = (3n^2-13n+16)/4, R_1 < R_2, R_j <= R_2 (decreasing in j for n <= 300), X_n = m R_2 < 3n^3/4, for 4 <= n <= 2000: violations = 0
+[part 2] 50 digits, n in (3, 4, 5, 6, 8, 13, 19, 30, 60, 120), X in {X_n, 3n^3/4, 2n^3} (n = 3: X in {1, 1.5, 20.25, 54}), 13 values of D in [1e-6, 12]: 403 triples (n, X, D)
+         violations of (deltabounds): 0
+         violations of (defect): 0
+         violations of (ideal): 0
+         violations of (step2): 0
+         violations of (Rj): 0
+         violations of (conclusion): 0
+         smallest Delta_j / Delta_j^0 over the grid (1 <= j <= m-1):
+           n =    3: 1.0000  at j = 1, X/n^3 = 2.0000, D = 12
+           n =    4: 0.4880  at j = 2, X/n^3 = 0.1406, D = 1e-06
+           n =    5: 0.6499  at j = 2, X/n^3 = 0.2080, D = 1e-06
+           n =    6: 0.7301  at j = 2, X/n^3 = 0.2662, D = 1e-06
+           n =    8: 0.8057  at j = 2, X/n^3 = 0.3555, D = 1e-06
+           n =   13: 0.8669  at j = 2, X/n^3 = 0.4834, D = 1e-06
+           n =   19: 0.8898  at j = 2, X/n^3 = 0.5590, D = 1e-06
+           n =   30: 0.9049  at j = 2, X/n^3 = 0.6246, D = 1e-06
+           n =   60: 0.9162  at j = 2, X/n^3 = 0.6853, D = 1e-06
+           n =  120: 0.9212  at j = 2, X/n^3 = 0.7172, D = 1e-06
+ALL CHECKS PASS
+python3 code/check_convex.py  18.85s user 0.35s system 89% cpu 21.533 total

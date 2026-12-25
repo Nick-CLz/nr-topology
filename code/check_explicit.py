@@ -1,3 +1,7 @@
+# NOTE (2026-12-25): this script checks the inequalities of the FIRST proof of Theorem thm:convex (threshold
+# e^{2 y_2} >= 2 n^3; labels eq:gbound, eq:epsbound, eq:star), which was verified by referees R4 and R9 and then
+# replaced in the paper by a shorter proof with the better threshold X_n < (3/4) n^3. The current proof is checked
+# by check_convex.py. This file is kept because the referee reports refer to it.
 """Sanity checks for the explicit large-radius theorem (paper, Section 8).
 
 Checks, for several n:
