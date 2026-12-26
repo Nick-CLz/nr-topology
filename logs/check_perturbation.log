@@ -1,0 +1,26 @@
+checks (count, violations):
+  S1                                  23541  0
+  S2                                  25578  0
+  S3                                  75719  0
+  P                                   25578  0
+  positivity above Theta              11368  0
+  B                                    4693  0
+  Gamma <= 16 n^2 (1+log n)            2986  0
+Theta_n = sup_D 2UA/R on a grid of 361 values of D in [1e-7, 100]:
+  n =    4: Theta_n =      11.0345   Theta_n/(n^2 log n) =  0.497   X_n =            9   Gamma_n =         4608
+  n =    5: Theta_n =           32   Theta_n/(n^2 log n) =  0.795   X_n =           26   Gamma_n =      2702.22
+  n =    6: Theta_n =        69.25   Theta_n/(n^2 log n) =  1.074   X_n =         57.5   Gamma_n =      2853.33
+  n =    8: Theta_n =      207.337   Theta_n/(n^2 log n) =  1.558   X_n =          182   Gamma_n =      4083.77
+  n =   13: Theta_n =      1055.11   Theta_n/(n^2 log n) =  2.434   X_n =         1062   Gamma_n =      9849.01
+  n =   19: Theta_n =      3308.88   Theta_n/(n^2 log n) =  3.113   X_n =         3834   Gamma_n =      21411.7
+  n =   30: Theta_n =      11858.2   Theta_n/(n^2 log n) =  3.874   X_n =      16863.5   Gamma_n =      56638.2
+  n =   60: Theta_n =      71682.6   Theta_n/(n^2 log n) =  4.863   X_n =       148031   Gamma_n =       254878
+  n =  120: Theta_n =       389604   Theta_n/(n^2 log n) =  5.651   X_n =  1.23927e+06   Gamma_n =  1.15376e+06
+Theta_n for larger n (grid of D only, no evaluation of Omega):
+  n =  100: Theta_n =       251533   Theta_n/(n^2 log n) =  5.462   X_n =       710721   Gamma_n =       775763
+  n =  300: Theta_n =  3.33547e+06   Theta_n/(n^2 log n) =  6.498   X_n =  1.98922e+07   Gamma_n =  8.42076e+06
+  n =  607: Theta_n =  1.69021e+07   Theta_n/(n^2 log n) =  7.158   X_n =  1.66267e+08   Gamma_n =  3.84518e+07
+  n = 2000: Theta_n =  2.46758e+08   Theta_n/(n^2 log n) =  8.116   X_n =  5.98401e+09   Gamma_n =  4.92245e+08
+Gamma_n < X_n for all 111 <= n <= 3000; Gamma_n >= X_n at n = 110
+ALL CHECKS PASS
+python3 code/check_perturbation.py  123.71s user 0.29s system 11% cpu 17:31.81 total
