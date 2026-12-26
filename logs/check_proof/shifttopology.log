@@ -1,0 +1,11 @@
+[shifttopology]
+  ok  (59): E_k = |x|^k D^(m-k) (1+c)^(l_k) Psi_k, the inverse of the chart, c = alpha beta (1-beta), Psi(.;beta,0) = Phi(.;0,beta): 909 cases
+  ok  Lemma 9.15: on the square [0,1]^2 the regular n-gons are zeros of Psi with kernel C a* and index +1, n = 3..7: 125 cases - smallest determinant after scaling the rows to size 1: 0.33189
+  ok  Theorem 1.5(i): the zeros of the section for -1 <= H < 0 are nondegenerate of index +1, n = 3..7: 60 cases - smallest determinant after scaling the rows to size 1: 0.37592
+  ok  Lemma 9.15, beta = 1: the pair kernel (10) of the limit system equals calV(C_1,C_2,theta), C = 1/(sqrt(c) r), and is positive: 1278 cases - smallest V/(cosh(m tau)-1) = 0.40786
+  ok  Lemma 9.15, s = 1: tau <= ell and V >= (m^2-m)(cosh ell - 1) > 0: 8700 cases - smallest V/bound = 1.0345
+  ok  Theorem 1.5(ii): for H < -1 and rho^2 = n(-1-H) there are zeros which are not regular n-gons (and the regular n-gons are zeros): 12 cases
+  ok  numerical search: every zero of Psi(.;beta,s) on the sphere that was found is a regular n-gon (n = 3, 4, 5; points with s = 1, with beta = 1, with beta = 0, and (1/2,1/2)): 1200 cases - 1155 runs converged to a zero; largest deviation from a regular n-gon 1.0e-13
+  ok  numerical values of sup dist(a, R_n)/|Psi(a;beta,s)| over random a and (beta,s) in [0,1]^2 including edges and corners: 18000 cases - n = 3: 1.193; n = 4: 2.248; n = 5: 6.301
+[shifttopology] all checks passed, 33 s
+exit 0

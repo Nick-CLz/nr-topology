@@ -41,7 +41,8 @@ monotone up to order $n-1$ on $(0,(n-1)^2)$ the cosine sum $\sum_{|k|<n}(1-|k|/n
 The second fact reduces to one family of trigonometric polynomials, for which we give two proofs: a decomposition into squares of
 Gegenbauer polynomials with explicit coefficients, and an elementary argument which yields a lower bound. We then go beyond the conjecture. We describe the topology of the solution set: modulo rotation and scaling the
 solutions are the $(n-1)!$ nondegenerate zeros of a section of a vector bundle with Euler number $(n-1)!$. This gives a
-stability estimate for every $n$ that is uniform in $H\ge0$. And we consider negative shifts: the statement is false for every $H<-1$, and it is true for all $H\ge-1$ if $n\le29$.
+stability estimate for every $n$ that is uniform in $H\ge0$. And we determine the range of negative shifts: for $n\ge3$ the statement holds for the sums $\sum_j(H+|z-x_j|^2)^{n-1}$ if and only if $H\ge-1$, and the topological description of the solution set remains valid for these $H$. For $n\ge30$ this is proved by Poisson summation and an integrating factor,
+applied to the logarithmic derivative of an even solution of the underlying differential equation; for $5\le n\le29$ the proof relies on a computation in exact arithmetic.
 \end{abstract}
 
 \maketitle
@@ -66,7 +67,7 @@ Finally Khandhawit and Nikolov~\cite{KN} gave a short analytic proof of the foll
 Their proof shows in particular that the kernel in question is positive for every $n$. As far as we know, none of these texts has been peer reviewed yet.
 
 So the conjecture, in the form of Theorem~\ref{thm:main} below, is a theorem of Khandhawit and Nikolov. The proof given here was found on 26 December 2026 by an AI system (see the note at the end of the paper) that knew of the preprints \cite{Shmalo} and \cite{Khandhawit} only; the works \cite{Hornung,AFTD,Ledger,KN} came to our attention afterwards, through a search of the literature.
-We claim no priority for Theorem~\ref{thm:main}. We present the proof because its main steps are different from those of~\cite{KN}, and because it leads to further results: Theorem~\ref{thm:cosine}, Theorem~\ref{thm:topology} and Section~\ref{sec:negative}. Its relation to the earlier proofs is described in Section~\ref{sec:relation}.
+We claim no priority for Theorem~\ref{thm:main}. We present the proof because its main steps are different from those of~\cite{KN}, and because it leads to further results: Theorem~\ref{thm:cosine}, Theorem~\ref{thm:topology} and Theorem~\ref{thm:negshift}. Its relation to the earlier proofs is described in Section~\ref{sec:relation}.
 
 \subsection{Results}
 After a similarity we may assume that the circle is the unit circle $\TT$. We write \emph{regular $n$-gon} for the set of
@@ -127,10 +128,29 @@ $\sum_j(H+|e^{i\vartheta}-x_j|^2)^{n-1}$.
 \end{enumerate}
 \end{theorem}
 
-Part (i) says that the equations have no solutions beyond those forced by topology. A stability estimate with explicit constants was proved by Shmalo~\cite[Theorem~1.3]{Shmalo} for $n\le18$, and for every $n$ under his condition on the norms; part (ii) holds for every $n$ and all $x$, but its constant is
+Part (i) says that the number of solutions is equal to the Euler number of the bundle: all zeros have index $+1$, so that there are no further zeros whose indices would cancel. A stability estimate with explicit constants was proved by Shmalo~\cite[Theorem~1.3]{Shmalo} for $n\le18$, and for every $n$ under his condition on the norms; part (ii) holds for every $n$ and all $x$, but its constant is
 not explicit. For $H=-h^2<0$ the quantity
-$|z-x_j|^2-h^2$ in (iii) is the power of the point $z$ with respect to the circle of radius $h$ around $x_j$. If $n\ge3$, the statement is false for every $H<-1$, and we expect it to be true for all $H\ge-1$; we prove this for $n\le29$
-(Section~\ref{sec:negative}).
+$|z-x_j|^2-h^2$ in (iii) is the power of the point $z$ with respect to the circle of radius $h$ around $x_j$. Part (iii) is obtained by a compactness argument. The fourth result gives the exact range of $H$.
+
+\begin{theorem}\label{thm:negshift}
+Let $n\ge3$ and let $H$ be a real number. The following statement holds if and only if $H\ge-1$: for $x\in\CC^n\setminus\{0\}$ the sum $\sum_{j=1}^n(H+|z-x_j|^2)^{n-1}$ is constant on $|z|=1$ if and only if $x$ is a regular $n$-gon.
+\end{theorem}
+
+For $n=2$ the statement in the theorem holds for every real $H$. As for $H\ge0$, the proof consists in the positivity of a pair kernel. But for $-1\le H<0$ the radial functions of the problem belong to two different solutions of a differential equation, and the argument that proves Theorem~\ref{thm:main} breaks down.
+For $n\ge30$ we replace it by an argument with Poisson summation and an integrating factor, which follows the proof of Lemma~3 in~\cite{KN}. For $n\le29$ we use positive definite Toeplitz matrices, and for $5\le n\le29$ a computation in exact arithmetic (Section~\ref{sec:negative}).
+
+The last result is the topological form of Theorem~\ref{thm:negshift}.
+
+\begin{theorem}\label{thm:topneg}
+Let $n\ge3$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Parts \textup{(i)} and \textup{(ii)} of Theorem~\ref{thm:topology} hold for all $H\ge-1$ in place of $H\ge0$, with another constant in \textup{(ii)}.
+\item If $H<-1$ and $\rho^2=n(-1-H)$, then the section of $\mathcal O(1)\oplus\dots\oplus\mathcal O(n-1)$ which is given by the functions $E_1(\cdot\,;H),\dots,E_{n-1}(\cdot\,;H)$ on the sphere $\|x\|=\rho$ has zeros which are not regular $n$-gons, and infinitely many zeros if $n$ is even.
+\end{enumerate}
+So the number of zeros of this section is equal to the Euler number $(n-1)!$ of the bundle for every $\rho>0$ if and only if $H\ge-1$.
+\end{theorem}
+
+The Euler number alone does not give such a statement: the section is not holomorphic, and topology does not exclude further zeros whose indices cancel. For $H<-1$ further zeros do occur. What excludes them for $H\ge-1$ is the positivity of the pair kernel.
 
 \subsection{Outline of the proof}
 Expanding in Fourier series on the unit circle turns the hypothesis into
@@ -142,7 +162,7 @@ $\sum_jf_k(|x_j|)e^{ik\arg x_j}=0$, $1\le k\le n-1$, with explicit positive radi
 \]
 is positive for $r\ne s$. The functions $f_k(r)/r^p$ are, up to constants, solutions of a second-order equation in a
 variable $y\ge0$ which are recessive at infinity, and $k^2$ enters the equation as spectral parameter. From this we deduce in Section~\ref{sec:monotone}
-that $L_k=L(k^2)$ with a function $L\geq0$ whose derivatives alternate in sign. Then $\varphi=\cosh L-1$ satisfies
+that, after interchanging $r$ and $s$ if necessary, $L_k=L(k^2)$ with a function $L\geq0$ whose derivatives alternate in sign. Then $\varphi=\cosh L-1$ satisfies
 \eqref{eq:cm}, and Theorem~\ref{thm:cosine} gives the positivity of $V$.
 
 To prove Theorem~\ref{thm:cosine} we interpolate $\varphi$ at the nodes $m^2,(m-1)^2,\dots,1,0$ by Newton's formula. The
@@ -154,7 +174,13 @@ In Section~\ref{sec:squares} we show that the left-hand side is a combination wi
 $C_i^{(j/2+1)}(\cos\frac\theta2)^2$ of Gegenbauer polynomials, and we determine the coefficients. The method is that of Gasper~\cite{Gasper} and of Askey and
 Gasper~\cite{AskeyGasper}; the same squares occur in the Askey--Gasper inequality. A second, elementary proof of \eqref{eq:Qintro} is given in Section~\ref{sec:elementary}.
 
-The proofs of the three theorems above do not depend on computation. All displayed identities were also tested by computer, see
+For Theorem~\ref{thm:negshift} the kernel to be studied is $\mathcal V=\cosh(m\tau)+2\sum_{k=1}^mc_k\cosh(L_k)\cos k\theta$ with $L_k=\log\bigl(g_k(C_1)/g_k(C_2)\bigr)$ and $\tau=\log(C_1/C_2)$, where $g_k(C)$ is the coefficient of $w^k$ in $(C+w+w^{-1})^{n-1}$. For $C<2$ the polynomials $g_k$ are, alternately, even and odd solutions of a second-order equation.
+We replace the logarithmic derivatives of the odd ones by those of the even solution with the same parameter, show that the error is dominated by the constant term $\cosh(m\tau)$, and prove that the cosine sums of all products of the interpolated logarithmic derivatives are nonnegative. These sums have the form
+$\sum_{|k|\le m}\omega(|k|/m)e^{ik\theta}$ with a function $\omega$ on $[0,1]$, and by Poisson summation it suffices that the Fourier transform of $\omega$ is positive. This follows, by means of an integrating factor, from differential inequalities for the logarithmic derivative as a function of the spectral parameter
+(Lemma~\ref{lem:exponent}) and from an elementary inequality (Lemma~\ref{lem:elementary}), which we can prove for $n\ge30$.
+Theorem~\ref{thm:topneg} then follows by the arguments that prove Theorem~\ref{thm:topology}, applied to a different compactification of the family of systems; two of its boundary pieces are new, and on one of them the pair kernel is again $\mathcal V$ (Section~\ref{sec:topneg}).
+
+The proofs of Theorems~\ref{thm:main}, \ref{thm:cosine} and~\ref{thm:topology} do not depend on computation, and neither do the proofs of Theorems~\ref{thm:negshift} and~\ref{thm:topneg} for $n\le4$ and for $n\ge30$. The displayed identities were also tested by computer, directly or through their consequences; see
 Remark~\ref{rem:computer}.
 
 \subsection{Relation to the earlier proofs}\label{sec:relation}
@@ -165,12 +191,14 @@ transforms and Poisson summation. For $H=0$ the text~\cite{Ledger} proceeds alon
 
 \emph{Newton interpolation and the polynomials $Q_j$.} The Lean development accompanying~\cite{AFTD}, which treats $H=0$ and integer exponents, interpolates at the same nodes (written there in the variable $p^2-k^2$), obtains the signs of the divided differences from the Riccati equation, and proves the nonnegativity of test polynomials which
 agree with our $Q_j$ in \eqref{eq:Qintro} up to positive factors. As far as we can tell from the Lean source, that proof also rests on squares of the same Gegenbauer polynomials, in the form of autocorrelations of their coefficient sequences. So Proposition~\ref{prop:Q} is not new, and the route of Sections~\ref{sec:newton}--\ref{sec:monotone} is close to that of~\cite{AFTD}.
-What we add in these sections is the general Theorem~\ref{thm:cosine}, the case of real exponents and of shifts $H\ge0$, the closed formula for the coefficients of the squares for all real parameters $\lambda\ge1$ (Theorem~\ref{thm:squares}), and the lower bound of Proposition~\ref{prop:elementary}.
+What we add in these sections is the general Theorem~\ref{thm:cosine}, the case of real exponents and of shifts $H\ge0$, an explicit formula for the coefficients of the squares, as a terminating sum of positive terms, for all real parameters $\lambda>1$ (formulas \eqref{eq:kappa2} and \eqref{eq:second}), and the lower bound of Proposition~\ref{prop:elementary}.
 
 \emph{Monotonicity in the spectral parameter.} Proposition~\ref{prop:monotone}(i) is a case of theorems of Hartman~\cite{Hartman76,Hartman79}; see Remark~\ref{rem:hartman}.
 
+\emph{Poisson summation and the integrating factor.} The proof of Proposition~\ref{prop:products} in Section~\ref{sec:products} follows the proof of Lemma~3 in~\cite{KN}, where the same two tools are applied to the cosine sums of the powers $(p^2-k^2)^\ell$. Section~\ref{sec:negative} was written after we had read~\cite{KN}.
+
 We have not found the following in the literature: Theorem~\ref{thm:cosine} for functions with finitely many derivatives; Theorem~\ref{thm:fourier}, in which only the Fourier coefficients of orders up to $n-1$ are used and $H$ may be negative (for $H\ge0$ it can probably also be obtained by the method of~\cite{KN});
-Theorem~\ref{thm:topology}; and the results on negative shifts in Section~\ref{sec:negative}. This is not a claim that they are new.
+Theorem~\ref{thm:topology}; and Theorems~\ref{thm:negshift} and~\ref{thm:topneg}. This is not a claim that they are new.
 
 \subsection{Notation}
 Throughout $n\ge2$, $m=n-1$, $c_k=1-k/n$, and $(a)_s=a(a+1)\cdots(a+s-1)$. The Fej\'er kernel is
@@ -204,9 +232,9 @@ series $(1-w)^p=\sum_a\frac{(-p)_a}{a!}w^a$, the coefficient of $e^{ik\psi}$ in 
   =\frac{(-p)_k}{k!}\,q^{k-p}\sum_{l\ge0}\frac{(k-p)_l(-p)_l}{(k+1)_l\,l!}\,q^{2l},
 \]
 which is \eqref{eq:hkseries}. Continuity on $[0,\infty)$ is clear from \eqref{eq:hk}. Let $0\le k\le p$. Then
-$(-1)^k(-p)_k=p(p-1)\cdots(p-k+1)>0$. Positivity of $h_k$ on $(0,\infty)$ is part of Lemma~\ref{lem:ode} below, and
-$h_k(0)=\Gamma(2p+1)/\bigl(\Gamma(p+k+1)\Gamma(p-k+1)\bigr)>0$ by the classical integral for
-$\int_0^{2\pi}(2-2\cos\psi)^p\cos k\psi\,d\psi$.
+$(-1)^k(-p)_k=p(p-1)\cdots(p-k+1)>0$. Positivity of $h_k$ on $(0,\infty)$ is part of Lemma~\ref{lem:ode} below if $p\ge1$; for $0<p<1$ only $k=0$ occurs, and $h_0>0$ is evident from \eqref{eq:hk}. Finally, for every integer $k\ge0$ we have
+$h_k(0)=\Gamma(2p+1)/\bigl(\Gamma(p+k+1)\Gamma(p-k+1)\bigr)$, where $1/\Gamma$ is zero at the poles of $\Gamma$, by the classical integral for
+$\int_0^{2\pi}(2-2\cos\psi)^p\cos k\psi\,d\psi$; this is positive for $0\le k\le p$.
 \end{proof}
 
 For integer $p=m$ the series are finite and $h_k(y)=\sum_{l=0}^{m-k}\binom ml\binom m{l+k}e^{(m-k-2l)y}$, a sum of positive terms.
@@ -241,12 +269,12 @@ Let $p\ge1$, and let $r>s$ be elements of $\mathcal A$. Then $f_0(r)>f_0(s)$ and
 \end{lemma}
 
 \begin{proof}
-In the interior of $\mathcal A$ we have
+In the interior of $\mathcal A$ we may differentiate under the integral sign, because $t\mapsto t^p$ is continuously differentiable on $[0,\infty)$ for $p\ge1$:
 \[
   f_0'(r)=\frac p\pi\int_0^{2\pi}\omega(\psi)\,(r-\cos\psi)\,d\psi,\qquad \omega(\psi)=(H+1+r^2-2r\cos\psi)^{p-1}.
 \]
 Since $p\ge1$, $\omega$ is a nondecreasing function of $-\cos\psi$, and Chebyshev's inequality gives $\int_0^{2\pi}\omega(\psi)(-\cos\psi)\,d\psi\ge\frac1{2\pi}\int_0^{2\pi}\omega\,d\psi\int_0^{2\pi}(-\cos\psi)\,d\psi=0$. Hence $f_0'(r)>0$. If $H\ge0$, then
-$\mathcal A=(0,\infty)$ and $f_0$ is strictly increasing. If $H=-h^2$ with $0<h<1$, then $\mathcal A=(0,1-h]\cup[1+h,\infty)$, and $f_0$ is strictly increasing on both parts; as $Y(1\pm h)=0$, we have $f_0(1+h)=(1+h)^ph_0(0)>(1-h)^ph_0(0)=f_0(1-h)$, so $f_0$ is
+$\mathcal A=(0,\infty)$ and $f_0$ is strictly increasing. If $H=-h^2$ with $0<h<1$, then $\mathcal A=(0,1-h]\cup[1+h,\infty)$, and $f_0$, which is continuous on $\mathcal A$, is strictly increasing on both parts; as $Y(1\pm h)=0$, we have $f_0(1+h)=(1+h)^ph_0(0)>(1-h)^ph_0(0)=f_0(1-h)$, so $f_0$ is
 strictly increasing on $\mathcal A$. Finally, $r\mapsto r^*=(1+H)/r$ is a decreasing bijection of $\mathcal A$ onto itself with $Y(r^*)=Y(r)$, and so $r^{-2p}f_0(r)=r^{-p}h_0(Y(r))=(1+H)^{-p}f_0(r^*)$ is strictly decreasing.
 \end{proof}
 
@@ -505,7 +533,7 @@ Let $\lambda>1$ and $N\ge1$. Then
 \[
   T_N^\lambda(\theta)\ \ge\ T_N^\lambda(0)\,\Bigl(\cos\frac\theta2\Bigr)^{2N(N+\lambda)/(\lambda-1)}\qquad(|\theta|\le\pi).
 \]
-Consequently $Q_j(\theta)\ge Q_j(0)\,\bigl(\cos\frac\theta2\bigr)^{2n(m-j)/j}$ for $1\le j\le m$ and $|\theta|\le\pi$.
+Consequently $Q_j(\theta)\ge Q_j(0)\,\bigl(\cos\frac\theta2\bigr)^{2n(m-j)/j}$ for $1\le j<m$ and $|\theta|\le\pi$.
 \end{proposition}
 
 \begin{proof}
@@ -525,25 +553,26 @@ in particular $g_N=A_N(N+1)/(N+\lambda)>0$, and for $0\le k\le N-1$
 \[
   g_k-g_{k+1}=\frac{2(k+1)\,\rho\,A_k\,\bigl[r+(\lambda-1)q\bigr]}{(N-k+\lambda)(N+k+1)(N-k-1+\lambda)(N+k+2)},
 \]
-where, with $j=N-k\ge1$,
+where, with $l=N-k\ge1$,
 \[
-  r=j^3+kj^2-(2k+1)j+k(k+1)(2k+1),\qquad q=N^2-(3k+1)N+k(2k+1)(k+2).
+  r=l^3+kl^2-(2k+1)l+k(k+1)(2k+1),\qquad q=N^2-(3k+1)N+k(2k+1)(k+2).
 \]
-After multiplication by $N(N+\lambda)$ both formulas are identities between polynomials in $N$, $k$ and $\lambda$; they were also confirmed by computer algebra (Remark~\ref{rem:computer}). We have $q\ge0$: for $k=0$ it is $N(N-1)$, and for $k\ge1$ the discriminant $(3k+1)^2-4k(2k+1)(k+2)=1-2k-11k^2-8k^3$ of $q$,
-as a polynomial in $N$, is negative. We have $r\ge0$: for $k=0$ it is $j^3-j$; for $k\ge1$ and $j\le k(k+1)$ we have $(2k+1)j\le k(k+1)(2k+1)$; and for $k\ge1$ and $j>k(k+1)$ we have $j\ge3$, hence $j^2+kj>2k+1$. This proves the claim.
+After division by $A_k$ and multiplication by the denominators and by $N(N+\lambda)$ both formulas become identities between polynomials in $N$, $k$ and $\lambda$; they were also confirmed by computer algebra (Remark~\ref{rem:computer}). We have $q\ge0$: for $k=0$ it is $N(N-1)$, and for $k\ge1$ the discriminant $(3k+1)^2-4k(2k+1)(k+2)=1-2k-11k^2-8k^3$ of $q$,
+as a polynomial in $N$, is negative. We have $r\ge0$: for $k=0$ it is $l^3-l$; for $k\ge1$ and $l\le k(k+1)$ we have $(2k+1)l\le k(k+1)(2k+1)$; and for $k\ge1$ and $l>k(k+1)$ we have $l\ge3$, hence $l^2+kl>2k+1$. This proves the claim.
 
 Let $0<\theta<\pi$. We multiply the right-hand side of \eqref{eq:IF} by $2\sin\frac\theta2$ and sum by parts:
 \[
   \sum_{k=0}^Ng_k\bigl(\cos k\theta-\cos(k+1)\theta\bigr)=g_0-\sum_{k=1}^N(g_{k-1}-g_k)\cos k\theta-g_N\cos(N+1)\theta\ \ge\ g_0-\sum_{k=1}^N(g_{k-1}-g_k)-g_N=0 .
 \]
 Hence $\rho\cos\frac\theta2\,T'+\sin\frac\theta2\,T\ge0$ on $(0,\pi)$. This says that the function $(\cos\frac\theta2)^{-2/\rho}\,T(\theta)$ is nondecreasing on $[0,\pi)$, and the first assertion follows, since $T$ is even and continuous. The second assertion follows from \eqref{eq:QT}: for $1\le j<m$ take $\lambda=j+1$ and $N=m-j$, so that
-$2N(N+\lambda)/(\lambda-1)=2n(m-j)/j$; for $j=m$ both sides are equal to $n$.
+$2N(N+\lambda)/(\lambda-1)=2n(m-j)/j$.
 \end{proof}
 
-Since $Q_0=nF_n\ge0$, Proposition~\ref{prop:elementary} gives a second proof of Proposition~\ref{prop:Q}. It also shows that $Q_j>0$ on $(-\pi,\pi)$ for $j\ge1$, and by \eqref{eq:decomp} it turns Theorem~\ref{thm:cosine} into the quantitative inequality
+Since $Q_0=nF_n\ge0$, Proposition~\ref{prop:elementary} gives a second proof of Proposition~\ref{prop:Q}. It also shows that $Q_j>0$ on $(-\pi,\pi)$ for $j\ge1$ (recall that $Q_m=n$), and by \eqref{eq:decomp} it turns Theorem~\ref{thm:cosine} into the quantitative inequality
 \[
-  \sum_{|k|\le m}c_{|k|}\,\varphi(k^2)\,e^{ik\theta}\ \ge\ \frac1n\sum_{j=1}^mj!^2\,a_j\,Q_j(0)\,\Bigl(\cos\frac\theta2\Bigr)^{2n(m-j)/j}\qquad(|\theta|\le\pi).
+  \sum_{|k|\le m}c_{|k|}\,\varphi(k^2)\,e^{ik\theta}\ \ge\ m!^2\,a_m+\frac1n\sum_{j=1}^{m-1}j!^2\,a_j\,Q_j(0)\,\Bigl(\cos\frac\theta2\Bigr)^{2n(m-j)/j}\qquad(|\theta|\le\pi),
 \]
+where $a_j=(-1)^j\varphi[m^2,(m-1)^2,\dots,(m-j)^2]\ge0$ are the numbers from the proof of Theorem~\ref{thm:cosine}.
 
 \begin{remark}
 In terms of the homogeneous polynomial $u(z_1,z_2)=\sum_{a=0}^mz_1^az_2^{m-a}$ we have
@@ -648,20 +677,60 @@ $(-1)^jL^{(j)}>0$ on $(0,m^2)$ for $j\ge1$. Let $\varphi=\cosh L-1$. By Fa\`a di
 $\cosh^{(i)}(L)$, $i\ge1$, and $(-1)^iL^{(i)}$, $i\ge1$; so $\varphi$ satisfies \eqref{eq:cm}, and \eqref{eq:toshow} is \eqref{eq:cosine}.
 \end{proof}
 
-\begin{remark}[A second proof of Theorem~\ref{thm:kernel}]\label{rem:second}
-There is another way to deduce \eqref{eq:toshow}, which avoids the induction in Section~\ref{sec:monotone} and the formula of Fa\`a di Bruno, and which needs Theorem~\ref{thm:cosine} only for the polynomials $(p^2-\nu)^{2i}$, $i\ge1$. Let $y_1>y_2>0$. The functions $u$ and $\psi$ are analytic in $\kappa$ for $\operatorname{Re}\kappa>-1$. Let $\nu\in\CC\setminus(-\infty,0]$ and $\kappa=\sqrt\nu$, $\operatorname{Re}\kappa>0$. Multiplying the equation for $\psi=\psi(\cdot\,;\kappa)$ by $\bar\psi$ and
-integrating over $(y,\infty)$ we get
+The monotonicity of Section~\ref{sec:monotone} can also be expressed by an integral representation. It is used in Remark~\ref{rem:second} below and in Section~\ref{sec:negative}.
+
+\begin{lemma}\label{lem:stieltjes}
+Let $p\ge1$ be real and $y>0$. Then $\psi(y;i\sqrt s)\ne0$ for all $s>0$, and for all $\nu\ge0$
+\[
+  b(y;\nu)=(p^2-\nu)\int_0^\infty\frac{\varrho_y(s)}{s+\nu}\,ds,\qquad\varrho_y(s)=\frac{4^p\sqrt s}{\pi\,(s+p^2)\,|\psi(y;i\sqrt s)|^2}>0 .
+\]
+In particular $\int_0^\infty\varrho_y(s)\,\frac{ds}s=b(y;0)/p^2<\infty$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:u} the functions $u$ and $\psi$ are defined and analytic in $\kappa$ for $\operatorname{Re}\kappa>-1$, the equations of Lemma~\ref{lem:ode} hold for these $\kappa$ with the same proof, and
+\[
+  \psi(y;\kappa)=2^pe^{-\kappa y}(1-w)^{-p}\,F(w;\kappa),\qquad w=e^{-2y},\qquad F(w;\kappa)=\FF21(-p,\kappa-p;\kappa+1;w).
+\]
+Hence $\psi(y;\kappa)=2^pe^{-\kappa y}\bigl(1+O(e^{-2y})\bigr)$ and $\psi'(y;\kappa)=2^pe^{-\kappa y}\bigl(-\kappa+O(e^{-2y})\bigr)$ as $y\to\infty$. Since the coefficients of the series are real for real $\kappa$, we have $\psi(y;\bar\kappa)=\overline{\psi(y;\kappa)}$. Fix $y>0$.
+
+(a) \emph{$\psi(y;\kappa)\ne0$ if $\operatorname{Re}\kappa\ge0$.} Let first $\operatorname{Re}\kappa>0$ and $\nu=\kappa^2$. Then $\psi=\psi(\cdot\,;\kappa)$ and $\psi'$ decay exponentially at infinity. Multiplying the equation of Lemma~\ref{lem:ode}(ii) by $\bar\psi$ and integrating over $(y,\infty)$ we get
 \[
   -\psi'(y)\,\overline{\psi(y)}=\int_y^\infty\Bigl(|\psi'|^2+\frac{p(p+1)}{\sinh^2v}|\psi|^2\Bigr)dv+\nu\int_y^\infty|\psi|^2\,dv .
 \]
-So $\psi(y)\ne0$, and $\chi(y;\cdot)$ is analytic in $\CC\setminus(-\infty,0]$ and maps the upper half-plane into itself. It extends continuously to both sides of the cut, with $\operatorname{Im}\chi(y;-s+i0)=4^p\sqrt s\,|\psi(y;i\sqrt s)|^{-2}>0$ for $s>0$: by \eqref{eq:psiinf} the Wronskian of $\psi(\cdot\,;i\sqrt s)$ and its conjugate is the constant $2i\sqrt s\,4^p$, and in particular $\psi(y;i\sqrt s)\ne0$.
-For $\nu>0$ we have $\psi>0$, $\psi''>0$ and $\psi\to0$, hence $\psi'<0$, and $\psi'(y)^2=-2\int_y^\infty\psi'\psi''\,dv\le\bigl(\nu+\frac{p(p+1)}{\sinh^2y}\bigr)\psi(y)^2$; so $\chi(y;\nu)=O(\sqrt\nu)$ as $\nu\to+\infty$. Therefore the Herglotz representation of $\chi(y;\cdot)$ has no linear term, and as $\chi(y;\cdot)$ is continuous at $0$, it can be written in the form
+If $\psi(y)=0$, the imaginary part of this identity shows that $\nu$ is real; then $\kappa>0$, and the right-hand side is positive, a contradiction. Let now $\kappa=i\sqrt s$ with $s>0$. Then $\psi(\cdot\,;\kappa)$ and its complex conjugate $\psi(\cdot\,;-\kappa)$ solve the same equation $\psi''=(-s+p(p+1)\sinh^{-2}y)\,\psi$, so their Wronskian
+is constant. Letting $y\to\infty$ we find
+\begin{equation}\label{eq:wronski}
+  \psi(y;i\sqrt s)\,\overline{\psi'(y;i\sqrt s)}-\psi'(y;i\sqrt s)\,\overline{\psi(y;i\sqrt s)}=2i\sqrt s\,4^p ,
+\end{equation}
+and in particular $\psi(y;\pm i\sqrt s)\ne0$. Finally $\psi(y;0)>0$ by Lemma~\ref{lem:ode}(ii).
+
+(b) By (a) the function $X(\kappa)=-\psi'(y;\kappa)/\psi(y;\kappa)$ is analytic in a neighbourhood of the closed half-plane $\operatorname{Re}\kappa\ge0$. We have $X(\bar\kappa)=\overline{X(\kappa)}$, $X(\sqrt\nu)=\chi(y;\nu)$ for $\nu\ge0$, and by \eqref{eq:wronski}
 \[
-  \chi(y;\nu)=\chi(y;0)+\frac\nu\pi\int_0^\infty\frac{4^p\sqrt s\,|\psi(y;i\sqrt s)|^{-2}}{s\,(s+\nu)}\,ds .
+  \operatorname{Im}X(i\sqrt s)=\frac{4^p\sqrt s}{|\psi(y;i\sqrt s)|^2}\qquad(s>0).
 \]
-As $b(y;\nu)=\chi(y;p^2)-\chi(y;\nu)$, integration over $y\in[y_2,y_1]$ yields $L(\nu)=(p^2-\nu)\,\mathcal G(\nu)$ with
+Moreover $X(\kappa)-\kappa$ is bounded in the half-plane $\operatorname{Re}\kappa\ge0$. Indeed $X(\kappa)=\kappa+\frac{2pw}{1-w}+\frac{2w\,\partial_wF(w;\kappa)}{F(w;\kappa)}$, and as $|\kappa|\to\infty$ in this half-plane, $F(w;\kappa)\to(1-w)^p$ and $\partial_wF(w;\kappa)\to-p(1-w)^{p-1}$: the series converge term by term, and they are dominated
+because $\bigl|\frac{\kappa-p+j}{\kappa+1+j}\bigr|\le1+\frac{p+1}{j+1}$ for $\operatorname{Re}\kappa\ge0$ and $j\ge0$. So $X(\kappa)-\kappa\to0$.
+
+(c) For $\nu\in\CC\setminus(-\infty,0]$ let $\chi(\nu)=X(\sqrt\nu)$, with the branch of the root that has positive real part, and let $\chi(0)=X(0)$. By (b) the function $\chi$ is analytic, it extends continuously to both sides of the cut, with the boundary values $X(\pm i\sqrt s)$ at $-s\pm i0$, and $|\chi(\nu)-\chi(0)|\le c\,|\nu|^{1/2}$ for all $\nu$, with a constant $c$.
+Fix $\nu\in\CC\setminus(-\infty,0]$. We apply Cauchy's integral formula to the function $\lambda\mapsto(\chi(\lambda)-\chi(0))/\lambda$ and the contour that consists of the circles $|\lambda|=R$ and $|\lambda|=r$ and of the two sides of the cut between them. The contributions of the circles are $O(R^{-1/2})$ and $O(r^{1/2})$, and
+on the two sides of the cut the function takes conjugate values. For $R\to\infty$ and $r\to0$ we obtain
 \[
-  \mathcal G(\nu)=\int_0^\infty\frac{\varrho(s)}{s+\nu}\,ds,\qquad\varrho(s)=\frac{4^p\sqrt s}{\pi(s+p^2)}\int_{y_2}^{y_1}\frac{dy}{|\psi(y;i\sqrt s)|^2}>0 .
+  \frac{\chi(\nu)-\chi(0)}\nu=\frac1\pi\int_0^\infty\frac{\operatorname{Im}X(i\sqrt s)}{s\,(s+\nu)}\,ds=\frac1\pi\int_0^\infty\frac{4^p\sqrt s\,|\psi(y;i\sqrt s)|^{-2}}{s\,(s+\nu)}\,ds ;
+\]
+the integral converges absolutely, since $0<\operatorname{Im}X(i\sqrt s)\le c\,\sqrt s$.
+
+(d) Let $\nu\ge0$. As $b(y;\nu)=p\coth y-\chi(y;\nu)$ and $b(y;p^2)=0$, we have $b(y;\nu)=\chi(p^2)-\chi(\nu)$, and (c), applied to $p^2$ and (if $\nu>0$) to $\nu$, gives
+\[
+  b(y;\nu)=\frac1\pi\int_0^\infty\frac{4^p\sqrt s}{|\psi(y;i\sqrt s)|^2}\Bigl(\frac{p^2}{s+p^2}-\frac\nu{s+\nu}\Bigr)\frac{ds}s=(p^2-\nu)\int_0^\infty\frac{\varrho_y(s)}{s+\nu}\,ds .
+\]
+\end{proof}
+
+\begin{remark}[A second proof of Theorem~\ref{thm:kernel}]\label{rem:second}
+Lemma~\ref{lem:stieltjes} gives another way to deduce \eqref{eq:toshow}, which avoids the induction in Section~\ref{sec:monotone} and the formula of Fa\`a di Bruno, and which needs Theorem~\ref{thm:cosine} only for the polynomials $(p^2-\nu)^{2i}$, $i\ge1$. (The identity in part (a) of the proof shows that $\chi(y;\cdot)$ maps the upper half-plane into itself;
+the formula in part (c) is its Herglotz representation.) Let $y_1>y_2>0$. Integrating the representation of Lemma~\ref{lem:stieltjes} over $y\in[y_2,y_1]$ we get $L(\nu)=(p^2-\nu)\,\mathcal G(\nu)$ for $0\le\nu\le m^2$, with
+\[
+  \mathcal G(\nu)=\int_0^\infty\frac{\varrho(s)}{s+\nu}\,ds,\qquad\varrho(s)=\int_{y_2}^{y_1}\varrho_y(s)\,dy>0 .
 \]
 The numbers $1/(s+k^2)$, $k\in\ZZ$, are the Fourier coefficients of the positive function $\frac{\pi\cosh(\sqrt s(\pi-\theta))}{\sqrt s\,\sinh(\pi\sqrt s)}$, $0\le\theta\le2\pi$. Hence $\mathcal G(k^2)$, $k\in\ZZ$, are the Fourier coefficients of a nonnegative integrable function $g$, and
 \[
@@ -692,7 +761,7 @@ Let $r>s$. The two inequalities of Lemma~\ref{lem:f0} say that $L_0>-p\log\frac 
 For $p=m=n-1$ the function $\vartheta\mapsto\sum_j(H+|e^{i\vartheta}-x_j|^2)^m$ is a real trigonometric polynomial of degree at most $m$. It is constant if and only if its Fourier coefficients of orders $1,\dots,m$ vanish, and
 Theorem~\ref{thm:fourier} applies. Let now $p>n-1$, and suppose that the function is constant. By Theorem~\ref{thm:fourier}, $x$ is a regular $n$-gon, say with radius $r>0$ and $\theta_j=\theta_1+2\pi(j-1)/n$ after relabelling. The computation in Lemma~\ref{lem:fourier} shows
 that the coefficient of $e^{-in\vartheta}$ is $(-1)^nn\,r^ph_n(Y(r))e^{in\theta_1}$. If $Y(r)>0$, then by \eqref{eq:hkseries} and \eqref{eq:u} $h_n(Y(r))=\frac{(-1)^n(-p)_n}{n!}u(Y(r);n)$, which is not zero because $u>0$ and $p\notin\{0,1,\dots,n-1\}$.
-If $Y(r)=0$, then $H=0$, $r=1$, and $h_n(0)=\Gamma(2p+1)/(\Gamma(p+n+1)\Gamma(p-n+1))\ne0$ since $p-n+1>0$. In both cases we have a contradiction.
+If $Y(r)=0$, then $H=0$, $r=1$, and $h_n(0)=\Gamma(2p+1)/(\Gamma(p+n+1)\Gamma(p-n+1))\ne0$ by the formula in the proof of Lemma~\ref{lem:hk}, since $p-n+1>0$. In both cases we have a contradiction.
 \end{proof}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -721,7 +790,9 @@ $\hat\xi_k=\hat\xi_{n-k}=0$ for $1\le k\le m$. So $\xi_j=\hat\xi_0$ for all $j$,
 \end{proof}
 
 \subsection{A compact family of systems}
-By \eqref{eq:fk} and the binomial theorem, $E_k(x;H)=\sum_jx_j^{\,k}\sum_{l}\gamma_{k,l}|x_j|^{2l}(H+1+|x_j|^2)^{m-2l-k}$, where $0\le l\le\frac{m-k}2$ and $\gamma_{k,l}=\frac{m!}{l!\,(l+k)!\,(m-2l-k)!}$. For $a\in\CC^n$ and real $\alpha,\beta$ define
+By \eqref{eq:fk} and the multinomial theorem, $E_k(x;H)=\sum_jx_j^{\,k}\sum_{l}\gamma_{k,l}|x_j|^{2l}(H+1+|x_j|^2)^{m-2l-k}$, where $0\le l\le\frac{m-k}2$ and $\gamma_{k,l}=\frac{m!}{l!\,(l+k)!\,(m-2l-k)!}$. Since $p=m$ is an integer, the integral in \eqref{eq:fk} is a polynomial in $r$ and $H$, namely
+$f_k(r)=\sum_l\gamma_{k,l}\,r^{2l+k}(H+1+r^2)^{m-2l-k}$; we use it to define $f_k(r)$, and with it $E_k(x;H)$, for all $r\ge0$ and all real $H$. The proof of Lemma~\ref{lem:fourier} then applies without the condition of admissibility: for every $x\in\CC^n$ and every real $H$ the number $(-1)^kE_k(x;H)$ is the coefficient of
+$e^{-ik\vartheta}$ of the trigonometric polynomial $\sum_j(H+|e^{i\vartheta}-x_j|^2)^m$, which has degree at most $m$ and is therefore constant if and only if $E_1(x;H)=\dots=E_m(x;H)=0$. For $a\in\CC^n$ and real $\alpha,\beta$ define
 \begin{equation}\label{eq:Phi}
   \Phi_k(a;\alpha,\beta)=\sum_{j=1}^na_j^{\,k}\sum_{l=0}^{\lfloor(m-k)/2\rfloor}\gamma_{k,l}\,\alpha^l\bigl[\beta(1-\beta)\bigr]^l|a_j|^{2l}\bigl(\beta+(1-\beta)|a_j|^2\bigr)^{m-2l-k}\qquad(1\le k\le m).
 \end{equation}
@@ -740,7 +811,7 @@ For every $(\alpha,\beta)\in\mathcal Q$ the zeros of $\Phi(\cdot\,;\alpha,\beta)
 \end{proposition}
 
 \begin{proof}
-For all $(\alpha,\beta)\in\mathcal Q$ the system has the form of Lemma~\ref{lem:nondeg}, hence regular $n$-gons are zeros. Let $a\in S$ be a zero. If $0<\alpha\le1$ and $0<\beta<1$, then $a$ is a regular $n$-gon by \eqref{eq:EPhi} and Theorem~\ref{thm:main}.
+For all $(\alpha,\beta)\in\mathcal Q$ the system has the form of Lemma~\ref{lem:nondeg} (this is verified at the beginning of the next subsection), hence regular $n$-gons are zeros. Let $a\in S$ be a zero. If $0<\alpha\le1$ and $0<\beta<1$, then $a$ is a regular $n$-gon by \eqref{eq:EPhi} and Theorem~\ref{thm:main}.
 If $\beta=1$, then $\Phi_k=\binom mk\sum_ja_j^{\,k}$; so the power sums of orders $1,\dots,n-1$ of the $a_j$ vanish, and by Newton's identities $\prod_j(z-a_j)=z^n-c$ with $c\ne0$ because $a\ne0$.
 
 In the remaining cases $\beta=0$, or $\alpha=0$ and $0<\beta<1$, only the terms $l=0$ of \eqref{eq:Phi} remain and $\Phi_k=\binom mk\sum_ja_j^{\,k}(\beta+(1-\beta)|a_j|^2)^{m-k}$ with $0\le\beta<1$. We apply
@@ -774,8 +845,8 @@ If $\|a\|=1$, then $\bigl||\zeta|-1\bigr|=\bigl|\|\zeta a^*\|-\|a\|\bigr|\le\|v\
 \end{proof}
 
 \begin{proof}[Proof of \textup{(ii)}]
-We claim that there is $C_n$ with $\dist(a,\mathcal R_n\cap S)\le C_n|\Phi(a;\alpha,\beta)|$ for all $a\in S$ and $(\alpha,\beta)\in\mathcal Q$. Otherwise there are $a_l\in S$ and $(\alpha_l,\beta_l)\in\mathcal Q$, which we may assume to converge to $a$ and $(\alpha,\beta)$, such that
-$\dist(a_l,\mathcal R_n\cap S)>l\,|\Phi(a_l;\alpha_l,\beta_l)|$. Then $\Phi(a;\alpha,\beta)=0$, so $a$ is a regular $n$-gon by Proposition~\ref{prop:square}, and Lemma~\ref{lem:local} gives a contradiction. Now multiply by $\|x\|$ and use \eqref{eq:EPhi}.
+We claim that there is $C_n$ with $\dist(a,\mathcal R_n\cap S)\le C_n|\Phi(a;\alpha,\beta)|$ for all $a\in S$ and $(\alpha,\beta)\in\mathcal Q$. Otherwise there are $a^{(i)}\in S$ and $(\alpha_i,\beta_i)\in\mathcal Q$, $i=1,2,\dots$, which we may assume to converge to $a$ and $(\alpha,\beta)$, such that
+$\dist(a^{(i)},\mathcal R_n\cap S)>i\,|\Phi(a^{(i)};\alpha_i,\beta_i)|$. Then $\Phi(a;\alpha,\beta)=0$, so $a$ is a regular $n$-gon by Proposition~\ref{prop:square}, and Lemma~\ref{lem:local} gives a contradiction. Now multiply by $\|x\|$ and use \eqref{eq:EPhi}.
 \end{proof}
 
 \begin{proof}[Proof of \textup{(iii)}]
@@ -795,6 +866,560 @@ Euler number, which is the sum of the indices, is $(n-1)!$. This agrees with $c_
 \end{proof}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Negative shifts}\label{sec:negative}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+In this section we prove Theorem~\ref{thm:negshift}. For $n=2$ the first statement of Theorem~\ref{thm:main} is true for every real $H$, because $\sum_{j=1,2}(H+|z-x_j|^2)=2H+2+|x_1|^2+|x_2|^2-2\re\bigl(\bar z(x_1+x_2)\bigr)$ for $|z|=1$. Let $n\ge3$. By Theorem~\ref{thm:topology}(iii) the statement is true for $H>-\eta_n$, and by Theorem~\ref{thm:fourier}
+it is true for $-1<H<0$ and all $x$ such that the summands $H+|z-x_j|^2$ are nonnegative on $|z|=1$, that is, $\bigl||x_j|-1\bigr|\ge\sqrt{-H}$ for all $j$. The difficulty lies in the points $x_j$ near the unit circle.
+
+\subsection{The kernel}\label{sec:negkernel}
+In this section $p=m=n-1$ and $n\ge3$. We write $a=m/n$, so that $c_k=1-ak/m$, and we use the polynomials
+\[
+  g_k(C)=\sum_{l=0}^{\lfloor(m-k)/2\rfloor}\gamma_{k,l}\,C^{m-2l-k}\qquad(0\le k\le m)
+\]
+with the coefficients $\gamma_{k,l}=\frac{m!}{l!\,(l+k)!\,(m-2l-k)!}$ of Section~\ref{sec:topology}, and the functions $\beta_k(C)=Cg_k'(C)/g_k(C)$, $C>0$. By the multinomial theorem $g_k(C)$ is the coefficient of $w^k$ in $(C+w+w^{-1})^m$. As $g_k$ is a polynomial of degree $m-k$ with nonnegative coefficients,
+we have $0\le\beta_k\le m-k$, and $\beta_k$ is nondecreasing, because $\log g_k(e^t)$ is a convex function of $t$. Moreover $g_m=1$ and $\beta_m=0$, and $\beta_0<m$ because $g_0$ contains the terms $C^m$ and $m(m-1)C^{m-2}$. For $C_1>C_2>0$ let
+\begin{equation}\label{eq:calV}
+  \mathcal V(C_1,C_2,\theta)=\cosh(m\tau)+2\sum_{k=1}^mc_k\cosh(L_k)\cos k\theta,\qquad\tau=\log\frac{C_1}{C_2},\qquad L_k=\log\frac{g_k(C_1)}{g_k(C_2)}=\int_{C_2}^{C_1}\beta_k(C)\,\frac{dC}C .
+\end{equation}
+
+\begin{theorem}\label{thm:kernelneg}
+Let $n\ge3$. Then $\mathcal V(C_1,C_2,\theta)>0$ for all $C_1>C_2>0$ and all $\theta\in\RR$.
+\end{theorem}
+
+\begin{proposition}\label{prop:negative}
+Let $n\ge3$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If $H<-1$, then there are points $x_1,\dots,x_n$, not all zero, which are not the vertices of a regular $n$-gon, such that $\sum_j(H+|z-x_j|^2)^{n-1}$ is constant on $|z|=1$.
+\item Let $H\ge-1$, and suppose that $\mathcal V(C_1,C_2,\theta)>0$ for all $C_1>C_2>0$ and all $\theta\in\RR$. Then for $x\in\CC^n\setminus\{0\}$ the sum $\sum_j(H+|z-x_j|^2)^{n-1}$ is constant on $|z|=1$ if and only if $x$ is a regular $n$-gon.
+\end{enumerate}
+\end{proposition}
+
+Theorem~\ref{thm:negshift} follows from Proposition~\ref{prop:negative} and Theorem~\ref{thm:kernelneg}.
+
+\begin{proof}
+(i) Let $R=\sqrt{-1-H}$. If $|x|=R$ and $|z|=1$, then $H+|z-x|^2=-2\re(z\bar x)$. If $n$ is even, then $n-1$ is odd, and the sum vanishes identically whenever the points form $n/2$ pairs $\pm x$ on the circle of radius $R$; as $n\ge4$, we may take all pairs equal. If $n$ is odd, then $n-1$ is even, and the sum
+does not change if we replace a vertex $x_1$ of a regular $n$-gon of radius $R$ by $-x_1$.
+
+(ii) As was noted in Section~\ref{sec:topology}, the function $\vartheta\mapsto\sum_j(H+|e^{i\vartheta}-x_j|^2)^m$ is a real trigonometric polynomial of degree at most $m$, and for $1\le k\le m$ its coefficient of $e^{-ik\vartheta}$ is $(-1)^k\sum_jf_k(r_j)e^{ik\theta_j}$, where $x_j=r_je^{i\theta_j}$ and
+$f_k(r)=\sum_l\gamma_{k,l}\,r^{2l+k}(H+1+r^2)^{m-2l-k}$. If $x$ is a regular $n$-gon, the function is invariant under $\vartheta\mapsto\vartheta+2\pi/n$; as its degree is smaller than $n$, it is constant. Conversely, let it be constant, so that $\sum_jf_k(r_j)e^{ik\theta_j}=0$ for $1\le k\le m$.
+As $H+1\ge0$, the functions $f_k$ are positive on $(0,\infty)$, and $f_k(0)=0$ for $k\ge1$. We apply Proposition~\ref{prop:criterion} with $\mathcal A=(0,\infty)$ and $w(r)=r^m$. Then $f_k(r)/w(r)=g_k(C(r))$ with $C(r)=(H+1+r^2)/r$. Let $r\ne s$, $\ell=|\log\frac rs|$ and $\tau=|\log\frac{C(r)}{C(s)}|$.
+From $\bigl|\frac{d\log C}{d\log r}\bigr|=\bigl|\frac{r^2-H-1}{r^2+H+1}\bigr|\le1$ we get $\tau\le\ell$. If $\tau=0$, then all $L_k$ vanish and $V(r,s,\theta)=\cosh m\ell-1+F_n(\theta)>0$. If $\tau>0$, we may assume that $C(r)>C(s)$, because $V$ is symmetric in $r$ and $s$; then
+\[
+  V(r,s,\theta)=\bigl[\cosh m\ell-\cosh m\tau\bigr]+\mathcal V\bigl(C(r),C(s),\theta\bigr)>0 .
+\]
+So the hypothesis of Proposition~\ref{prop:criterion} is satisfied, and $x$ is a regular $n$-gon.
+\end{proof}
+
+The kernel $V(r,s,\theta)$ depends on $H$ only through $\ell\ge\tau$ and through the numbers $C(r)$, $C(s)$. For $H=-1$ we have $C(r)=r$ and $\ell=\tau$; so $\mathcal V$ is the pair kernel for $H=-1$, and this is the extremal case.
+
+If $C=2\cosh y$ with $y\ge0$, then $g_k(C)=h_k(y)$ for $p=m$, as one sees by comparing \eqref{eq:hk} with the definition of $g_k$. So for $C_2\ge2$ Theorem~\ref{thm:kernelneg} follows from Theorem~\ref{thm:kernel} and $0\le L_0<m\tau$. For $C<2$ the situation is different: the functions $g_k$ with $m-k$ even and with $m-k$ odd then belong to two different solutions of a
+differential equation, and the numbers $\beta_k(C)$ are not the values at $\nu=k^2$ of a function of $\nu$ whose derivatives alternate in sign (for $C\to0$ they tend to $0$ if $m-k$ is even and to $1$ if $m-k$ is odd). We give two arguments. The first one, in Section~\ref{sec:toeplitz}, works for $n\le29$ and uses a computation; the second one, in
+Sections~\ref{sec:evensol}--\ref{sec:products}, works for $n\ge30$. Both use the following consequence of Lemma~\ref{lem:stieltjes}.
+
+\begin{lemma}\label{lem:KC}
+Let $C>2$. There is a positive integrable function $\mathcal K_C$ on the circle whose Fourier coefficients $\widehat{\mathcal K}_C(k)=\frac1{2\pi}\int_0^{2\pi}\mathcal K_C(\theta)e^{-ik\theta}\,d\theta$ satisfy
+\[
+  \beta_{|k|}(C)=(m^2-k^2)\,\widehat{\mathcal K}_C(k)\qquad\text{for all integers $k$ with }|k|\le m .
+\]
+Moreover $\beta_k(2)=(m^2-k^2)/(2m-1)$ for $0\le k\le m$.
+\end{lemma}
+
+\begin{proof}
+Let $C=2\cosh y$, $y>0$. Since $g_k(2\cosh y)=h_k(y)$ and $u(\cdot\,;k)$ is a positive multiple of $h_k$, we have $\beta_k(C)=\coth(y)\,b(y;k^2)$ with the function $b$ of Section~\ref{sec:monotone} for $p=m$. By Lemma~\ref{lem:stieltjes}, $b(y;\nu)=(m^2-\nu)\int_0^\infty\varrho_y(s)\,ds/(s+\nu)$ for $\nu\ge0$, with $\varrho_y>0$
+and $\int_0^\infty\varrho_y(s)\,ds/s<\infty$. For $0\le\theta\le2\pi$ let
+\[
+  \mathcal K_C(\theta)=\coth(y)\int_0^\infty\varrho_y(s)\,\frac{\pi\cosh(\sqrt s(\pi-\theta))}{\sqrt s\,\sinh(\pi\sqrt s)}\,ds .
+\]
+The numbers $1/(s+k^2)$, $k\in\ZZ$, are the Fourier coefficients of the positive function of $\theta$ under the integral sign. By the theorems of Tonelli and Fubini, $\mathcal K_C$ is integrable and $\widehat{\mathcal K}_C(k)=\coth(y)\int_0^\infty\varrho_y(s)\,ds/(s+k^2)$ for all $k\in\ZZ$. For $|k|<m$ this is
+the assertion, and for $|k|=m$ both sides of the asserted identity vanish. Finally $g_k(2)=\binom{2m}{m+k}$, because $2+w+w^{-1}=(w^{1/2}+w^{-1/2})^2$, and $g_k'(C)$ is $m$ times the coefficient of $w^k$ in $(C+w+w^{-1})^{m-1}$, so that $g_k'(2)=m\binom{2m-2}{m-1+k}$
+and $\beta_k(2)=2m\binom{2m-2}{m-1+k}\big/\binom{2m}{m+k}=(m^2-k^2)/(2m-1)$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:kernelneg} for $n\le29$}\label{sec:toeplitz}
+By \eqref{eq:fejer} and $L_m=0$ we have $\mathcal V=F_n(\theta)+(\cosh m\tau-1)+2\sum_{k=1}^{m-1}c_k(\cosh L_k-1)\cos k\theta$.
+
+\emph{The case $n\le4$.} We have $0\le L_k\le(m-k)\tau$. As $(\cosh a\tau-1)/a^2$ is a nondecreasing function of $a>0$,
+\[
+  \mathcal V(C_1,C_2,\theta)\ge F_n(\theta)+(\cosh m\tau-1)-2\sum_{k=1}^{m-1}c_k(\cosh L_k-1)\ge F_n(\theta)+(\cosh m\tau-1)\Bigl(1-2\sum_{k=1}^{m-1}c_k\frac{(m-k)^2}{m^2}\Bigr).
+\]
+The last bracket is $\frac23$ for $n=3$ and $\frac29$ for $n=4$. Hence $\mathcal V>0$.
+
+\emph{A sufficient condition for all $n$.} For $C>0$ let $T(C)$ be the symmetric Toeplitz matrix of order $m$ with the entries $\frac1m$ on the diagonal and $\beta_k(C)/(m^2-k^2)$ at the places $(i,j)$ with $|i-j|=k$, $1\le k<m$. We claim that $\mathcal V>0$ if $T(C)$ is positive definite for all $C>0$. Indeed, the integral of
+$T(e^t)$ over $\log C_2\le t\le\log C_1$ is then a positive definite Toeplitz matrix with the entries $P_0=\tau/m$ and $P_k=L_k/(m^2-k^2)$, $1\le k<m$. Expanding the hyperbolic cosines we get
+\[
+  \mathcal V(C_1,C_2,\theta)=F_n(\theta)+\sum_{i\ge1}\frac1{(2i)!}\sum_{|k|<m}c_{|k|}(m^2-k^2)^{2i}P_{|k|}^{2i}e^{ik\theta} .
+\]
+By Theorem~\ref{thm:cosine} for the function $(m^2-\nu)^{2i}$, the trigonometric polynomial $\vartheta\mapsto\sum_{|k|<m}c_{|k|}(m^2-k^2)^{2i}e^{ik(\theta+\vartheta)}$ is nonnegative. By the theorem of Fej\'er and Riesz it has the form $\bigl|\sum_{j=0}^{m-1}\alpha_je^{ij\vartheta}\bigr|^2$, and
+the inner sum above is $\sum_{j,l}\alpha_j\bar\alpha_l\,P_{|j-l|}^{2i}$. This is positive, because the entrywise powers of a positive definite matrix are positive definite by Schur's theorem, and $(\alpha_j)\ne0$. This proves the claim.
+
+\emph{The matrix $T(C)$ for $C\ge2$.} By Lemma~\ref{lem:KC}, for $C>2$ the numbers $\beta_k(C)/(m^2-k^2)$, $0\le k<m$, are Fourier coefficients of a positive function; so the Toeplitz matrix formed with them is positive definite. As $\beta_0(C)/m^2\le\frac1m$, the matrix $T(C)$ is positive definite, too.
+For $C=2$ we have $\beta_k(2)/(m^2-k^2)=\frac1{2m-1}<\frac1m$, with the same conclusion.
+
+\emph{The matrix $T(C)$ for $0<C\le2$.} If $a_0\le C\le b_0$, then the entries of $T(C)-T(a_0)$ lie between $0$ and those of $T(b_0)-T(a_0)$, because the $\beta_k$ are nondecreasing. So the norm of $T(C)-T(a_0)$ is at most the largest row sum $\varrho_0$ of $T(b_0)-T(a_0)$, and $T(C)$ is positive definite if $T(a_0)-\varrho_0I$ is. For $a_0=0$ we take the limits of $\beta_k(C)$ as $C\to0$, which are $0$ if $m-k$ is even and $1$ if $m-k$ is odd.
+For every $n$ with $3\le n\le29$ we have covered $(0,2]$ by finitely many intervals (between $8$ and $373$) on which a criterion of this kind was verified in exact integer arithmetic; see Remark~\ref{rem:computer}. This proves Theorem~\ref{thm:kernelneg} for $n\le29$.
+
+For $n=30$ the matrix $T(C)$ is no longer positive semidefinite for all $C$ (for instance at $C=0.745$), so that this argument does not extend.
+
+\subsection{The differential equation in the variable $C$}\label{sec:evensol}
+In the rest of this section we prove Theorem~\ref{thm:kernelneg} for $n\ge30$. For a complex parameter $\nu$ consider the equation
+\begin{equation}\label{eq:odeC}
+  (C^2-4)\,g''+(1-2m)\,C\,g'+(m^2-\nu)\,g=0,\qquad{}'=\frac d{dC}.
+\end{equation}
+The substitution $C=2\cosh y$ turns it into the equation of Lemma~\ref{lem:ode}(i) with $p=m$ and $\kappa^2=\nu$. Here we need it for $|C|<2$. Let $g_{\mathrm e}(C;\nu)$ and $g_{\mathrm o}(C;\nu)$ be the solutions with
+$g_{\mathrm e}(0)=1$, $g_{\mathrm e}'(0)=0$ and $g_{\mathrm o}(0)=0$, $g_{\mathrm o}'(0)=1$.
+
+\begin{lemma}\label{lem:even}
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item With $z=C^2/4$,
+\[
+  g_{\mathrm e}(C;\nu)=\sum_{s\ge0}\frac{z^s}{(2s)!}\prod_{i=0}^{s-1}\bigl((m-2i)^2-\nu\bigr),\qquad
+  g_{\mathrm o}(C;\nu)=C\sum_{s\ge0}\frac{z^s}{(2s+1)!}\prod_{i=0}^{s-1}\bigl((m-1-2i)^2-\nu\bigr).
+\]
+The series and their derivatives with respect to $C$ converge locally uniformly on $\{|C|<2\}\times\CC$; so $g_{\mathrm e}$ and $g_{\mathrm o}$ are analytic functions of $(C,\nu)$. Moreover $g_{\mathrm e}(\cdot\,;m^2)=1$.
+\item For $0\le k\le m$ the polynomial $g_k$ solves \eqref{eq:odeC} with $\nu=k^2$. It is a positive multiple of $g_{\mathrm e}(\cdot\,;k^2)$ if $m-k$ is even, and of $g_{\mathrm o}(\cdot\,;k^2)$ if $m-k$ is odd.
+\item Let $\nu<m(m+1)$ be real. Then $g_{\mathrm e}(C;\nu)\ge(1-C^2/4)^{m/2}$ for $|C|<2$, and $g_{\mathrm o}(C;\nu)>0$ for $0<C<2$.
+\item $g_{\mathrm e}\,\partial_Cg_{\mathrm o}-g_{\mathrm o}\,\partial_Cg_{\mathrm e}=(1-C^2/4)^{m-1/2}$ for $|C|<2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) A power series $\sum_jq_jC^j$ solves \eqref{eq:odeC} if and only if $4(j+1)(j+2)\,q_{j+2}=\bigl((m-j)^2-\nu\bigr)q_j$ for all $j\ge0$, because $j(j-1)+(1-2m)j+m^2=(m-j)^2$. This gives the two series. For bounded $\nu$ the quotient of consecutive terms
+tends to $z$ uniformly, and $|z|<1$. For $\nu=m^2$ all terms of the first series with $s\ge1$ vanish.
+
+(ii) Let $q_j=\gamma_{k,l}$ for $j=m-2l-k$, $0\le l\le\frac{m-k}2$, and $q_j=0$ for all other $j$. The recurrence holds with $\nu=k^2$: for $j=m-2l-k$ we have $(m-j)^2-k^2=4l(l+k)$, and $\gamma_{k,l-1}/\gamma_{k,l}=l(l+k)/\bigl((j+1)(j+2)\bigr)$ if $l\ge1$, while
+both sides vanish if $l=0$. As $g_k$ has the parity of $m-k$, it is a multiple of $g_{\mathrm e}(\cdot\,;k^2)$ or of $g_{\mathrm o}(\cdot\,;k^2)$; the factor is $g_k(0)=\gamma_{k,(m-k)/2}>0$ or $g_k'(0)=\gamma_{k,(m-k-1)/2}>0$.
+
+(iii) Let $g$ be a solution of \eqref{eq:odeC} and $\Psi(\phi)=g(2\cos\phi)/\sin^m\phi$ for $0<\phi<\pi$. A direct computation, analogous to Lemma~\ref{lem:ode}(ii), gives
+\[
+  \Psi''=\Bigl(\frac{m(m+1)}{\sin^2\phi}-\nu\Bigr)\Psi ,
+\]
+and the factor on the right is positive since $\nu<m(m+1)$. For $g=g_{\mathrm e}$ the function $\Psi$ is symmetric about $\frac\pi2$, with $\Psi(\frac\pi2)=1$ and $\Psi'(\frac\pi2)=0$. As long as $\Psi>0$ to the right of $\frac\pi2$ it is convex, hence nondecreasing and at least $1$; so $\Psi$ cannot reach $0$,
+and $\Psi\ge1$ on $(0,\pi)$. This is the first inequality. For $g=g_{\mathrm o}$ let $\Psi_1(s)=\Psi(\frac\pi2-s)$, $0\le s<\frac\pi2$. Then $\Psi_1(0)=0$, $\Psi_1'(0)=2$, and in the same way $\Psi_1'\ge2$ and $\Psi_1(s)\ge2s$.
+
+(iv) By \eqref{eq:odeC} the Wronskian $W$ satisfies $(C^2-4)W'=(2m-1)\,C\,W$, and $W(0)=1$.
+\end{proof}
+
+For $0<C<2$ and real $\nu<m(m+1)$ let
+\[
+  b_{\mathrm e}(C;\nu)=C\,\partial_C\log g_{\mathrm e}(C;\nu),\qquad b_{\mathrm o}(C;\nu)=C\,\partial_C\log g_{\mathrm o}(C;\nu).
+\]
+By Lemma~\ref{lem:even} these functions are real analytic in $(C,\nu)$, and $b_{\mathrm e}(C;m^2)=0$. By Lemma~\ref{lem:even}(ii), for integers $0\le k\le m$ the function $\beta_k$ coincides on $(0,2)$ with $b_{\mathrm e}(\cdot\,;k^2)$ if $m-k$ is even, and with $b_{\mathrm o}(\cdot\,;k^2)$ if $m-k$ is odd. We write
+\[
+  z=\frac{C^2}4,\qquad\rho=\frac4{C^2}-1=\frac{1-z}z>0,\qquad v=m^2-\nu,\qquad\dot f=C\,\partial_Cf=2z\,\partial_zf .
+\]
+Inserting $g'=bg/C$ and $g''=g(\dot b+b^2-b)/C^2$ into \eqref{eq:odeC} we see that $b=b_{\mathrm e}$ and $b=b_{\mathrm o}$ satisfy the Riccati equation
+\begin{equation}\label{eq:riccati}
+  \rho\,\dot b=v-\rho\,b^2-(2m-1-\rho)\,b .
+\end{equation}
+From Lemma~\ref{lem:even}(i) we get the expansions, for fixed $\nu$ and $z\to0$,
+\begin{equation}\label{eq:bexp}
+  b_{\mathrm e}=vz-\frac{v(v+2m-2)}3\,z^2+O(z^3),\qquad b_{\mathrm o}=1+\frac{(m-1)^2-\nu}3\,z+O(z^2);
+\end{equation}
+both functions are analytic in $(z,\nu)$ near $z=0$, and the expansions may be differentiated with respect to $\nu$. We shall use the following elementary principle several times.
+
+\textup{(P)} \emph{Let $f$ be a differentiable function on $(0,2)$ which is positive near $0$. If $\dot f(C)>0$ at every zero $C$ of $f$, then $f>0$ on $(0,2)$.} Indeed, at the smallest zero of $f$ we would have $\dot f\le0$.
+
+\begin{lemma}\label{lem:exponent}
+Let $0<C<2$, let $\nu<m^2$ be real, $v=m^2-\nu$ and $b=b_{\mathrm e}(C;\nu)$. Then
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $0<b<\dfrac v{\rho+(2m+1)/3}$ and $\rho\,b^2<v$;
+\item $\partial_\nu b<0$, and the function $\sigma(C;\nu)=-(m^2-\nu)\,\partial_\nu\log b_{\mathrm e}(C;\nu)$ satisfies $\frac12<\sigma<1$;
+\item $\dfrac1\sigma-1<\dfrac{3\,(m^2-\nu)}{8m+4}$;
+\item $0<\partial_\nu\sigma<\dfrac{\sigma(1-\sigma)}{m^2-\nu}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+All functions below are real analytic in $(C,\nu)$. We write $\partial_v=-\partial_\nu$ for the derivative with respect to $v$ at fixed $C$; it commutes with $f\mapsto\dot f$. We recall that $\dot\rho=-2(\rho+1)$.
+
+\emph{Step 1: $b>0$.} By \eqref{eq:bexp}, $b>0$ near $0$. At a zero of $b$ the equation \eqref{eq:riccati} gives $\rho\,\dot b=v>0$. So $b>0$ by \textup{(P)}.
+
+\emph{Step 2: $\eta:=\partial_vb>0$.} Differentiating \eqref{eq:riccati} we get
+\begin{equation}\label{eq:eta}
+  \rho\,\dot\eta+(2\rho\,b+2m-1-\rho)\,\eta=1 .
+\end{equation}
+By \eqref{eq:bexp}, $\eta=z+O(z^2)>0$ near $0$, and at a zero of $\eta$ we have $\rho\,\dot\eta=1$. So $\eta>0$ by \textup{(P)}; this is the first assertion of (ii).
+
+\emph{Step 3: $\varpi:=b\sqrt{\rho/v}<1$.} From \eqref{eq:riccati} and $\dot\rho=-2(\rho+1)$,
+\begin{equation}\label{eq:varpi}
+  \rho\,\dot\varpi=\sqrt{\rho/v}\,\bigl[v-\rho\,b^2-2m\,b\bigr]=\sqrt{\rho v}\,(1-\varpi^2)-2m\,\varpi .
+\end{equation}
+By \eqref{eq:bexp}, $\varpi=\sqrt{vz}\,(1+O(z))$, so $1-\varpi>0$ near $0$. Where $\varpi=1$, the derivative of $1-\varpi$ is $2m/\rho>0$. So $\varpi<1$ by \textup{(P)}, that is, $\rho\,b^2<v$.
+
+\emph{Step 4: $f_1:=\dfrac v{\rho+c_0}-b>0$, where $c_0=\frac{2m+1}3$.} We have $v/(\rho+c_0)=vz/(1-(1-c_0)z)=vz+v(1-c_0)z^2+O(z^3)$, and with \eqref{eq:bexp} $f_1=\frac{v^2}3z^2+O(z^3)>0$ near $0$. At a zero of $f_1$ we have $b=v/(\rho+c_0)$, and \eqref{eq:riccati} gives
+\[
+  \rho\,\dot f_1=\frac{2v\rho(\rho+1)}{(\rho+c_0)^2}-v+\frac{\rho v^2}{(\rho+c_0)^2}+\frac{(2m-1-\rho)\,v}{\rho+c_0}
+  =\frac{v\,\bigl[\rho\,(v+2m+1-3c_0)+c_0(2m-1-c_0)\bigr]}{(\rho+c_0)^2}=\frac{v\,\bigl[\rho\,v+c_0(4m-4)/3\bigr]}{(\rho+c_0)^2}>0 .
+\]
+So $f_1>0$ by \textup{(P)}. This proves (i). It follows that $\rho\,b^2<vb-c_0b^2\le v^2/(4c_0)$, that is,
+\begin{equation}\label{eq:rb2}
+  \rho\,b^2<\frac{3v^2}{8m+4}.
+\end{equation}
+
+\emph{Step 5: $\varepsilon:=\dfrac b{v\eta}-1$ satisfies $0<\varepsilon<1$.} Note that $\sigma=v\eta/b$, so that $\varepsilon=\frac1\sigma-1$. From \eqref{eq:riccati} and \eqref{eq:eta} one computes
+\begin{equation}\label{eq:eps}
+  \rho\,\dot\varepsilon=(1+\varepsilon)\Bigl(\rho\,b-\frac{v\,\varepsilon}b\Bigr),
+\end{equation}
+and \eqref{eq:bexp} gives $\varepsilon=\frac v3z+O(z^2)$; note that $\varepsilon=(b/z)/(v\eta/z)-1$ is analytic in $(z,\nu)$ near $z=0$. So $\varepsilon>0$ and $1-\varepsilon>0$ near $0$. At a zero of $\varepsilon$ we have $\rho\,\dot\varepsilon=\rho\,b>0$; where $\varepsilon=1$, the derivative of $1-\varepsilon$ is $2(v-\rho\,b^2)/(\rho\,b)>0$ by Step~3. By \textup{(P)}, $0<\varepsilon<1$, which is (ii).
+
+\emph{Step 6: $\varepsilon<\varepsilon_0:=\dfrac{3v}{8m+4}$.} This is (iii). Near $0$ it holds because $\varepsilon\to0$. Where $\varepsilon=\varepsilon_0$, the derivative of $\varepsilon_0-\varepsilon$ is $(1+\varepsilon_0)(v\varepsilon_0-\rho\,b^2)/(\rho\,b)$ by \eqref{eq:eps}, and this is positive by \eqref{eq:rb2}. Now apply \textup{(P)}.
+
+\emph{Step 7: $f_2:=v-\rho\,b^2-m\,b>0$.} By \eqref{eq:bexp}, $f_2\to v>0$ as $z\to0$. At a zero of $f_2$ the equation \eqref{eq:riccati} reads $\rho\,\dot b=-(m-1-\rho)\,b$, and therefore
+\[
+  \rho\,\dot f_2=2\rho(\rho+1)\,b^2-(2\rho\,b+m)\,\rho\,\dot b=m\,b\,\bigl(2\rho\,b+m-1-\rho\bigr).
+\]
+Moreover (i) gives $b(\rho+c_0)<v=\rho\,b^2+m\,b$ at such a point, hence $\rho\,b>\rho+c_0-m$ and $2\rho\,b+m-1-\rho>\rho+2c_0-m-1=\rho+\frac{m-1}3>0$. So $f_2>0$ by \textup{(P)}.
+
+\emph{Step 8: $\varepsilon<\varpi$.} Near $0$ we have $\varpi-\varepsilon=\sqrt{vz}\,(1+o(1))>0$. Where $\varepsilon=\varpi$, we have $b=\varpi\sqrt{v/\rho}$, and \eqref{eq:varpi}, \eqref{eq:eps} give
+\[
+  \rho\,\frac d{d\log C}(\varpi-\varepsilon)=\sqrt{\rho v}\,(1-\varpi^2)-2m\,\varpi-(1+\varpi)\bigl(\varpi\sqrt{\rho v}-\sqrt{\rho v}\bigr)=2\sqrt{\rho v}\,(1-\varpi^2)-2m\,\varpi=2\sqrt{\rho/v}\;f_2>0
+\]
+by Step~7. So $\varepsilon<\varpi$ by \textup{(P)}.
+
+\emph{Step 9: $0<\partial_v\varepsilon<\varepsilon/v$.} Let $\varepsilon_v=\partial_v\varepsilon$. Differentiating \eqref{eq:eps} with respect to $v$ and using $\eta=b/(v(1+\varepsilon))$ we obtain
+\begin{equation}\label{eq:epsv}
+  \rho\,\dot\varepsilon_v+N\,\varepsilon_v=\frac{\varpi^2-\varepsilon^2}b,\qquad N:=\frac vb\,(1+2\varepsilon)-\rho\,b ,
+\end{equation}
+and from \eqref{eq:eps} and \eqref{eq:epsv}, for $f_3:=\varepsilon/v-\varepsilon_v$,
+\begin{equation}\label{eq:f3}
+  \rho\,\dot f_3+N\,f_3=\frac{2\varepsilon^2}b .
+\end{equation}
+Since $\varepsilon=\frac v3z+O(z^2)$, we have $\varepsilon_v=\frac z3+O(z^2)>0$ near $0$, and at a zero of $\varepsilon_v$ the equation \eqref{eq:epsv} gives $\rho\,\dot\varepsilon_v=(\varpi^2-\varepsilon^2)/b>0$ by Steps~5 and~8. So $\varepsilon_v>0$ by \textup{(P)}.
+The function $f_3$ is analytic in $z$ near $0$, and $f_3=c_2z^2+O(z^3)$, because the coefficient of $z$ in $\varepsilon$ is $\frac v3$. As $z\to0$ we have $\rho\,\dot f_3=2(1-z)\,\partial_zf_3=4c_2z+O(z^2)$, $N=z^{-1}+O(1)$ and $2\varepsilon^2/b=\frac{2v}9z+O(z^2)$; so \eqref{eq:f3} gives $5c_2=\frac{2v}9$, and
+$f_3=\frac{2v}{45}z^2+O(z^3)>0$ near $0$. At a zero of $f_3$ we have $\rho\,\dot f_3=2\varepsilon^2/b>0$. So $f_3>0$ by \textup{(P)}.
+
+Finally $\sigma=1/(1+\varepsilon)$ gives $\partial_\nu\sigma=\sigma^2\varepsilon_v$ and $\sigma^2\varepsilon/v=\sigma(1-\sigma)/v$; so Step~9 is (iv).
+\end{proof}
+
+\begin{lemma}\label{lem:bobe}
+Let $0<C<2$ and let $\nu\le m^2$ be real. Then $0<b_{\mathrm o}(C;\nu)-b_{\mathrm e}(C;\nu)<1$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:even}(iv) and (iii), $d:=b_{\mathrm o}-b_{\mathrm e}=C\,(1-C^2/4)^{m-1/2}/(g_{\mathrm e}\,g_{\mathrm o})>0$. Subtracting the equations \eqref{eq:riccati} for $b_{\mathrm o}$ and $b_{\mathrm e}$ we get
+\[
+  \rho\,\dot d=-d\,\bigl[\rho\,(2b_{\mathrm e}+d)+2m-1-\rho\bigr].
+\]
+By \eqref{eq:bexp}, $d=1-\frac{2v+2m-1}3z+O(z^2)$ with $v=m^2-\nu\ge0$, so $1-d>0$ near $0$. Where $d=1$, the derivative of $1-d$ is $(2\rho\,b_{\mathrm e}+2m-1)/\rho>0$, because $b_{\mathrm e}\ge0$ by Lemma~\ref{lem:exponent}(i) and $b_{\mathrm e}(\cdot\,;m^2)=0$. So $d<1$ by \textup{(P)}.
+\end{proof}
+
+\subsection{The decomposition of the kernel}\label{sec:decomp}
+For integers $0\le k\le m$ we define the \emph{interpolated exponents}
+\[
+  \tilde\beta_k(C)=b_{\mathrm e}(C;k^2)\quad(0<C<2),\qquad\tilde\beta_k(C)=\beta_k(C)\quad(C\ge2).
+\]
+By Lemma~\ref{lem:exponent}(i) and Lemma~\ref{lem:bobe},
+\begin{equation}\label{eq:tildebeta}
+  \tilde\beta_k=\beta_k\quad\text{if $m-k$ is even},\qquad0<\beta_k-\tilde\beta_k<1\ \text{ on }(0,2)\quad\text{if $m-k$ is odd},\qquad0\le\tilde\beta_k\le\beta_k\le m-k .
+\end{equation}
+The functions $\tilde\beta_k$ are bounded, and continuous on $(0,2)$ and on $[2,\infty)$. The point of the definition is that for $C<2$ the numbers $\tilde\beta_k(C)$, $0\le k\le m$, are the values at $\nu=k^2$ of the single analytic function $\nu\mapsto b_{\mathrm e}(C;\nu)$, to which Lemma~\ref{lem:exponent} applies.
+
+Let $C_1>C_2>0$, $\tau=\log(C_1/C_2)$, and
+\[
+  \Lambda_k=\int_{C_2}^{C_1}\tilde\beta_k(C)\,\frac{dC}C\qquad(0\le k\le m).
+\]
+By \eqref{eq:tildebeta},
+\begin{equation}\label{eq:LamL}
+  0\le\Lambda_k\le L_k\le(m-k)\tau,\qquad\Lambda_k=L_k\ \text{ if $m-k$ is even or $C_2\ge2$},\qquad\Lambda_m=L_m=0 .
+\end{equation}
+Let
+\begin{align}
+  M(\theta)&=\sum_{|k|\le m}c_{|k|}\bigl(\cosh\Lambda_{|k|}-1\bigr)e^{ik\theta},\label{eq:Mdef}\\
+  S&=\cosh(m\tau)-\cosh\Lambda_0-2\sum\nolimits'c_k\bigl(\cosh L_k-\cosh\Lambda_k\bigr),\label{eq:slack}
+\end{align}
+where $\sum'$ denotes the sum over all $k$ with $0<k<m$ and $m-k$ odd. (If $m$ is odd and $C_2<2$, then $\Lambda_0<L_0$; this plays no role, because $L_0$ does not occur in $\mathcal V$.)
+
+\begin{lemma}\label{lem:decomp}
+$\mathcal V(C_1,C_2,\theta)\ge F_n(\theta)+M(\theta)+S$ for all $\theta\in\RR$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:fejer}, $F_n+M=\cosh\Lambda_0+2\sum_{k=1}^mc_k\cosh(\Lambda_k)\cos k\theta$. By \eqref{eq:LamL} the terms with $m-k$ even cancel in $\mathcal V-F_n-M$, and we obtain
+\[
+  \mathcal V-F_n-M-S=2\sum\nolimits'c_k\bigl(\cosh L_k-\cosh\Lambda_k\bigr)(1+\cos k\theta)\ \ge0,
+\]
+because $L_k\ge\Lambda_k\ge0$.
+\end{proof}
+
+\begin{lemma}\label{lem:slack}
+Let $n\ge8$. Then $S>0$ for all $C_1>C_2>0$.
+\end{lemma}
+
+\begin{proof}
+Let $\tau_1$ be the length of the part of the interval $[\log C_2,\log C_1]$ that lies below $\log2$, and $\tau_2=\tau-\tau_1$. If $\tau_1=0$, then $C_2\ge2$ and $S=\cosh(m\tau)-\cosh L_0$ by \eqref{eq:LamL}; this is positive, because $\beta_0<m$ gives $0\le L_0<m\tau$. Let $\tau_1>0$, and put
+\[
+  \bar\beta_k=\beta_k(2)=\frac{m^2-k^2}{2m-1},\qquad B_k=\bar\beta_k\,\tau_1+(m-k)\,\tau_2,\qquad B=B_0,\qquad h=(m-\bar\beta_0)\,\tau_1=\frac{m(m-1)}{2m-1}\,\tau_1
+\]
+(see Lemma~\ref{lem:KC}). Since $\beta_k$ is nondecreasing, we have $\beta_k\le\bar\beta_k$ on $(0,2]$, and $\beta_k\le m-k$ everywhere. Hence $\Lambda_k\le L_k\le B_k\le B$ for all $k$, and $B>0$. Let $0<k<m$ with $m-k$ odd. By \eqref{eq:tildebeta} we have $0\le L_k-\Lambda_k\le\tau_1$. By the mean value theorem, and since $\sinh(s)/s$ is increasing on $(0,\infty)$,
+\[
+  \cosh L_k-\cosh\Lambda_k\le(L_k-\Lambda_k)\sinh L_k\le\tau_1\sinh B_k\le\tau_1\,\frac{B_k}B\,\sinh B .
+\]
+On the other hand $m\tau=B+h$ and $\Lambda_0\le B$, so that
+\[
+  \cosh(m\tau)-\cosh\Lambda_0\ \ge\ \int_B^{B+h}\sinh s\,ds\ \ge\ \frac{\sinh B}B\int_B^{B+h}s\,ds=\frac{\sinh B}B\,h\,\Bigl(B+\frac h2\Bigr).
+\]
+Inserting the values of $h$, $B$ and $B_k$ we obtain
+\[
+  S\ \ge\ \frac{\tau_1\sinh B}B\,\Bigl[\tau_1\Bigl(\frac{m^2-\bar\beta_0^2}2-2\Sigma_1\Bigr)+\tau_2\Bigl(m(m-\bar\beta_0)-2\Sigma_2\Bigr)\Bigr],\qquad\Sigma_1=\sum\nolimits'c_k\,\bar\beta_k,\quad\Sigma_2=\sum\nolimits'c_k\,(m-k).
+\]
+As $\bar\beta_k\le m-k$ for $k\le m-1$, we have $\Sigma_1\le\Sigma_2$. With $j=m-k$ we have $c_k=(j+1)/n$, so $\Sigma_2=\frac1n\sum j(j+1)$ over the odd $j$ with $1\le j\le m-1$. For a convex function $f$ we have $f(j)\le\frac12\int_{j-1}^{j+1}f$; applied to $f(t)=t(t+1)$ this gives
+\[
+  \Sigma_2\le\frac1{2n}\int_0^mt(t+1)\,dt=\frac{m^2(2m+3)}{12\,n}.
+\]
+Therefore
+\[
+  m(m-\bar\beta_0)-2\Sigma_2\ \ge\ \frac{m^2(m-1)}{2m-1}-\frac{m^2(2m+3)}{6n}=\frac{m^2\,(2m^2-4m-3)}{6n\,(2m-1)},
+\]
+\[
+  \frac{m^2-\bar\beta_0^2}2-2\Sigma_1\ \ge\ \frac{m^2(3m-1)(m-1)}{2\,(2m-1)^2}-\frac{m^2(2m+3)}{6n}=\frac{m^3\,(m^2-7m+1)}{6n\,(2m-1)^2},
+\]
+and both are positive for $m\ge7$. Since $\tau_1>0$, it follows that $S>0$.
+\end{proof}
+
+For $J\ge1$ and $\zeta=(\zeta_1,\dots,\zeta_J)\in(0,\infty)^J$ let
+\[
+  M_J(\theta;\zeta)=\sum_{|k|\le m}c_{|k|}\prod_{j=1}^J\tilde\beta_{|k|}(\zeta_j)\,e^{ik\theta} .
+\]
+
+\begin{proposition}\label{prop:products}
+Let $n\ge30$. Then $M_J(\theta;\zeta)\ge0$ for all $J\ge2$, $\zeta\in(0,\infty)^J$ and $\theta\in\RR$. Consequently $M(\theta)\ge0$ for all $C_1>C_2>0$ and all $\theta\in\RR$.
+\end{proposition}
+
+The first statement is proved in Section~\ref{sec:products}. The second one follows from it: $\Lambda_k^J$ is the integral of $\prod_j\tilde\beta_k(e^{s_j})$ over the cube $[\log C_2,\log C_1]^J$, and expanding the hyperbolic cosines in \eqref{eq:Mdef} we get
+\begin{equation}\label{eq:Mexp}
+  M(\theta)=\sum_{i\ge1}\frac1{(2i)!}\int_{[\log C_2,\log C_1]^{2i}}M_{2i}\bigl(\theta;e^{s_1},\dots,e^{s_{2i}}\bigr)\,ds_1\cdots ds_{2i} .
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:kernelneg} for $n\ge30$]
+By Lemma~\ref{lem:decomp}, Proposition~\ref{prop:products} and $F_n\ge0$ we have $\mathcal V(C_1,C_2,\theta)\ge S$, and $S>0$ by Lemma~\ref{lem:slack}.
+\end{proof}
+
+\subsection{Proof of Proposition~\ref{prop:products}}\label{sec:products}
+The proof uses Poisson summation and an integrating factor for a Fourier transform. In the case in which all factors $A_j$ below are equal to $1-x^2$, this is the argument by which Khandhawit and Nikolov prove Lemma~3 of~\cite{KN}; we took the method from there. What is new is that it is applied to the functions $b_{\mathrm e}(C;m^2x^2)$, which are controlled by Lemma~\ref{lem:exponent}.
+
+\begin{lemma}\label{lem:poisson}
+Let $\omega\in C^2[0,1]$ be real with $\omega(1)=0$, and let $\widehat\omega(\xi)=\int_0^1\omega(x)\cos(\xi x)\,dx$ for $\xi\in\RR$. Then $\widehat\omega(\xi)=O(\xi^{-2})$ as $|\xi|\to\infty$, and
+\begin{equation}\label{eq:poisson}
+  \sum_{|k|\le m}\omega\Bigl(\frac{|k|}m\Bigr)e^{ik\theta}=2m\sum_{l\in\ZZ}\widehat\omega\bigl(m(\theta+2\pi l)\bigr)\qquad(\theta\in\RR),
+\end{equation}
+where the series on the right converges absolutely and uniformly.
+\end{lemma}
+
+\begin{proof}
+Two integrations by parts give $\xi^2\,\widehat\omega(\xi)=\omega'(1)\cos\xi-\omega'(0)-\int_0^1\omega''(x)\cos(\xi x)\,dx$, which is bounded. Let $\Omega(x)=\omega(|x|)$ for $|x|\le1$ and $\Omega(x)=0$ for $|x|>1$. Since $\omega(1)=0$, the function $\Omega$ is continuous with compact support, and its Fourier transform
+$\int_\RR\Omega(x)e^{-i\xi x}\,dx=2\,\widehat\omega(\xi)$ is integrable. By the bound just proved, the series $R(\theta)=2\sum_{l\in\ZZ}\widehat\omega(m(\theta+2\pi l))$ converges absolutely and uniformly to a continuous $2\pi$-periodic function, whose $k$-th Fourier coefficient is
+\[
+  \frac1{2\pi}\int_0^{2\pi}R(\theta)\,e^{-ik\theta}\,d\theta=\frac1{2\pi}\int_\RR2\,\widehat\omega(m\vartheta)\,e^{-ik\vartheta}\,d\vartheta=\frac1m\,\Omega\Bigl(-\frac km\Bigr)=\frac1m\,\Omega\Bigl(\frac km\Bigr)
+\]
+by the Fourier inversion theorem, which applies because $\Omega$ is continuous and integrable with integrable Fourier transform. As $\Omega(k/m)=0$ for $|k|\ge m$, the functions $mR$ and the left-hand side of \eqref{eq:poisson} are continuous with the same Fourier coefficients, and they coincide.
+\end{proof}
+
+\begin{lemma}\label{lem:if}
+Let $\omega\in C^2[0,1]$ be real with $\omega(1)=0$, let $\lambda>0$, and suppose that the function $G(x)=-\omega'(x)-\lambda x\,\omega(x)$ is nonincreasing on $[0,1]$ and that $G(1)\ge0$. Then $\xi\mapsto e^{\xi^2/(2\lambda)}\,\widehat\omega(\xi)$ is nondecreasing on $[0,\infty)$. In particular
+\[
+  \widehat\omega(\xi)\ \ge\ \widehat\omega(0)\,e^{-\xi^2/(2\lambda)}\qquad\text{for all }\xi\in\RR .
+\]
+\end{lemma}
+
+\begin{proof}
+We have $\widehat\omega'(\xi)=-\int_0^1x\,\omega(x)\sin(\xi x)\,dx$, and $\xi\,\widehat\omega(\xi)=-\int_0^1\omega'(x)\sin(\xi x)\,dx$ by partial integration, since $\omega(1)=0$. Hence
+\[
+  \xi\,\widehat\omega(\xi)+\lambda\,\widehat\omega'(\xi)=\int_0^1G(x)\sin(\xi x)\,dx .
+\]
+Extend $G$ by $0$ to $(1,\infty)$. The extended function is nonnegative and nonincreasing on $[0,\infty)$, so that for $\xi>0$
+\[
+  \int_0^1G(x)\sin(\xi x)\,dx=\frac1\xi\sum_{j\ge0}\int_{2\pi j}^{2\pi j+\pi}\Bigl[G\Bigl(\frac u\xi\Bigr)-G\Bigl(\frac{u+\pi}\xi\Bigr)\Bigr]\sin u\,du\ \ge0 .
+\]
+Therefore $\frac d{d\xi}\bigl[e^{\xi^2/(2\lambda)}\,\widehat\omega(\xi)\bigr]=\lambda^{-1}e^{\xi^2/(2\lambda)}\bigl(\xi\,\widehat\omega(\xi)+\lambda\,\widehat\omega'(\xi)\bigr)\ge0$ for $\xi\ge0$. The last assertion follows because $\widehat\omega$ is even.
+\end{proof}
+
+\begin{lemma}\label{lem:computation}
+Let $J\ge1$, let $A_1,\dots,A_J$ be positive functions of class $C^2$ on $[0,1)$, $A=\prod_jA_j$ and $\omega(x)=(1-ax)A(x)$. On $(0,1)$ put $t=1-x^2$,
+\[
+  \sigma_j=-\frac{t\,A_j'}{2x\,A_j},\qquad\sigma=\sum_{j=1}^J\sigma_j,\qquad D=\frac{1-ax}t,\qquad U=2ax-1+2x^2D\sigma .
+\]
+Then for every real constant $\sigma^0$, with $\mu=\sigma^0+(\sigma-\sigma^0)/x^2$,
+\begin{equation}\label{eq:computation}
+  \frac d{dx}\bigl(-\omega'-2\sigma^0x\,\omega\bigr)=-\frac{2x\,A}t\,\Bigl[a\sigma+x\mu U-2xD\Bigl(\sigma+\frac{t\,\sigma'}{2x}\Bigr)\Bigr]\qquad\text{on }(0,1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+From $A'/A=-2x\sigma/t$ we get $\omega'=-A\,(a+2xD\sigma)$ and $(x\omega)'=-A\,U$. Differentiating once more, with $D'=(2xD-a)/t$, we find
+\[
+  \frac t{2x}\,\frac{\omega''}A=2a\sigma+2xD\sigma^2-\frac{tD\sigma}x-2xD\sigma-tD\sigma' .
+\]
+The assertion is that $\frac t{2x}\bigl(\frac{\omega''}A-2\sigma^0U\bigr)$ equals the bracket in \eqref{eq:computation}. The difference of the two expressions is
+\[
+  a\sigma+2xD\sigma^2-\frac{tD\sigma}x-\frac{\sigma U}x-\sigma^0U\Bigl(\frac tx+x-\frac1x\Bigr).
+\]
+Here the last bracket vanishes, and the remaining terms are $\frac\sigma x\bigl(ax+2x^2D\sigma-tD-U\bigr)=0$, because $tD=1-ax$.
+\end{proof}
+
+\begin{lemma}\label{lem:elementary}
+Let $m\ge29$, $a=m/(m+1)$, $J\ge2$, $0<x<1$, $t=1-x^2$ and $\vartheta_m=(8m+4)/(3m^2)$, and let $\sigma_1,\dots,\sigma_J$ be real numbers with
+\[
+  \max\Bigl\{\frac12,\ \frac{\vartheta_m}{\vartheta_m+t}\Bigr\}\le\sigma_j\le1\qquad(1\le j\le J).
+\]
+Put $\sigma=\sum_j\sigma_j$, $D=(1-ax)/t$, $U=2ax-1+2x^2D\sigma$,
+\[
+  \mu^*=\sum_{j=1}^J\frac{\sigma_j(1+t-\sigma_j)}{1-x^2\sigma_j},\qquad q=\sum_{j=1}^J\sigma_j(2-\sigma_j).
+\]
+Then
+\[
+  a\sigma+x\,\min\bigl(\sigma U,\ \mu^*U\bigr)-2xD\,q\ >0 .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $s_*=\max\{\frac12,\vartheta_m/(\vartheta_m+t)\}$ and $\delta=1-a=\frac1{m+1}\le\frac1{30}$. We have $D>0$, $tD=1-ax$ and $\sigma\ge2s_*\ge1$.
+For $\frac12\le\varsigma\le1$ we have $\varsigma(2-\varsigma)\le\frac32\varsigma$ and $1-x^2\varsigma\le1+t-\varsigma\le\frac32(1-x^2\varsigma)$. Here the first inequality holds because $1+t-\varsigma-(1-x^2\varsigma)=t(1-\varsigma)$, and the second one is equivalent to $(1-2\varsigma)-x^2(2-3\varsigma)\le0$; this is true for $\varsigma\le\frac23$ because both terms are nonpositive, and for $\varsigma\ge\frac23$ because the left-hand side is at most $(1-2\varsigma)+(3\varsigma-2)=\varsigma-1$.
+Hence
+\[
+  q\le\tfrac32\,\sigma\qquad\text{and}\qquad\sigma\le\mu^*\le\tfrac32\,\sigma .
+\]
+
+\emph{The case $U<0$.} Now $\min(\sigma U,\mu^*U)=\mu^*U\ge\frac32\sigma U$. Moreover $0<-U\le1-2ax-2x^2D$, because $\sigma\ge1$. Therefore the left-hand side of the assertion is at least
+\[
+  \sigma\Bigl[a-\frac32x\bigl(1-2ax-2x^2D\bigr)-3xD\Bigr]=\sigma\Bigl[a-\frac32x+3ax^2-3x\,tD\Bigr]=\sigma\Bigl[a-\frac92x+6ax^2\Bigr],
+\]
+and the quadratic polynomial in the last bracket has no real zero, since $\frac{81}4<24a^2$ for $a\ge\frac{29}{30}$.
+
+\emph{The case $U\ge0$.} Now $\min(\sigma U,\mu^*U)=\sigma U$, because $\mu^*\ge\sigma$. As $q=2\sigma-\sum_j\sigma_j^2$, $\sum_j\sigma_j^2\ge s_*\sigma$ and $\sigma^2\ge2s_*\sigma$, the left-hand side of the assertion equals
+\[
+  \sigma\bigl[a(1+2x^2)-x\bigr]-2xD\Bigl[2\sigma-\sum_j\sigma_j^2-x^2\sigma^2\Bigr]\ \ge\ \sigma\,E,\qquad E:=a(1+2x^2)-x-2xD\bigl[2-s_*(1+2x^2)\bigr].
+\]
+It remains to show that $E>0$.
+
+(a) Let $t\ge\vartheta_m$, so that $s_*=\frac12$. Then $tE=t\,[a(1+2x^2)-x]-x(1-ax)(3-2x^2)=a-4x+4ax^2+3x^3-4ax^4$, that is,
+\[
+  tE=(1-x)\,P(x)-\delta\,R(x),\qquad P(x)=1-3x+x^2+4x^3,\qquad R(x)=1+4x^2-4x^4=2-(2x^2-1)^2 .
+\]
+The tangents of $x^2$ and $x^3$ at $x=\frac37$ give $x^2\ge\frac67x-\frac9{49}$ and $x^3\ge\frac{27}{49}x-\frac{54}{343}$ for $x\ge0$; hence $P(x)\ge\frac{64}{343}+\frac3{49}x\ge\frac{64}{343}$ on $[0,1]$. The derivative $P'(x)=12x^2+2x-3$ is increasing and $P'(\frac37)=\frac3{49}$; so $P$ is increasing on $[\frac37,1]$, with $P(\frac35)=\frac{53}{125}$ and $P(\frac56)=\frac{163}{108}$.
+Furthermore $R\le2$, and $R$ is decreasing on $[\frac56,1]$ with $R(\frac56)=\frac{599}{324}$. For $0<x\le\frac35$ we get $tE\ge\frac25\cdot\frac{64}{343}-2\delta\ge\frac{128}{1715}-\frac1{15}>0$. For $\frac35\le x\le\frac56$ we get $tE\ge\frac16\cdot\frac{53}{125}-2\delta\ge\frac{53}{750}-\frac1{15}=\frac1{250}$. For $\frac56\le x<1$ we use
+$1-x=\frac t{1+x}>\frac t2\ge\frac{\vartheta_m}2=\frac{4m+2}{3m^2}>\frac43\,\delta$, and get $tE>\delta\,\bigl(\frac43\cdot\frac{163}{108}-\frac{599}{324}\bigr)=\frac{53}{324}\,\delta>0$.
+
+(b) Let $t<\vartheta_m$. As $\vartheta_m\le\vartheta_{29}=\frac{236}{2523}<\frac1{10}$, we have $x^2>\frac9{10}$ and $a(1+2x^2)-x>\frac{14}5a-1\ge\frac{128}{75}$. Put $w=t/\vartheta_m\in(0,1)$. Then $s_*=1/(1+w)$, and since $1+2x^2=3-2t$ and $2t<\frac w5$,
+\[
+  2-s_*(1+2x^2)=\frac{2w+2t-1}{1+w}<\frac{\frac{11}5w-1}{1+w}<\frac35 .
+\]
+If the left-hand side is not positive, then $E\ge a(1+2x^2)-x>0$. Otherwise $w>\frac5{11}$, and from $1-ax=(1-x)+\delta x$ we get
+\[
+  2xD=\frac{2x}{1+x}+\frac{2\delta x^2}t<1+\frac{2\delta}{w\,\vartheta_m}<1+\frac{22}5\cdot\frac\delta{\vartheta_m}<1+\frac{22}5\cdot\frac38=\frac{53}{20},
+\]
+because $\delta/\vartheta_m=3m^2/\bigl((m+1)(8m+4)\bigr)<\frac38$. Hence $E>\frac{128}{75}-\frac{53}{20}\cdot\frac35=\frac7{60}>0$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:products}]
+Let $J\ge2$ and $\zeta\in(0,\infty)^J$. Let $I_<$, $I_=$ and $I_>$ be the sets of indices $j$ with $\zeta_j<2$, $\zeta_j=2$ and $\zeta_j>2$, respectively, and let $N=|I_=|+|I_>|$. For $0\le x\le1$ put
+\[
+  A_j(x)=b_{\mathrm e}(\zeta_j;m^2x^2)\quad(j\in I_<),\qquad A_j(x)=1-x^2\quad(j\notin I_<),\qquad A=\prod_{j=1}^JA_j,\qquad\omega(x)=(1-ax)\,A(x).
+\]
+
+\emph{Step 1: reduction to $\omega$.} By Lemma~\ref{lem:KC}, and since $c_{|k|}=1-a|k|/m$ and $m^2-k^2=m^2(1-k^2/m^2)$, we have for $|k|\le m$
+\[
+  c_{|k|}\prod_{j=1}^J\tilde\beta_{|k|}(\zeta_j)=\frac{m^{2N}}{(2m-1)^{|I_=|}}\ \omega\Bigl(\frac{|k|}m\Bigr)\prod_{j\in I_>}\widehat{\mathcal K}_{\zeta_j}(k) .
+\]
+If $P$ is a trigonometric polynomial and $\mathcal K$ an integrable function on the circle, then the normalized convolution $P*\mathcal K$ is the trigonometric polynomial whose $k$-th coefficient is that of $P$ multiplied by $\widehat{\mathcal K}(k)$; and $P*\mathcal K\ge0$ if $P\ge0$ and $\mathcal K\ge0$. Hence $M_J(\cdot\,;\zeta)$ is a positive multiple of
+\[
+  \Pi_\zeta*\mathcal K_{\zeta_{j_1}}*\dots*\mathcal K_{\zeta_{j_r}},\qquad\text{where }\Pi_\zeta(\theta)=\sum_{|k|\le m}\omega\Bigl(\frac{|k|}m\Bigr)e^{ik\theta},\quad\{j_1,\dots,j_r\}=I_> ,
+\]
+and it suffices to show that $\Pi_\zeta\ge0$. If $I_<=\emptyset$, then $\omega(x)=(1-ax)(1-x^2)^J$ and $\Pi_\zeta(\theta)=m^{-2J}\sum_{|k|\le m}c_{|k|}(m^2-k^2)^Je^{ik\theta}$, which is nonnegative by Theorem~\ref{thm:cosine} for the function $\varphi(\nu)=(m^2-\nu)^J$.
+
+\emph{Step 2: the case $I_<\ne\emptyset$.} By Lemma~\ref{lem:even} and Lemma~\ref{lem:exponent}(i), for $j\in I_<$ the function $A_j$ is real analytic in a neighbourhood of $[0,1]$, even, positive on $[0,1)$, and $A_j(1)=0$; the same holds for $1-x^2$. So $\omega\in C^\infty[0,1]$, $\omega>0$ on $[0,1)$, and $\omega(1)=\omega'(1)=0$ because $J\ge2$.
+In the notation of Lemma~\ref{lem:computation} we have $\sigma_j(x)=\sigma(\zeta_j;m^2x^2)$ for $j\in I_<$, with the function $\sigma$ of Lemma~\ref{lem:exponent}, and $\sigma_j=1$ for $j\notin I_<$; these functions extend continuously to $x=0$. Let
+\[
+  \sigma^0=\sum_{j=1}^J\sigma_j(0),\qquad\lambda=2\sigma^0,\qquad G=-\omega'-\lambda x\,\omega,\qquad\mu_j=\sigma_j(0)+\frac{\sigma_j-\sigma_j(0)}{x^2},\qquad d_j=\frac{t\,\sigma_j'}{2x}.
+\]
+By Lemma~\ref{lem:computation},
+\begin{equation}\label{eq:Gprime}
+  G'=-\frac{2x\,A}t\,\Bigl[a\sigma+x\mu U-2xD\Bigl(\sigma+\sum_{j=1}^Jd_j\Bigr)\Bigr],\qquad\mu=\sum_{j=1}^J\mu_j,\qquad\text{on }(0,1).
+\end{equation}
+We claim that for all $j$ and $0<x<1$
+\begin{equation}\label{eq:ranges}
+  \max\Bigl\{\frac12,\ \frac{\vartheta_m}{\vartheta_m+t}\Bigr\}\le\sigma_j\le1,\qquad\sigma_j\le\mu_j\le\frac{\sigma_j(1+t-\sigma_j)}{1-x^2\sigma_j},\qquad0\le d_j\le\sigma_j(1-\sigma_j),
+\end{equation}
+with $\vartheta_m=(8m+4)/(3m^2)$ as in Lemma~\ref{lem:elementary}. For $j\notin I_<$ this is clear, since $\sigma_j=\mu_j=1$ and $d_j=0$. Let $j\in I_<$ and $\nu=m^2x^2$, so that $m^2-\nu=m^2t$. Lemma~\ref{lem:exponent}(ii) and (iii) give $\frac12<\sigma_j<1$ and $\frac1{\sigma_j}-1<t/\vartheta_m$, which is the first part of \eqref{eq:ranges}.
+We have $d_j=(m^2-\nu)\,\partial_\nu\sigma(\zeta_j;\nu)$, so Lemma~\ref{lem:exponent}(iv) gives the third part, and also that $\sigma(\zeta_j;\cdot)$ is increasing; hence $\sigma_j(0)\le\sigma_j(x)$ and $\mu_j-\sigma_j=(\sigma_j-\sigma_j(0))\,t/x^2\ge0$. Finally let $\varepsilon(\nu)=1/\sigma(\zeta_j;\nu)-1$. By Lemma~\ref{lem:exponent}(iv),
+$\partial_\nu\varepsilon=-\partial_\nu\sigma/\sigma^2>-\varepsilon/(m^2-\nu)$, so that $\varepsilon(\nu)/(m^2-\nu)$ is an increasing function of $\nu<m^2$. Comparing its values at $0$ and at $\nu$ we get $\frac1{\sigma_j(0)}-1\le\frac1t\bigl(\frac1{\sigma_j}-1\bigr)$, that is, $\sigma_j(0)\ge t\sigma_j/(1-x^2\sigma_j)$. Inserting this into
+$\mu_j=(\sigma_j-t\,\sigma_j(0))/x^2$ and using $1-t^2=x^2(1+t)$ we obtain the upper bound for $\mu_j$. This proves \eqref{eq:ranges}.
+
+Summing \eqref{eq:ranges} over $j$ we get, with $\mu^*$ and $q$ as in Lemma~\ref{lem:elementary}, $\sigma\le\mu\le\mu^*$ and $\sigma+\sum_jd_j\le q$. As $\mu U\ge\min(\sigma U,\mu^*U)$ and $D>0$, the bracket in \eqref{eq:Gprime} is at least $a\sigma+x\min(\sigma U,\mu^*U)-2xD\,q$, which is positive by Lemma~\ref{lem:elementary}. Thus $G'<0$ on $(0,1)$, and the continuous function $G$ is decreasing on $[0,1]$.
+Moreover $G(1)=-\omega'(1)-\lambda\omega(1)=0$, and $\lambda\ge J>0$ by Lemma~\ref{lem:exponent}(ii). Lemma~\ref{lem:if} gives
+\[
+  \widehat\omega(\xi)\ \ge\ \widehat\omega(0)\,e^{-\xi^2/(2\lambda)}>0\qquad(\xi\in\RR),
+\]
+since $\widehat\omega(0)=\int_0^1\omega>0$. By Lemma~\ref{lem:poisson}, $\Pi_\zeta(\theta)=2m\sum_{l\in\ZZ}\widehat\omega(m(\theta+2\pi l))>0$ for all $\theta$.
+\end{proof}
+
+\begin{remark}\label{rem:threshold}
+The number $30$ comes from Lemma~\ref{lem:elementary} alone, in which we have not tried to optimise the constants; Lemma~\ref{lem:slack} holds for $n\ge8$, and the other steps for all $n$. The inequality of Lemma~\ref{lem:elementary} is false for $m=13$ (take $J=2$, $\sigma_1=\sigma_2=\frac12$ and $x=\frac{12}{25}$), and in our experiments it held for $14\le m\le28$; so the method does not reach small $n$, and some other argument, such as that of
+Section~\ref{sec:toeplitz}, is needed there. The proof shows more than Proposition~\ref{prop:products} states: if at least one $\zeta_j$ is smaller than $2$, then $M_J(\cdot\,;\zeta)>0$, and $\Pi_\zeta(\theta)\ge2m\,\widehat\omega(0)\sum_{l\in\ZZ}\exp\bigl(-m^2(\theta+2\pi l)^2/(2\lambda)\bigr)$ with $J\le\lambda\le2J$.
+The strict inequality in Theorem~\ref{thm:kernelneg} comes from $S>0$ alone.
+\end{remark}
+
+\subsection{The topological form: proof of Theorem~\ref{thm:topneg}}\label{sec:topneg}
+Recall from Section~\ref{sec:topology} that for every real $H$ and every $x\in\CC^n$ the sum $\sum_j(H+|z-x_j|^2)^{n-1}$ is constant on $|z|=1$ if and only if $E_1(x;H)=\dots=E_m(x;H)=0$, and that
+$E_k(e^{i\vartheta}x;H)=e^{ik\vartheta}E_k(x;H)$. So for every real $H$ and every $\rho>0$ the restriction of $E(\cdot\,;H)=(E_1,\dots,E_m)$ to the sphere $\|x\|=\rho$ is a section $\sigma_{H,\rho}$ of the bundle $\mathcal L=\mathcal O(1)\oplus\dots\oplus\mathcal O(n-1)$ over $\CC P^{n-1}$, and its zeros are the solutions of norm $\rho$ modulo rotation.
+Every regular $n$-gon of norm $\rho$ is a zero, for every real $H$ (see the proof of Proposition~\ref{prop:negative}(ii)).
+
+The chart \eqref{eq:chart} is not suited to the range $H\ge-1$, because $\alpha=1/(1+H)$ is unbounded there. We use another one. Let $l_k=\lfloor(m-k)/2\rfloor$, and for $a\in\CC^n$ and real $\beta$, $s$ let
+\begin{equation}\label{eq:Psi}
+  \Psi_k(a;\beta,s)=\sum_{j=1}^na_j^{\,k}\sum_{l=0}^{l_k}\gamma_{k,l}\,s^l(1-s)^{l_k-l}\,|a_j|^{2l}\bigl(\beta+(1-\beta)|a_j|^2\bigr)^{m-2l-k}\qquad(1\le k\le m).
+\end{equation}
+For $x\ne0$ and $H\ge-1$ put
+\[
+  a=\frac x{\|x\|}\in S,\qquad D=1+H+\|x\|^2,\qquad\beta=\frac{1+H}D\in[0,1),\qquad c=\frac{\|x\|^2}{D^2}\in(0,\infty),\qquad s=\frac c{1+c}\in(0,1).
+\]
+The map $(x,H)\mapsto(a,\beta,s)$ is a bijection of $(\CC^n\setminus\{0\})\times[-1,\infty)$ onto $S\times[0,1)\times(0,1)$; its inverse is given by $D=(1-\beta)/c$, $\|x\|^2=(1-\beta)^2/c$ and $1+H=\beta(1-\beta)/c$, where $c=s/(1-s)$.
+Inserting $H+1+|x_j|^2=D\,(\beta+(1-\beta)|a_j|^2)$ and $c^l=(1+c)^{l_k}s^l(1-s)^{l_k-l}$ into the formula for $E_k$ at the beginning of Section~\ref{sec:topology} we find
+\begin{equation}\label{eq:EPsi}
+  E_k(x;H)=\|x\|^k\,D^{m-k}\,(1+c)^{l_k}\,\Psi_k(a;\beta,s).
+\end{equation}
+For $H>-1$ we have $c=\alpha\beta(1-\beta)$ in the notation of \eqref{eq:chart}. The points of the square $[0,1]^2$ with $0<s<1$ and $\beta<1$ correspond to the systems with $H\ge-1$, those with $\beta=0$ to $H=-1$. The other points are limit systems: $s=0$ gives those of Section~\ref{sec:topology}, while the points with $\beta=1$ or $s=1$ belong to
+the limit $H\to-1$, $\|x\|\to0$.
+
+\begin{lemma}\label{lem:square2}
+Let $n\ge3$. For every $(\beta,s)\in[0,1]^2$ the zeros of $\Psi(\cdot\,;\beta,s)$ on $S$ are exactly the regular $n$-gons in $S$, and $\ker d_a\Psi(a^*;\beta,s)=\CC a^*$ for every regular $n$-gon $a^*\in S$.
+\end{lemma}
+
+\begin{proof}
+The system \eqref{eq:Psi} has the form of Lemma~\ref{lem:nondeg}: the functions $\tau\mapsto\sum_l\gamma_{k,l}s^l(1-s)^{l_k-l}\tau^l(\beta+(1-\beta)\tau)^{m-2l-k}$ are polynomials with nonnegative coefficients, and they are positive for $\tau>0$ because of the term $l=0$ if $s<1$, and because of the term $l=l_k$ if $s=1$.
+So regular $n$-gons are zeros, and the kernel is as asserted. Let $a\in S$ be a zero of $\Psi(\cdot\,;\beta,s)$. We distinguish four cases.
+
+\emph{The case $0<s<1$, $\beta<1$.} By \eqref{eq:EPsi} the point $x=\rho a$ with $\rho^2=(1-\beta)^2/c$, $c=s/(1-s)$, satisfies $E(x;H)=0$ for $H=\beta(1-\beta)/c-1\ge-1$. By Theorems~\ref{thm:main} and~\ref{thm:negshift}, $a$ is a regular $n$-gon.
+
+\emph{The case $s=0$.} Then $\Psi(a;\beta,0)=\Phi(a;0,\beta)$, and Proposition~\ref{prop:square} applies.
+
+\emph{The case $0<s<1$, $\beta=1$.} Then $\Psi_k=(1-s)^{l_k}\sum_ja_j^{\,k}\sum_l\gamma_{k,l}\,c^l|a_j|^{2l}$ with $c=s/(1-s)$. We apply Proposition~\ref{prop:criterion} with $\mathcal A=(0,\infty)$, $f_k(r)=r^k\sum_l\gamma_{k,l}\,c^lr^{2l}$ and $w(r)=r^m$. Here $f_k(r)/w(r)=c^{(m-k)/2}g_k(C(r))$ with $C(r)=1/(\sqrt c\,r)$ and the polynomials $g_k$ of
+Section~\ref{sec:negkernel}. Hence for $r\ne r'$ the kernel \eqref{eq:V} is $V(r,r',\theta)=\mathcal V(C_1,C_2,\theta)$, where $C_1>C_2$ are the numbers $C(r)$ and $C(r')$. It is positive by Theorem~\ref{thm:kernelneg}.
+
+\emph{The case $s=1$.} Then $\Psi_k=\gamma_{k,l_k}\sum_ja_j^{\,k}|a_j|^{2l_k}(\beta+(1-\beta)|a_j|^2)^{m-2l_k-k}$. We apply Proposition~\ref{prop:criterion} with $\mathcal A=(0,\infty)$, $w(r)=r^m$, and with $f_k(r)=r^m$ if $m-k$ is even, $f_k(r)=r^{m-1}(\beta+(1-\beta)r^2)$ if $m-k$ is odd. Then $L_k=0$ if $m-k$ is even, and
+$|L_k|=\tau:=|\eta(r)-\eta(r')|$ with $\eta(r)=\log\bigl(\beta r^{-1}+(1-\beta)r\bigr)$ if $m-k$ is odd. As in the proof of Proposition~\ref{prop:square} we have $\tau\le\ell:=|\log\frac r{r'}|$. There are at most $\frac m2$ indices $1\le k\le m$ with $m-k$ odd, and $0<c_k\le1$. Therefore, for $r\ne r'$,
+\[
+  V(r,r',\theta)=\cosh(m\ell)-1+F_n(\theta)+2\,(\cosh\tau-1)\sum_{m-k\ \mathrm{odd}}c_k\cos k\theta\ \ge\ \cosh(m\ell)-1-m\,(\cosh\ell-1)\ \ge\ (m^2-m)(\cosh\ell-1)>0 ;
+\]
+here $\cosh(m\ell)-1\ge m^2(\cosh\ell-1)$, as the power series show. So $a$ is a regular $n$-gon.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:topneg}]
+(i) Let $H\ge-1$ and $\rho>0$. By Theorems~\ref{thm:main} and~\ref{thm:negshift} the zeros of $\sigma_{H,\rho}$ are the classes of the labelled regular $n$-gons of norm $\rho$, and there are $(n-1)!$ of them (see the proof of Theorem~\ref{thm:topology}(i)). We have $E_k(x;H)=\sum_jx_j^{\,k}G_k(|x_j|^2)$ with
+$G_k(\tau)=\sum_l\gamma_{k,l}\,\tau^l(H+1+\tau)^{m-2l-k}$. Since $H+1\ge0$, these are polynomials in $\tau$ with nonnegative coefficients, and they are positive for $\tau>0$ because of the term $l=0$. By Lemma~\ref{lem:nondeg} the kernel of the real differential $d_xE(x^*;H)$ is $\CC x^*$ for every regular $n$-gon $x^*$.
+Hence the intrinsic derivative of $\sigma_{H,\rho}$ at the class of $x^*$, which is the restriction of $d_xE(x^*;H)$ to $(\CC x^*)^\perp$, is injective, and therefore an isomorphism onto $\CC^m$. Its determinant, as a real linear map between complex vector spaces, is a continuous function of $H\in[-1,\infty)$ without zeros, for fixed $x^*$.
+For $H\ge0$ it is positive: by \eqref{eq:EPhi} the section $\sigma_{H,\rho}$ is obtained from the section $\sigma_{\alpha,\beta}$ in the proof of Theorem~\ref{thm:topology}(i) by multiplying its components by positive constants, and the zeros of $\sigma_{\alpha,\beta}$ have index $+1$. So the determinant is positive for all $H\ge-1$.
+Thus $\sigma_{H,\rho}$ has exactly $(n-1)!$ zeros, each of them nondegenerate of index $+1$; this is part (i) of Theorem~\ref{thm:topology} for $H\ge-1$.
+
+Now the estimate. The proof of Lemma~\ref{lem:local} uses only that $\Phi$ is a $C^1$ function of all variables which vanishes on $(\CC\setminus\{0\})a^*$ and satisfies \eqref{eq:kernel}. By Lemma~\ref{lem:square2} it applies to $\Psi$: every point $(a^*,\beta^*,s^*)$, where $a^*\in S$ is a regular $n$-gon and $(\beta^*,s^*)\in[0,1]^2$, has a neighbourhood in $S\times[0,1]^2$ in which
+$|\Psi(a;\beta,s)|\ge c\,\dist(a,\mathcal R_n\cap S)$ with some $c>0$. As in the proof of Theorem~\ref{thm:topology}(ii), the compactness of $S\times[0,1]^2$ and Lemma~\ref{lem:square2} give a constant $C_n'$ such that $\dist(a,\mathcal R_n\cap S)\le C_n'\,|\Psi(a;\beta,s)|$ for all $a\in S$ and $(\beta,s)\in[0,1]^2$.
+Let $x\ne0$ and $H\ge-1$. By \eqref{eq:EPsi}, $|\Psi_k(a;\beta,s)|\le|E_k(x;H)|\,\|x\|^{-k}D^{k-m}$, and $\dist(x,\mathcal R_n)\le\|x\|\dist(a,\mathcal R_n\cap S)$. This is the estimate of Theorem~\ref{thm:topology}(ii) with $C_n'$ in place of $C_n$.
+
+(ii) The points constructed in the proof of Proposition~\ref{prop:negative}(i) lie on the circle of radius $\sqrt{-1-H}$, so they have norm $\rho$, and they are zeros which are not regular $n$-gons. For even $n$ they form a family which depends on the arguments of the $n/2$ pairs. As the $(n-1)!$ classes of regular $n$-gons of norm $\rho$ are zeros as well, the last statement of the theorem follows from (i) and (ii).
+\end{proof}
+
+By \eqref{eq:EPsi} the proof gives slightly more than the estimate of Theorem~\ref{thm:topology}(ii): for $H\ge-1$ the $k$-th term of the sum may be divided by $(1+c)^{2l_k}$, where $c=\|x\|^2/(1+H+\|x\|^2)^2$.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Remarks}\label{sec:remarks}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -807,75 +1432,33 @@ $w(r)=r^p$, which is also the one of~\cite{KN}, makes the zero mode of $V$ large
 The hypothesis $p\ge n-1$ is used in two places. It guarantees that $L\ge0$ on $[0,m^2]$, without which $\cosh L-1$ need not satisfy \eqref{eq:cm}, and that all $f_k$ with $k\le n-1$ are different from zero. For an integer $p<n-1$ there are many more solutions: the condition consists of only $2p<2n-2$ real equations.
 \end{remark}
 
-\subsection{Negative shifts}\label{sec:negative}
-Let $n\ge3$. The first statement of Theorem~\ref{thm:main} makes sense for all real $H$. By Theorem~\ref{thm:topology}(iii) it is true for $H>-\eta_n$. By Theorem~\ref{thm:fourier} it is true for $-1<H<0$ and all $x$ such that the summands $H+|z-x_j|^2$ are
-nonnegative on $|z|=1$, that is, $\bigl||x_j|-1\bigr|\ge\sqrt{-H}$ for all $j$.
-
-\begin{proposition}\label{prop:negative}
-Let $n\ge3$.
-\begin{enumerate}[label=\textup{(\roman*)}]
-\item If $H<-1$, then there are points $x_1,\dots,x_n$, not all zero, which are not the vertices of a regular $n$-gon, such that $\sum_j(H+|z-x_j|^2)^{n-1}$ is constant on $|z|=1$.
-\item If $n\le29$, then the first statement of Theorem~\ref{thm:main} holds for all $H\ge-1$.
-\end{enumerate}
-\end{proposition}
-
-Part (ii) is the only statement of this paper whose proof uses a computer, and only for $5\le n\le29$.
-
-\begin{proof}
-(i) Let $R=\sqrt{-1-H}$. If $|x|=R$ and $|z|=1$, then $H+|z-x|^2=-2\re(z\bar x)$. If $n$ is even, then $n-1$ is odd, and the sum vanishes identically whenever the points form $n/2$ pairs $\pm x$ on the circle of radius $R$. If $n$ is odd, then $n-1$ is even, and the sum
-does not change if we replace a vertex $x_1$ of a regular $n$-gon of radius $R$ by $-x_1$.
-
-(ii) Let $H\ge-1$, and let $f_k(r)=\sum_l\gamma_{k,l}\,r^{2l+k}(H+1+r^2)^{m-2l-k}$ be the radial functions of the system, with $\gamma_{k,l}$ as in Section~\ref{sec:topology}; they are positive for $r>0$. We apply Proposition~\ref{prop:criterion} with $w(r)=r^m$. With
-$C(r)=(H+1+r^2)/r$ and $g_k(C)=\sum_l\gamma_{k,l}\,C^{m-2l-k}$ we have $f_k(r)/w(r)=g_k(C(r))$. Let $\beta_k(C)=Cg_k'(C)/g_k(C)$ for $C>0$. As $g_k$ is a polynomial of degree $m-k$ with nonnegative coefficients, we have $0\le\beta_k\le m-k$, and $\beta_k$ is nondecreasing, because $\log g_k(e^t)$ is a convex function of $t$.
-
-Let $r\ne s$, $\ell=|\log\frac rs|$ and $\tau=|\log\frac{C(r)}{C(s)}|$. From $\bigl|\frac{d\log C}{d\log r}\bigr|=\bigl|\frac{r^2-H-1}{r^2+H+1}\bigr|\le1$ we get $\tau\le\ell$. If $\tau=0$, then $V(r,s,\theta)=\cosh m\ell-1+F_n(\theta)>0$. So let $\tau>0$ and, by symmetry, $C(r)>C(s)$.
-
-\emph{The case $n\le4$.} We have $|L_k|\le(m-k)\tau\le(m-k)\ell$. As $(\cosh ax-1)/a^2$ is a nondecreasing function of $a>0$,
-\[
-  V(r,s,\theta)\ge F_n(\theta)+(\cosh m\ell-1)-2\sum_{k=1}^{m-1}c_k(\cosh L_k-1)\ge F_n(\theta)+(\cosh m\ell-1)\Bigl(1-2\sum_{k=1}^{m-1}c_k\frac{(m-k)^2}{m^2}\Bigr).
-\]
-The last bracket is $\frac23$ for $n=3$ and $\frac29$ for $n=4$. Hence $V(r,s,\theta)>0$.
-
-\emph{A sufficient condition for all $n$.} For $C>0$ let $T(C)$ be the symmetric Toeplitz matrix of order $m$ with the entries $\frac1m$ on the diagonal and $\beta_k(C)/(m^2-k^2)$ at the places $(i,j)$ with $|i-j|=k$, $1\le k<m$. We claim that $V(r,s,\theta)>0$ if $T(C)$ is positive definite for all $C>0$. Indeed, the integral of
-$T(e^t)$ over $\log C(s)\le t\le\log C(r)$ is then a positive definite Toeplitz matrix with the entries $P_0=\tau/m$ and $P_k=L_k/(m^2-k^2)$, $1\le k<m$. Since $L_m=0$, expanding the hyperbolic cosines we get
-\[
-  V(r,s,\theta)=\bigl[\cosh m\ell-\cosh m\tau\bigr]+F_n(\theta)+\sum_{i\ge1}\frac1{(2i)!}\sum_{|k|<m}c_{|k|}(m^2-k^2)^{2i}P_{|k|}^{2i}e^{ik\theta} .
-\]
-By Theorem~\ref{thm:cosine} for the function $(m^2-\nu)^{2i}$, the trigonometric polynomial $\vartheta\mapsto\sum_{|k|<m}c_{|k|}(m^2-k^2)^{2i}e^{ik(\theta+\vartheta)}$ is nonnegative. By the theorem of Fej\'er and Riesz it has the form $\bigl|\sum_{j=0}^{m-1}a_je^{ij\vartheta}\bigr|^2$, and
-the inner sum above is $\sum_{j,l}a_j\bar a_l\,P_{|j-l|}^{2i}$. This is positive, because the entrywise powers of a positive definite matrix are positive definite by Schur's theorem, and $(a_j)\ne0$. This proves the claim.
-
-\emph{The matrix $T(C)$ for $C\ge2$.} For $C=2\cosh y$, $y>0$, we have $g_k(C)=h_k(y)$ with $p=m$, so $\beta_k(C)=\coth(y)\,b(y;k^2)$. By Remark~\ref{rem:second} the numbers $\beta_k(C)/(m^2-k^2)$, $0\le k<m$, are Fourier coefficients of a nonnegative function which is not zero; so the Toeplitz matrix formed with them is positive definite. As $\beta_0(C)/m^2\le\frac1m$, the matrix $T(C)$ is positive definite, too.
-For $C=2$ we have $g_k(2)=\binom{2m}{m+k}$ and $\beta_k(2)/(m^2-k^2)=\frac1{2m-1}<\frac1m$, with the same conclusion.
-
-\emph{The matrix $T(C)$ for $0<C\le2$.} If $a\le C\le b$, then the entries of $T(C)-T(a)$ lie between $0$ and those of $T(b)-T(a)$, because the $\beta_k$ are nondecreasing. So the norm of $T(C)-T(a)$ is at most the largest row sum $\rho$ of $T(b)-T(a)$, and $T(C)$ is positive definite if $T(a)-\rho I$ is. For $a=0$ we take the limits of $\beta_k(C)$ as $C\to0$, which are $0$ if $m-k$ is even and $1$ if $m-k$ is odd. For every $n$ with $3\le n\le29$ we have covered $(0,2]$ by finitely many intervals
-(between $8$ and $373$) on which a criterion of this kind was verified in exact integer arithmetic; see Remark~\ref{rem:computer}.
-\end{proof}
-
-So for $3\le n\le29$ the first statement of Theorem~\ref{thm:main} is true exactly for $H\ge-1$, and we expect the same for every $n\ge3$. For $n=30$ the matrix $T(C)$ is no longer positive semidefinite for all $C$ (for instance at $C=0.745$), so that another argument is needed.
-Since the kernel $V(r,s,\theta)$ depends on $H$ only through $\ell\ge\tau$ and through the numbers $C(r)$, $C(s)$, and since $\ell=\tau$ for $H=-1$, positivity of the kernel for $H=-1$ would imply the
-statement for all $H\ge-1$. If $C(r)$ and $C(s)$ are at least $2$, it follows from \eqref{eq:core}, since $|L_0|\le m\tau$. If one of them is smaller than $2$, the kernel for $H=-1$ was larger than $\frac12(\cosh m\tau-1)$ in all our numerical experiments ($n\le2500$), but we have no proof for $n\ge30$.
-
 \begin{remark}
-The constants $C_n$ and $\eta_n$ of Theorem~\ref{thm:topology} come from a compactness argument. It would be interesting to have explicit values. An explicit estimate, which however is not uniform in $H$ and $\|x\|$, is contained in the proof of Proposition~\ref{prop:criterion}: for $H\ge0$, $p=m$ and every $x\ne0$ the
-computation given there yields, with $J=\{j:r_j>0\}$,
+The constants $C_n$ and $\eta_n$ of Theorem~\ref{thm:topology} come from a compactness argument. By Theorem~\ref{thm:negshift}, part (iii) holds with $\eta_n=1$ if $n\ge3$. For $C_n$ it would be interesting to have an explicit value. An explicit identity of this kind, which however does not by itself bound $\dist(x,\mathcal R_n)$, is contained in the proof of
+Proposition~\ref{prop:criterion}: for $H\ge0$, $p=m$ and every $x\ne0$ the computation given there yields, with $J=\{j:r_j>0\}$,
 \[
   (n-|J|)\sum_{i\in J}r_i^{2m}+\sum_{\{i,j\}\subset J,\,i\ne j}2r_i^mr_j^m\,V(r_i,r_j,\theta_i-\theta_j)=2\re\sum_{k=1}^mc_k\,E_k(x;H)\,\sum_{i\in J}\frac{r_i^{2m}e^{-ik\theta_i}}{f_k(r_i)} .
 \]
-The left-hand side is nonnegative, and it vanishes only if $x$ is a regular $n$-gon.
+The left-hand side is nonnegative, and it vanishes only if $x$ is a regular $n$-gon; a lower bound for it in terms of $\dist(x,\mathcal R_n)$ would make the constant in Theorem~\ref{thm:topology}(ii) explicit.
 \end{remark}
 
 \begin{remark}[Computer checks]\label{rem:computer}
-A computer is used only in the proof of Proposition~\ref{prop:negative}(ii) for $5\le n\le29$. There the numbers $\beta_k(C)/(m^2-k^2)$ at dyadic rational points $C$ are enclosed between consecutive multiples of $2^{-60}$, and positive definiteness of the resulting integer matrices is decided by fraction-free elimination.
+A computer is used only in the proof of Theorem~\ref{thm:kernelneg} for $5\le n\le29$ (Section~\ref{sec:toeplitz}). There the numbers $\beta_k(C)/(m^2-k^2)$ at dyadic rational points $C$ are enclosed between consecutive multiples of $2^{-60}$, and positive definiteness of the resulting integer matrices is decided by fraction-free elimination.
 The following tests of the other results were made as a safeguard. All programs accompany the paper. Theorem~\ref{thm:squares} with the coefficients \eqref{eq:kappa2}, \eqref{eq:second} was confirmed in exact rational arithmetic for $1\le N\le11$ and twelve rational values of $\lambda\ge1$.
 The two formulas for $g_k$ and $g_k-g_{k+1}$ in the proof of Proposition~\ref{prop:elementary} were confirmed symbolically, the chain $g_0\ge\dots\ge g_N>0$ in exact arithmetic for $N\le12$ and seven rational values of $\lambda$, and the bound itself numerically.
 For $p=n-1$ and $\varphi=\cosh L-1$ the numbers $a_j$ in \eqref{eq:decomp} are rational if $e^{y_1}$ and $e^{y_2}$ are; exact arithmetic confirmed that $a_1,\dots,a_m>0$ for twelve such pairs and sixteen values of $n\le100$.
 The inequality of Theorem~\ref{thm:kernel} was tested numerically with $40$ to $60$ digits, for real $p\ge n-1$ and $n\le14$, and for $p=n-1$ and selected $n$ up to $9000$.
 Programs written independently in the course of the refereeing described below confirmed in exact arithmetic that $Q_j\ge0$ for $0\le j\le m\le60$ (Sturm sequences), and that \eqref{eq:core} holds for $p=n-1$, $2\le n\le12$ and all $y_1,y_2\ge0$.
+The statements of Sections~\ref{sec:evensol}--\ref{sec:products} were tested as well. The identities in Lemmas~\ref{lem:even}, \ref{lem:exponent}, \ref{lem:bobe}, \ref{lem:computation} and~\ref{lem:elementary}, the expansions \eqref{eq:bexp} and the leading terms used in the proofs were confirmed by computer algebra; the closed forms and the inequalities in the proof of Lemma~\ref{lem:slack}
+for $m\le3000$, and the inequality of Lemma~\ref{lem:elementary} at about $15000$ rational points, in exact arithmetic; the inequalities of Lemmas~\ref{lem:exponent} and~\ref{lem:bobe}, the claims \eqref{eq:ranges}, $G'<0$, $M_J\ge0$ and $\mathcal V\ge F_n+M+S>0$ numerically, with $40$ or more digits, for several values of $n\le71$.
+For Theorem~\ref{thm:topneg} the programs check \eqref{eq:EPsi}, the signs of the determinants for $3\le n\le7$, and the two kernels in the proof of Lemma~\ref{lem:square2}; a numerical search for zeros of $\Psi(\cdot\,;\beta,s)$ on $S$ for $n\le5$ found only regular $n$-gons.
 \end{remark}
 
 \subsection*{How this paper was produced}
 The proofs in this paper were found, written and checked by Claude, an AI system by Anthropic, working at the request of the author on material in which, of the recent literature, only the preprints \cite{Shmalo} and \cite{Khandhawit} were taken into account. The proof of Theorem~\ref{thm:main} was found on 26 December 2026. On the same day
 a search of the literature, made by one of several independent runs of the system that acted as referees, brought to light the earlier proofs \cite{Hornung,AFTD,Ledger,KN} and the precise results of Hartman; the introduction and the credits were then rewritten. The same run found the proof of Proposition~\ref{prop:elementary}.
+The proof of Theorem~\ref{thm:negshift} for $n\ge30$ (Sections~\ref{sec:evensol}--\ref{sec:products}) was found afterwards, on the same day, with knowledge of~\cite{KN}: its Fourier-analytic part follows the proof of Lemma~3 there. The differential inequalities of Lemma~\ref{lem:exponent}, the elementary inequality of Lemma~\ref{lem:elementary},
+the estimate of Lemma~\ref{lem:slack} and the assembly were worked out by several parallel runs of the system and then derived again by the run that wrote the paper. Six further runs, which were instructed to look for errors, then examined the links of the argument as they were set down in a working note; they found no error in the argument, and the omissions
+and the misprint which they found in the note do not occur in Section~\ref{sec:negative}. Theorem~\ref{thm:topneg} was added on 27 December by the run that wrote the paper.
 The references \cite{BR}, \cite{Bosuwan}, \cite{Hartman76}, \cite{Khandhawit}, \cite{KN} and \cite{NR} were read in full or in the relevant parts; \cite{AFTD}, \cite{Hornung}, \cite{Ledger}, \cite{Shmalo}, \cite{Hartman79} and \cite{NR11} are quoted from summaries of their web pages and files made by such runs.
 The paper has been examined by these referee runs, but not by a human expert, and it has not been peer reviewed.
 

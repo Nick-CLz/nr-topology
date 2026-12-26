@@ -1,0 +1,9 @@
+[shiftproducts]
+  ok  Lemma 9.13 at rational points, m >= 29 (exact): 15104 cases - smallest value/sigma = 0.0809 at m = 29, x = 0.4500, J = 2
+  ok  Lemma 9.13: fails at m = 13 (x = 12/25, sigma_j = 1/2); no failure found for 14 <= m <= 28 (not used in the proof): 71821 cases
+  ok  (57), (56) and G' < 0 for the functions b_e(zeta_j; m^2 x^2), m = 29, 30, 37: 324 cases - smallest bracket/sigma = 0.3855; (56) against direct differentiation: relative error 2.69e-48
+  ok  Lemma 9.11 for the true omega: e^{xi^2/(2 lambda)} omega^(xi) nondecreasing and positive, 0 <= xi <= 12: 54 cases
+  ok  Proposition 9.9: M_J(theta; zeta) >= 0 by direct summation, n = 30, 31, 34, J = 2, 3, 4, 6: 8676 cases - smallest M_J(theta)/M_J(0) = 0.000567
+  ok  Lemma 9.10 (Poisson summation) for omega = (1-x)^2: 12 cases - largest relative error 1.53e-39
+[shiftproducts] all checks passed, 12 s
+exit 0

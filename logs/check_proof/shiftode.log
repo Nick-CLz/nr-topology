@@ -1,0 +1,8 @@
+[shiftode]
+  ok  Lemma 9.4(i),(iii): series = hypergeometric form; g_e >= (1-C^2/4)^(m/2), g_o > 0 for nu < m(m+1): 60 cases - largest relative difference 1.67e-60
+  ok  Lemma 9.4(ii),(iv): g_k = multiple of g_e or g_o; Wronskian (1-C^2/4)^(m-1/2): 270 cases - largest error 2.24e-54
+  ok  Riccati equation (41) for b_e and b_o (numerical differentiation): 80 cases - largest residual 3.4e-25
+  ok  Lemma 9.5 (i)-(iv), Steps 3, 7, 8 of its proof, and Lemma 9.6 on a grid, m <= 70, nu from -3 m^2 to m^2 (1 - 10^-6): 1200 cases - max sigma = 1.0; min sigma = 0.520871; max eps/eps0 = 0.697728; max b(rho+c0)/v = 1.0; max eps/varpi = 0.963077; max v d_nu sigma/(sigma(1-sigma)) = 1.0; max b_o-b_e = 1.0
+  ok  sigma(C; nu) increasing in nu on [0, m^2): 360 cases
+[shiftode] all checks passed, 99 s
+exit 0

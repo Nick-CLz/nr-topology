@@ -1,0 +1,380 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% section.tex -- draft of a new section for new.tex: "Negative shifts for every n".
+% Written by the assembly agent (directory P4-assembly); the mathematics is that of REPORT.md in the same directory.
+%
+% STATUS.  The deduction in this section is complete, but it rests on THREE LEMMAS WHOSE PROOFS ARE TO BE SUPPLIED BY OTHERS:
+%     Lemma \ref{lem:exponent}    = (N1), (N2), (N3) of the brief   (bounds for the logarithmic derivative of the even solution),
+%     Lemma \ref{lem:elementary}  = (A7) of the brief               (an elementary inequality, m >= 29),
+%     Lemma \ref{lem:slack}       = (S) of the brief for C_2 < 2    (the slack of the constant term, m >= 29).
+% Every place that depends on one of them is marked by a comment line beginning with "% DEPENDS ON".
+% Until these three lemmas are proved, Theorems \ref{thm:negshift} (for n >= 30), \ref{thm:kernelneg} and Proposition \ref{prop:products}
+% (for tuples with an entry < 2) are CONDITIONAL.  Everything else in this section is proved here or in the earlier sections:
+% (N0) of the brief is proved in Lemma \ref{lem:even}(iii); (S) for C_2 >= 2 is proved in the proof of Theorem \ref{thm:kernelneg}.
+% Results of the earlier sections that are used: Proposition prop:criterion, Lemma lem:fourier, Lemma lem:hk, Lemma lem:ode,
+% Proposition prop:monotone(ii), Theorem thm:cosine (for the polynomials (m^2-nu)^J only), Remark rem:second (the displayed
+% representation of chi(y;nu), for each single y), Proposition prop:negative.
+%
+% HOW TO USE.  \input this file after Section sec:remarks (or directly after Subsection sec:negative).  It uses only the macros of new.tex.
+% Places of new.tex that should be changed when this section is included:
+%   - Section 1, after Theorem thm:topology: "we expect it to be true for all H >= -1; we prove this for n <= 29 (Section sec:negative)"
+%     -> refer to Theorem \ref{thm:negshift};
+%   - the two paragraphs after the proof of Proposition prop:negative ("... but we have no proof for n >= 30") -> pointer to this section;
+%   - Remark rem:computer and the sentence "Part (ii) is the only statement of this paper whose proof uses a computer": to be adapted
+%     according to how Lemmas \ref{lem:elementary} and \ref{lem:slack} are finally proved;
+%   - the abstract ("rigidity for slightly negative H");
+%   - bibliography: \bibitem{KN} (Khandhawit and Nikolov, Zenodo, doi:10.5281/zenodo.25335617) is cited before Lemma \ref{lem:if};
+%     it is contained in paper/main.tex of the repository but not in new.tex.
+%
+% NOTATION (brief -> this section).  a = m/n (declared below);  gN, gD, bN, bD -> g_e, g_o, b_e, b_o;  the interpolant b(C;k^2) -> \tilde\beta_k(C);
+%   e(C;nu), e_j, E -> \sigma(C;\nu), \sigma_j, \sigma  (the letter e is Euler's number in the paper);  eps_j, p_j, p -> \delta_j, \mu_j, \mu;
+%   K -> U;  Q, Pmax -> q, \mu^*;  F_j, F, f, g, c -> A_j, A, \omega, G, \lambda;  fhat(s) -> \widehat\omega(\xi);  tuples C_1..C_J -> \zeta_1..\zeta_J;
+%   V(C_1,C_2,theta) of the brief -> \mathcal V(C_1,C_2,\theta)  (V(r,s,theta) is the kernel (eq:V) of the paper).
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Negative shifts for every $n$}\label{sec:allnegative}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+In this section $p=m=n-1$, and $a$ denotes the number $m/n$; thus $c_k=1-ak/m$. We use the polynomials $g_k$ and the functions $\beta_k$ of Section~\ref{sec:negative},
+\[
+  g_k(C)=\sum_{l=0}^{\lfloor(m-k)/2\rfloor}\gamma_{k,l}\,C^{m-2l-k},\qquad\gamma_{k,l}=\frac{m!}{l!\,(l+k)!\,(m-2l-k)!},\qquad\beta_k(C)=\frac{Cg_k'(C)}{g_k(C)}\qquad(C>0,\ 0\le k\le m).
+\]
+By the multinomial theorem $g_k(C)$ is the coefficient of $w^k$ in $(C+w+w^{-1})^m$. Recall that $0\le\beta_k\le m-k$; moreover $g_m=1$ and $\beta_m=0$.
+
+% DEPENDS ON (for n >= 30, through Theorem \ref{thm:kernelneg}): Lemmas \ref{lem:exponent}, \ref{lem:elementary}, \ref{lem:slack}, to be supplied by others.
+\begin{theorem}\label{thm:negshift}
+Let $n\ge3$ and let $H$ be a real number. The first statement of Theorem~\ref{thm:main} holds for this $H$, that is,
+\[
+  \sum_{j=1}^n\bigl(H+|z-x_j|^2\bigr)^{n-1}\ \text{is constant on $|z|=1$ if and only if $x$ is a regular $n$-gon}\qquad(x\in\CC^n\setminus\{0\}),
+\]
+if and only if $H\ge-1$.
+\end{theorem}
+
+For $H<-1$ and for $n\le29$ this is Proposition~\ref{prop:negative}, and for $H\ge0$ it is Theorem~\ref{thm:main}. The new case is $n\ge30$ and $-1\le H<0$. For $n=30$ the Toeplitz matrices $T(C)$
+of Section~\ref{sec:negative} are no longer positive semidefinite for all $C$, so the argument given there does not extend. As explained at the end of Section~\ref{sec:negative}, it suffices to show that the pair kernel
+for $H=-1$ is positive:
+
+% DEPENDS ON: Lemmas \ref{lem:exponent}, \ref{lem:elementary} (through Proposition \ref{prop:products}) and Lemma \ref{lem:slack}, to be supplied by others.
+\begin{theorem}\label{thm:kernelneg}
+Let $n\ge30$. For $C_1>C_2>0$ put $\tau=\log(C_1/C_2)$ and $L_k=\log\bigl(g_k(C_1)/g_k(C_2)\bigr)$, $0\le k\le m$. Then
+\[
+  \mathcal V(C_1,C_2,\theta):=\cosh(m\tau)+2\sum_{k=1}^mc_k\cosh(L_k)\cos k\theta\ >0\qquad\text{for all }\theta\in\RR .
+\]
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:negshift}, assuming Theorem~\ref{thm:kernelneg}]
+If $H<-1$, the statement fails by Proposition~\ref{prop:negative}(i). Let $H\ge-1$. For $n\le29$ the statement is Proposition~\ref{prop:negative}(ii); so let $n\ge30$. We argue as in the proof of Proposition~\ref{prop:negative}(ii).
+For the integer exponent $m$ the computation of Lemma~\ref{lem:fourier} is valid for every real $H$ and all $r_j=|x_j|\ge0$: the function $\vartheta\mapsto\sum_j(H+|e^{i\vartheta}-x_j|^2)^m$ is a real trigonometric polynomial of degree at most $m$,
+and for $0\le k\le m$ the coefficient of $e^{-ik\vartheta}$ is $(-1)^k\sum_jf_k(r_j)e^{ik\theta_j}$, where $f_k(r)=\sum_l\gamma_{k,l}\,r^{2l+k}(H+1+r^2)^{m-2l-k}$; this is the multinomial expansion of $\bigl(H+1+r_j^2-r_j(w+w^{-1})\bigr)^m$, $w=e^{i(\vartheta-\theta_j)}$.
+If $x$ is a regular $n$-gon, the function is invariant under $\vartheta\mapsto\vartheta+2\pi/n$; as its degree is smaller than $n$, it is constant.
+Conversely, let it be constant, so that $\sum_jf_k(r_j)e^{ik\theta_j}=0$ for $1\le k\le m$. As $H+1\ge0$, we have $f_k>0$ on $(0,\infty)$, and $f_k(0)=0$ for $k\ge1$. We apply Proposition~\ref{prop:criterion} with $\mathcal A=(0,\infty)$ and $w(r)=r^m$.
+Then $f_k(r)/w(r)=g_k(C(r))$ with $C(r)=(H+1+r^2)/r$. Let $r\ne s$, $\ell=|\log\frac rs|$ and $\tau=|\log\frac{C(r)}{C(s)}|$. As in the proof of Proposition~\ref{prop:negative} we have $\tau\le\ell$, and $V(r,s,\theta)=\cosh m\ell-1+F_n(\theta)>0$ if $\tau=0$.
+If $\tau>0$, we may assume that $C(r)>C(s)$, because $V$ is symmetric in $r$ and $s$; then
+\[
+  V(r,s,\theta)=\bigl[\cosh m\ell-\cosh m\tau\bigr]+\mathcal V\bigl(C(r),C(s),\theta\bigr)>0
+\]
+by Theorem~\ref{thm:kernelneg}. So the hypothesis of Proposition~\ref{prop:criterion} is satisfied, and $x$ is a regular $n$-gon.
+\end{proof}
+
+The rest of this section is devoted to Theorem~\ref{thm:kernelneg}. If $C_2\ge2$, the assertion follows from Theorem~\ref{thm:kernel}, as was noted at the end of Section~\ref{sec:negative}. The difficulty lies in the range $C<2$, where the functions $g_k$ with $m-k$ even and with $m-k$ odd belong to two different solutions of a
+differential equation. We interpolate the exponents with the even solution only (Section~\ref{sec:evensol}), compare (Section~\ref{sec:decomp}), and prove the positivity of the interpolated kernel by Poisson summation and an integrating factor (Section~\ref{sec:products}).
+
+\subsection{The differential equation in the variable $C$}\label{sec:evensol}
+For a complex parameter $\nu$ consider the equation
+\begin{equation}\label{eq:odeC}
+  (C^2-4)\,g''+(1-2m)\,C\,g'+(m^2-\nu)\,g=0,\qquad{}'=\frac d{dC}.
+\end{equation}
+The substitution $C=2\cosh y$ turns it into the equation of Lemma~\ref{lem:ode}(i) with $p=m$ and $\kappa^2=\nu$. Here we need it for $|C|<2$. Let $g_{\mathrm e}(C;\nu)$ and $g_{\mathrm o}(C;\nu)$ be the solutions with
+$g_{\mathrm e}(0)=1$, $g_{\mathrm e}'(0)=0$ and $g_{\mathrm o}(0)=0$, $g_{\mathrm o}'(0)=1$.
+
+\begin{lemma}\label{lem:even}
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item With $z=C^2/4$,
+\[
+  g_{\mathrm e}(C;\nu)=\sum_{s\ge0}\frac{z^s}{(2s)!}\prod_{i=0}^{s-1}\bigl((m-2i)^2-\nu\bigr),\qquad
+  g_{\mathrm o}(C;\nu)=C\sum_{s\ge0}\frac{z^s}{(2s+1)!}\prod_{i=0}^{s-1}\bigl((m-1-2i)^2-\nu\bigr).
+\]
+The series and their derivatives with respect to $C$ converge locally uniformly on $\{|C|<2\}\times\CC$; so $g_{\mathrm e}$ and $g_{\mathrm o}$ are analytic functions of $(C,\nu)$. Moreover $g_{\mathrm e}(\cdot\,;m^2)=1$.
+\item For $0\le k\le m$ the polynomial $g_k$ solves \eqref{eq:odeC} with $\nu=k^2$. It is a positive multiple of $g_{\mathrm e}(\cdot\,;k^2)$ if $m-k$ is even, and of $g_{\mathrm o}(\cdot\,;k^2)$ if $m-k$ is odd.
+\item Let $\nu<m(m+1)$ be real. Then $g_{\mathrm e}(C;\nu)\ge(1-C^2/4)^{m/2}$ for $|C|<2$, and $g_{\mathrm o}(C;\nu)>0$ for $0<C<2$. If $\nu<m^2$, then $\partial_Cg_{\mathrm e}(C;\nu)>0$ for $0<C<2$.
+\item $g_{\mathrm e}\,\partial_Cg_{\mathrm o}-g_{\mathrm o}\,\partial_Cg_{\mathrm e}=(1-C^2/4)^{m-1/2}$ for $|C|<2$.
+\end{enumerate}
+\end{lemma}
+
+In hypergeometric notation, $g_{\mathrm e}(C;\kappa^2)=\FF21\bigl(-\frac{m+\kappa}2,-\frac{m-\kappa}2;\frac12;\frac{C^2}4\bigr)$ and $g_{\mathrm o}(C;\kappa^2)=C\,\FF21\bigl(\frac{1-m-\kappa}2,\frac{1-m+\kappa}2;\frac32;\frac{C^2}4\bigr)$.
+
+\begin{proof}
+(i) A power series $\sum_jq_jC^j$ solves \eqref{eq:odeC} if and only if $4(j+1)(j+2)\,q_{j+2}=\bigl((m-j)^2-\nu\bigr)q_j$ for all $j\ge0$, because $j(j-1)+(1-2m)j+m^2=(m-j)^2$. This gives the two series. For bounded $\nu$ the quotient of consecutive terms
+tends to $z$ uniformly, and $|z|<1$. For $\nu=m^2$ all terms of the first series with $s\ge1$ vanish.
+
+(ii) Let $q_j=\gamma_{k,l}$ for $j=m-2l-k$, $0\le l\le\frac{m-k}2$, and $q_j=0$ for all other $j$. The recurrence holds with $\nu=k^2$: for $j=m-2l-k$ we have $(m-j)^2-k^2=4l(l+k)$, and $\gamma_{k,l-1}/\gamma_{k,l}=l(l+k)/\bigl((j+1)(j+2)\bigr)$ if $l\ge1$, while
+both sides vanish if $l=0$. As $g_k$ has the parity of $m-k$, it is a multiple of $g_{\mathrm e}(\cdot\,;k^2)$ or of $g_{\mathrm o}(\cdot\,;k^2)$; the factor is $g_k(0)=\gamma_{k,(m-k)/2}>0$ or $g_k'(0)=\gamma_{k,(m-k-1)/2}>0$.
+
+(iii) Let $g$ be a solution of \eqref{eq:odeC} and $\Psi(\phi)=g(2\cos\phi)/\sin^m\phi$ for $0<\phi<\pi$. A direct computation, analogous to Lemma~\ref{lem:ode}(ii), gives
+\[
+  \Psi''=\Bigl(\frac{m(m+1)}{\sin^2\phi}-\nu\Bigr)\Psi ,
+\]
+and the factor on the right is positive since $\nu<m(m+1)$. For $g=g_{\mathrm e}$ the function $\Psi$ is symmetric about $\frac\pi2$, with $\Psi(\frac\pi2)=1$ and $\Psi'(\frac\pi2)=0$. As long as $\Psi>0$ to the right of $\frac\pi2$ it is convex, hence nondecreasing and at least $1$; so $\Psi$ cannot reach $0$,
+and $\Psi\ge1$ on $(0,\pi)$. This is the first inequality. For $g=g_{\mathrm o}$ let $\Psi_1(s)=\Psi(\frac\pi2-s)$, $0\le s<\frac\pi2$. Then $\Psi_1(0)=0$, $\Psi_1'(0)=2$, and in the same way $\Psi_1'\ge2$ and $\Psi_1(s)\ge2s$. Finally let $\nu<m^2$ and $\Theta(z)=g_{\mathrm e}(2\sqrt z;\nu)$, $0\le z<1$. By \eqref{eq:odeC},
+\[
+  z(1-z)\,\Theta''+\bigl(\tfrac12+(m-1)z\bigr)\Theta'=\tfrac14(m^2-\nu)\,\Theta,\qquad\Theta(0)=1,\quad\Theta'(0)=\tfrac12(m^2-\nu)>0 .
+\]
+If $\Theta'$ had a zero in $(0,1)$, then at the smallest one, $z_0$, we would have $\Theta''(z_0)\le0$, whereas the equation gives $z_0(1-z_0)\Theta''(z_0)=\frac14(m^2-\nu)\Theta(z_0)>0$, because $\Theta>0$ by the first inequality. So $\Theta'>0$ on $[0,1)$, and $\partial_Cg_{\mathrm e}=\frac C2\,\Theta'(\frac{C^2}4)>0$ for $0<C<2$.
+
+(iv) By \eqref{eq:odeC} the Wronskian $W$ satisfies $(C^2-4)W'=(2m-1)\,C\,W$, and $W(0)=1$.
+\end{proof}
+
+For $0<C<2$ and real $\nu<m(m+1)$ let
+\[
+  b_{\mathrm e}(C;\nu)=C\,\partial_C\log g_{\mathrm e}(C;\nu),\qquad b_{\mathrm o}(C;\nu)=C\,\partial_C\log g_{\mathrm o}(C;\nu).
+\]
+By Lemma~\ref{lem:even} these functions are real analytic, $b_{\mathrm e}(C;\nu)>0$ for $\nu<m^2$, $b_{\mathrm e}(C;m^2)=0$, and
+\begin{equation}\label{eq:bobe}
+  b_{\mathrm o}-b_{\mathrm e}=\frac{C\,(1-C^2/4)^{m-1/2}}{g_{\mathrm e}\,g_{\mathrm o}}>0 .
+\end{equation}
+For integers $0\le k\le m$ we define
+\[
+  \tilde\beta_k(C)=b_{\mathrm e}(C;k^2)\quad(0<C<2),\qquad\tilde\beta_k(C)=\beta_k(C)\quad(C\ge2).
+\]
+By Lemma~\ref{lem:even}(ii), $\beta_k$ equals $b_{\mathrm e}(\cdot\,;k^2)$ on $(0,2)$ if $m-k$ is even and $b_{\mathrm o}(\cdot\,;k^2)$ if $m-k$ is odd. Hence, by \eqref{eq:bobe},
+\begin{equation}\label{eq:tildebeta}
+  \tilde\beta_k=\beta_k\quad\text{if $m-k$ is even},\qquad0<\tilde\beta_k<\beta_k\ \text{ on }(0,2)\quad\text{if $m-k$ is odd},\qquad0\le\tilde\beta_k\le\beta_k\le m-k .
+\end{equation}
+The function $\tilde\beta_k$ is continuous on $(0,2)$ and on $[2,\infty)$. The point of the definition is that for $C<2$ the numbers $\tilde\beta_k(C)$, $0\le k\le m$, are the values at $\nu=k^2$ of the single analytic function $\nu\mapsto b_{\mathrm e}(C;\nu)$.
+For $0<C<2$ and $\nu<m^2$ let
+\[
+  \sigma(C;\nu)=-(m^2-\nu)\,\partial_\nu\log b_{\mathrm e}(C;\nu);
+\]
+this function is real analytic, in particular continuous at $\nu=0$.
+
+% DEPENDS ON: the proof of the following lemma is to be supplied by others.  It is (N1), (N2), (N3) of the brief
+% (e = sigma, v = m^2 - nu).  The lemma is only needed for n >= 30.  The upper bound in (iii) is attained to first order as C -> 0:
+% (m^2-nu) d(sigma)/d(nu) / (sigma(1-sigma)) = 1 - (m^2-nu) C^2/30 + O(C^4)   (REPORT.md, Section 14).
+\begin{lemma}\label{lem:exponent}
+For $0<C<2$ and $0<\nu<m^2$:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\frac12\le\sigma(C;\nu)\le1$;
+\item $\dfrac1{\sigma(C;\nu)}-1\le\dfrac{3\,(m^2-\nu)}{8m+4}$;
+\item $0\le\partial_\nu\sigma(C;\nu)\le\dfrac{\sigma(C;\nu)\bigl(1-\sigma(C;\nu)\bigr)}{m^2-\nu}$.
+\end{enumerate}
+\end{lemma}
+
+% DEPENDS ON: the proof of the following lemma is to be supplied by others.  It is (A7) of the brief
+% (e_j = sigma_j, E = sigma, K = U, Pmax = mu^*, Q = q).  For sigma_1 = ... = sigma_J = 1 the left-hand side is
+% J (a - 3x + 4 a x^2 + 2(J-1) x^3 D)  (use 2x(1-ax) = 2xDt); according to the brief, a - 3x + 4 a x^2 + 2(J-1) x^3 D >= 0 is the
+% inequality in Lemma 3 of [KN].  According to the brief the minimum of (left-hand side)/sigma for m = 29, J = 2 is about 0.08
+% (x about 0.455, sigma_1 = sigma_2 = 1/2), NUMERICAL.
+\begin{lemma}\label{lem:elementary}
+Let $m\ge29$, $J\ge2$, $0<x<1$, $t=1-x^2$, and let $\sigma_1,\dots,\sigma_J$ be real numbers with
+\[
+  \max\Bigl\{\frac12,\ \Bigl(1+\frac{3m^2t}{8m+4}\Bigr)^{-1}\Bigr\}\le\sigma_j\le1\qquad(1\le j\le J).
+\]
+Put $\sigma=\sum_j\sigma_j$, $D=(1-ax)/t$, $U=2ax-1+2x^2D\sigma$,
+\[
+  \mu^*=\sum_{j=1}^J\frac{\sigma_j(1+t-\sigma_j)}{1-x^2\sigma_j},\qquad q=\sum_{j=1}^J\sigma_j(2-\sigma_j).
+\]
+Then
+\[
+  a\sigma+x\,\min\bigl(\sigma U,\ \mu^*U\bigr)-2xD\,q\ \ge0 .
+\]
+\end{lemma}
+
+\subsection{The decomposition of the kernel}\label{sec:decomp}
+Let $C_1>C_2>0$, $\tau=\log(C_1/C_2)$, and
+\[
+  \Lambda_k=\int_{C_2}^{C_1}\tilde\beta_k(C)\,\frac{dC}C\qquad(0\le k\le m).
+\]
+Since $L_k=\int_{C_2}^{C_1}\beta_k(C)\,dC/C$, the relations \eqref{eq:tildebeta} give
+\begin{equation}\label{eq:LamL}
+  0\le\Lambda_k\le L_k\le(m-k)\tau,\qquad\Lambda_k=L_k\ \text{ if $m-k$ is even or $C_2\ge2$},\qquad\Lambda_m=L_m=0 .
+\end{equation}
+Let
+\begin{align}
+  M(\theta)&=\sum_{|k|\le m}c_{|k|}\bigl(\cosh\Lambda_{|k|}-1\bigr)e^{ik\theta},\label{eq:Mdef}\\
+  S&=\cosh(m\tau)-\cosh\Lambda_0-2\sum_{\substack{0<k<m\\ m-k\ \mathrm{odd}}}c_k\bigl(\cosh L_k-\cosh\Lambda_k\bigr).\label{eq:slack}
+\end{align}
+
+\begin{lemma}\label{lem:decomp}
+$\mathcal V(C_1,C_2,\theta)\ge F_n(\theta)+M(\theta)+S$ for all $\theta\in\RR$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:fejer}, $F_n+M=\cosh\Lambda_0+2\sum_{k=1}^mc_k\cosh(\Lambda_k)\cos k\theta$. By \eqref{eq:LamL} the terms with $m-k$ even cancel in $\mathcal V-F_n-M$, and we obtain
+\[
+  \mathcal V-F_n-M-S=2\sum_{\substack{0<k<m\\ m-k\ \mathrm{odd}}}c_k\bigl(\cosh L_k-\cosh\Lambda_k\bigr)(1+\cos k\theta)\ \ge0,
+\]
+because $L_k\ge\Lambda_k\ge0$.
+\end{proof}
+
+For $J\ge1$ and $\zeta=(\zeta_1,\dots,\zeta_J)\in(0,\infty)^J$ let
+\[
+  M_J(\theta;\zeta)=\sum_{|k|\le m}c_{|k|}\prod_{j=1}^J\tilde\beta_{|k|}(\zeta_j)\,e^{ik\theta} .
+\]
+
+% DEPENDS ON: Lemmas \ref{lem:exponent} and \ref{lem:elementary} (to be supplied by others), for the tuples with at least one entry < 2.
+% For tuples with all entries >= 2 the statement is unconditional and holds for every n >= 2.
+\begin{proposition}\label{prop:products}
+Let $n\ge30$. Then $M_J(\theta;\zeta)\ge0$ for all $J\ge2$, $\zeta\in(0,\infty)^J$ and $\theta\in\RR$. Consequently $M(\theta)\ge0$ for all $C_1>C_2>0$ and all $\theta\in\RR$.
+\end{proposition}
+
+The first statement is proved in Section~\ref{sec:products}. The second one follows from it: the functions $\tilde\beta_k$ are bounded and piecewise continuous, so $\Lambda_k^J$ is the integral of $\prod_j\tilde\beta_k(e^{s_j})$ over the cube $[\log C_2,\log C_1]^J$,
+and expanding the hyperbolic cosines in \eqref{eq:Mdef} we get
+\begin{equation}\label{eq:Mexp}
+  M(\theta)=\sum_{i\ge1}\frac1{(2i)!}\int_{[\log C_2,\log C_1]^{2i}}M_{2i}\bigl(\theta;e^{s_1},\dots,e^{s_{2i}}\bigr)\,ds_1\cdots ds_{2i} .
+\end{equation}
+
+% DEPENDS ON: the proof of the following lemma is to be supplied by others.  It is (S) of the brief, restricted to C_2 < 2
+% (for C_2 >= 2 see the proof of Theorem \ref{thm:kernelneg}).  Numerically S/(cosh(m tau)-1) >= 0.741 for C_2 < 2, with the value
+% 1 - m^2/(2m-1)^2 approached as C_1, C_2 -> 2 (REPORT.md, Section 14).
+\begin{lemma}\label{lem:slack}
+Let $n\ge30$ and $C_1>C_2>0$ with $C_2<2$. Then the number $S$ defined in \eqref{eq:slack} is positive.
+\end{lemma}
+
+\begin{proof}[Proof of Theorem~\ref{thm:kernelneg}]
+% DEPENDS ON: Proposition \ref{prop:products} (hence Lemmas \ref{lem:exponent}, \ref{lem:elementary}) and Lemma \ref{lem:slack}.
+By Lemma~\ref{lem:decomp}, Proposition~\ref{prop:products} and $F_n\ge0$ we have $\mathcal V(C_1,C_2,\theta)\ge S$. If $C_2<2$, then $S>0$ by Lemma~\ref{lem:slack}. If $C_2\ge2$, then $S=\cosh(m\tau)-\cosh L_0$ by \eqref{eq:LamL}. The polynomial $g_0$ contains the terms $C^m$ and $m(m-1)C^{m-2}$, so that
+$Cg_0'<mg_0$ and $\beta_0<m$ on $(0,\infty)$. Hence $0\le L_0<m\tau$ and $S>0$.
+\end{proof}
+
+\subsection{Proof of Proposition~\ref{prop:products}}\label{sec:products}
+We need four lemmas. The first one restates a part of Remark~\ref{rem:second}.
+
+\begin{lemma}\label{lem:stieltjes}
+Let $C>2$. There is a positive integrable function $\mathcal K_C$ on the circle whose Fourier coefficients $\widehat{\mathcal K}_C(k)=\frac1{2\pi}\int_0^{2\pi}\mathcal K_C(\theta)e^{-ik\theta}\,d\theta$ satisfy
+\[
+  \beta_{|k|}(C)=(m^2-k^2)\,\widehat{\mathcal K}_C(k)\qquad\text{for all integers $k$ with }|k|\le m .
+\]
+Moreover $\beta_k(2)=(m^2-k^2)/(2m-1)$ for $0\le k\le m$.
+\end{lemma}
+
+\begin{proof}
+Let $C=2\cosh y$, $y>0$. As in the proof of Proposition~\ref{prop:negative} we have $g_k(C)=h_k(y)$ and $\beta_k(C)=\coth(y)\,b(y;k^2)$, with the function $b$ of Section~\ref{sec:monotone} for $p=m$. The representation of $\chi(y;\cdot)$ in Remark~\ref{rem:second} holds for each $y>0$.
+Since $b(y;\nu)=\chi(y;m^2)-\chi(y;\nu)$, it gives for all $\nu\ge0$
+\[
+  b(y;\nu)=(m^2-\nu)\int_0^\infty\frac{\varrho_y(s)}{s+\nu}\,ds,\qquad\varrho_y(s)=\frac{4^m\sqrt s}{\pi\,(s+m^2)\,|\psi(y;i\sqrt s)|^2}>0 ,
+\]
+and in particular $\int_0^\infty\varrho_y(s)\,ds/s=b(y;0)/m^2<\infty$. For $0\le\theta\le2\pi$ let
+\[
+  \mathcal K_C(\theta)=\coth(y)\int_0^\infty\varrho_y(s)\,\frac{\pi\cosh(\sqrt s(\pi-\theta))}{\sqrt s\,\sinh(\pi\sqrt s)}\,ds .
+\]
+The numbers $1/(s+k^2)$, $k\in\ZZ$, are the Fourier coefficients of the positive function under the integral. By the theorems of Tonelli and Fubini, $\mathcal K_C$ is integrable and $\widehat{\mathcal K}_C(k)=\coth(y)\int_0^\infty\varrho_y(s)\,ds/(s+k^2)$ for all $k\in\ZZ$. For $|k|<m$ this is
+the assertion (take $\nu=k^2$), and for $|k|=m$ both sides of the asserted identity vanish. Finally $g_k(2)=\binom{2m}{m+k}$, because $2+w+w^{-1}=(w^{1/2}+w^{-1/2})^2$, and $g_k'(C)$ is $m$ times the coefficient of $w^k$ in $(C+w+w^{-1})^{m-1}$, so that $g_k'(2)=m\binom{2m-2}{m-1+k}$
+and $\beta_k(2)=2m\binom{2m-2}{m-1+k}\big/\binom{2m}{m+k}=(m^2-k^2)/(2m-1)$.
+\end{proof}
+
+\begin{lemma}\label{lem:poisson}
+Let $\omega\in C^2[0,1]$ be real with $\omega(1)=0$, and let $\widehat\omega(\xi)=\int_0^1\omega(x)\cos(\xi x)\,dx$ for $\xi\in\RR$. Then $\widehat\omega(\xi)=O(\xi^{-2})$ as $|\xi|\to\infty$, and
+\begin{equation}\label{eq:poisson}
+  \sum_{|k|\le m}\omega\Bigl(\frac{|k|}m\Bigr)e^{ik\theta}=2m\sum_{l\in\ZZ}\widehat\omega\bigl(m(\theta+2\pi l)\bigr)\qquad(\theta\in\RR),
+\end{equation}
+where the series on the right converges absolutely and uniformly.
+\end{lemma}
+
+\begin{proof}
+Two integrations by parts give $\xi^2\,\widehat\omega(\xi)=\omega'(1)\cos\xi-\omega'(0)-\int_0^1\omega''(x)\cos(\xi x)\,dx$, which is bounded. Let $\Omega(x)=\omega(|x|)$ for $|x|\le1$ and $\Omega(x)=0$ for $|x|>1$. Since $\omega(1)=0$, the function $\Omega$ is continuous with compact support, and its Fourier transform
+$\int_\RR\Omega(x)e^{-i\xi x}\,dx=2\,\widehat\omega(\xi)$ is integrable. By the bound just proved, the series $R(\theta)=2\sum_{l\in\ZZ}\widehat\omega(m(\theta+2\pi l))$ converges absolutely and uniformly to a continuous $2\pi$-periodic function, whose $k$-th Fourier coefficient is
+\[
+  \frac1{2\pi}\int_0^{2\pi}R(\theta)\,e^{-ik\theta}\,d\theta=\frac1{2\pi}\int_\RR2\,\widehat\omega(m\vartheta)\,e^{-ik\vartheta}\,d\vartheta=\frac1m\,\Omega\Bigl(-\frac km\Bigr)=\frac1m\,\Omega\Bigl(\frac km\Bigr)
+\]
+by the Fourier inversion theorem, which applies because $\Omega$ is continuous and integrable with integrable Fourier transform. As $\Omega(k/m)=0$ for $|k|\ge m$, the functions $mR$ and the left-hand side of \eqref{eq:poisson} are continuous with the same Fourier coefficients, and they coincide.
+\end{proof}
+
+The next lemma uses an integrating factor; this idea is taken from the proof of Lemma~3 in Khandhawit and Nikolov~\cite{KN}.
+% The attribution is the one given in the brief and in paper/main.tex of the repository; I have not seen [KN] myself.
+
+\begin{lemma}\label{lem:if}
+Let $\omega\in C^2[0,1]$ be real with $\omega(1)=0$, let $\lambda>0$, and suppose that the function $G(x)=-\omega'(x)-\lambda x\,\omega(x)$ is nonincreasing on $[0,1]$ and that $G(1)\ge0$. Then $\xi\mapsto e^{\xi^2/(2\lambda)}\,\widehat\omega(\xi)$ is nondecreasing on $[0,\infty)$. In particular
+\[
+  \widehat\omega(\xi)\ \ge\ \widehat\omega(0)\,e^{-\xi^2/(2\lambda)}\qquad\text{for all }\xi\in\RR .
+\]
+\end{lemma}
+
+\begin{proof}
+We have $\widehat\omega'(\xi)=-\int_0^1x\,\omega(x)\sin(\xi x)\,dx$, and $\xi\,\widehat\omega(\xi)=-\int_0^1\omega'(x)\sin(\xi x)\,dx$ by partial integration, since $\omega(1)=0$. Hence
+\[
+  \xi\,\widehat\omega(\xi)+\lambda\,\widehat\omega'(\xi)=\int_0^1G(x)\sin(\xi x)\,dx .
+\]
+Extend $G$ by $0$ to $(1,\infty)$. The extended function is nonnegative and nonincreasing on $[0,\infty)$, so that for $\xi>0$
+\[
+  \int_0^1G(x)\sin(\xi x)\,dx=\frac1\xi\sum_{j\ge0}\int_{2\pi j}^{2\pi j+\pi}\Bigl[G\Bigl(\frac u\xi\Bigr)-G\Bigl(\frac{u+\pi}\xi\Bigr)\Bigr]\sin u\,du\ \ge0 .
+\]
+Therefore $\frac d{d\xi}\bigl[e^{\xi^2/(2\lambda)}\,\widehat\omega(\xi)\bigr]=\lambda^{-1}e^{\xi^2/(2\lambda)}\bigl(\xi\,\widehat\omega(\xi)+\lambda\,\widehat\omega'(\xi)\bigr)\ge0$ for $\xi\ge0$. The last assertion follows because $\widehat\omega$ is even.
+\end{proof}
+
+\begin{lemma}\label{lem:computation}
+Let $J\ge1$, let $A_1,\dots,A_J$ be positive functions of class $C^2$ on $[0,1)$, $A=\prod_jA_j$ and $\omega(x)=(1-ax)A(x)$. On $(0,1)$ put $t=1-x^2$,
+\[
+  \sigma_j=-\frac{t\,A_j'}{2x\,A_j},\qquad\sigma=\sum_{j=1}^J\sigma_j,\qquad D=\frac{1-ax}t,\qquad U=2ax-1+2x^2D\sigma .
+\]
+Then for every real constant $\sigma^0$, with $\mu=\sigma^0+(\sigma-\sigma^0)/x^2$,
+\begin{equation}\label{eq:computation}
+  \frac d{dx}\bigl(-\omega'-2\sigma^0x\,\omega\bigr)=-\frac{2x\,A}t\,\Bigl[a\sigma+x\mu U-2xD\Bigl(\sigma+\frac{t\,\sigma'}{2x}\Bigr)\Bigr]\qquad\text{on }(0,1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+From $A'/A=-2x\sigma/t$ we get $\omega'=-A\,(a+2xD\sigma)$ and $(x\omega)'=-A\,U$. Differentiating once more, with $D'=(2xD-a)/t$, we find
+\[
+  \frac t{2x}\,\frac{\omega''}A=2a\sigma+2xD\sigma^2-\frac{tD\sigma}x-2xD\sigma-tD\sigma' .
+\]
+The assertion is that $\frac t{2x}\bigl(\frac{\omega''}A-2\sigma^0U\bigr)$ equals the bracket in \eqref{eq:computation}. The difference of the two expressions is
+\[
+  a\sigma+2xD\sigma^2-\frac{tD\sigma}x-\frac{\sigma U}x-\sigma^0U\Bigl(\frac tx+x-\frac1x\Bigr).
+\]
+Here the last bracket vanishes, and the remaining terms are $\frac\sigma x\bigl(ax+2x^2D\sigma-tD-U\bigr)=0$, because $tD=1-ax$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:products}]
+Let $J\ge2$ and $\zeta\in(0,\infty)^J$. Let $I_<$, $I_=$ and $I_>$ be the sets of indices $j$ with $\zeta_j<2$, $\zeta_j=2$ and $\zeta_j>2$, respectively, and let $N=|I_=|+|I_>|$. For $0\le x\le1$ put
+\[
+  A_j(x)=b_{\mathrm e}(\zeta_j;m^2x^2)\quad(j\in I_<),\qquad A_j(x)=1-x^2\quad(j\notin I_<),\qquad A=\prod_{j=1}^JA_j,\qquad\omega(x)=(1-ax)\,A(x).
+\]
+
+\emph{Step 1: reduction to $\omega$.} By Lemma~\ref{lem:stieltjes}, and since $c_{|k|}=1-a|k|/m$ and $m^2-k^2=m^2(1-k^2/m^2)$, we have for $|k|\le m$
+\[
+  c_{|k|}\prod_{j=1}^J\tilde\beta_{|k|}(\zeta_j)=\frac{m^{2N}}{(2m-1)^{|I_=|}}\ \omega\Bigl(\frac{|k|}m\Bigr)\prod_{j\in I_>}\widehat{\mathcal K}_{\zeta_j}(k) .
+\]
+If $P$ is a trigonometric polynomial and $\mathcal K$ an integrable function on the circle, then the normalized convolution $P*\mathcal K$ is the trigonometric polynomial whose $k$-th coefficient is that of $P$ multiplied by $\widehat{\mathcal K}(k)$; and $P*\mathcal K\ge0$ if $P\ge0$ and $\mathcal K\ge0$. Hence $M_J(\cdot\,;\zeta)$ is a positive multiple of
+\[
+  P_\zeta*\mathcal K_{\zeta_{j_1}}*\dots*\mathcal K_{\zeta_{j_r}},\qquad\text{where }P_\zeta(\theta)=\sum_{|k|\le m}\omega\Bigl(\frac{|k|}m\Bigr)e^{ik\theta},\quad\{j_1,\dots,j_r\}=I_> ,
+\]
+and it suffices to show that $P_\zeta\ge0$. If $I_<=\emptyset$, then $\omega(x)=(1-ax)(1-x^2)^J$ and $P_\zeta(\theta)=m^{-2J}\sum_{|k|\le m}c_{|k|}(m^2-k^2)^Je^{ik\theta}$, which is nonnegative by Theorem~\ref{thm:cosine} for the function $\varphi(\nu)=(m^2-\nu)^J$.
+In this case neither Lemma~\ref{lem:exponent} nor Lemma~\ref{lem:elementary} is used, and $n\ge2$ suffices.
+
+\emph{Step 2: the case $I_<\ne\emptyset$.} By Lemma~\ref{lem:even}, for $j\in I_<$ the function $A_j$ is real analytic in a neighbourhood of $[0,1]$, even, positive on $[0,1)$, and $A_j(1)=0$; the same holds for $1-x^2$. So $\omega\in C^\infty[0,1]$, $\omega>0$ on $[0,1)$, and $\omega(1)=\omega'(1)=0$ because $J\ge2$.
+In the notation of Lemma~\ref{lem:computation} we have $\sigma_j(x)=\sigma(\zeta_j;m^2x^2)$ for $j\in I_<$ and $\sigma_j=1$ for $j\notin I_<$; these functions are continuous on $[0,1)$. Let
+\[
+  \lambda=2\sum_{j=1}^J\sigma_j(0),\qquad G=-\omega'-\lambda x\,\omega,\qquad\mu_j=\sigma_j(0)+\frac{\sigma_j-\sigma_j(0)}{x^2},\qquad\delta_j=\frac{t\,\sigma_j'}{2x}.
+\]
+By Lemma~\ref{lem:computation} with the constant $\sigma^0=\sum_j\sigma_j(0)=\lambda/2$,
+\begin{equation}\label{eq:Gprime}
+  G'=-\frac{2x\,A}t\,\Bigl[a\sigma+x\mu U-2xD\Bigl(\sigma+\sum_{j=1}^J\delta_j\Bigr)\Bigr],\qquad\mu=\sum_{j=1}^J\mu_j,\qquad\text{on }(0,1).
+\end{equation}
+% DEPENDS ON: Lemma \ref{lem:exponent}(iii) (and (i), for 0 < sigma <= 1), to be supplied by others.
+Let $j\in I_<$ and $0<x<1$, $\nu=m^2x^2$. Then $\delta_j=(m^2-\nu)\,\partial_\nu\sigma(\zeta_j;\nu)$, and Lemma~\ref{lem:exponent}(iii) gives $0\le\delta_j\le\sigma_j(1-\sigma_j)$ and, since $\sigma(\zeta_j;\cdot)$ is continuous at $0$, also $\sigma_j(0)\le\sigma_j(x)$. Moreover, for $\rho_j(\nu)=1/\sigma(\zeta_j;\nu)-1$ Lemma~\ref{lem:exponent}(iii) yields
+$\partial_\nu\rho_j=-\partial_\nu\sigma/\sigma^2\ge-\rho_j/(m^2-\nu)$ on $(0,m^2)$, so that $\rho_j(\nu)/(m^2-\nu)$ is nondecreasing on $[0,m^2)$. Hence $\rho_j(0)\le\rho_j(\nu)/t$, that is, $\sigma_j(0)\ge t\sigma_j/(1-x^2\sigma_j)$. Inserting the two bounds for $\sigma_j(0)$ into $\mu_j=\sigma_j/x^2-t\,\sigma_j(0)/x^2$, and using $1-t^2=x^2(1+t)$, we obtain
+\[
+  \sigma_j\le\mu_j\le\frac{\sigma_j(1+t-\sigma_j)}{1-x^2\sigma_j},\qquad0\le\delta_j\le\sigma_j(1-\sigma_j) .
+\]
+For $j\notin I_<$ these relations hold with equality, since $\sigma_j=\mu_j=1$ and $\delta_j=0$. Summing over $j$ we get, with $\mu^*$ and $q$ as in Lemma~\ref{lem:elementary}, $\sigma\le\mu\le\mu^*$ and $\sigma+\sum_j\delta_j\le q$. As $\mu U\ge\min(\sigma U,\mu^*U)$ and $D>0$, the bracket in \eqref{eq:Gprime} is at least
+\[
+  a\sigma+x\min(\sigma U,\mu^*U)-2xD\,q .
+\]
+% DEPENDS ON: Lemma \ref{lem:exponent}(i), (ii) and Lemma \ref{lem:elementary}, to be supplied by others.
+By Lemma~\ref{lem:exponent}(i) and (ii) the numbers $\sigma_j(x)$ lie in the interval required in Lemma~\ref{lem:elementary}, and that lemma shows that the last expression is nonnegative. Thus $G'\le0$ on $(0,1)$, and $G$ is nonincreasing on $[0,1]$. Moreover $G(1)=-\omega'(1)-\lambda\omega(1)=0$, and
+$\lambda\ge J>0$, because $\sigma_j(0)\ge\frac12$ by Lemma~\ref{lem:exponent}(i) and continuity. Lemma~\ref{lem:if} gives
+\[
+  \widehat\omega(\xi)\ \ge\ \widehat\omega(0)\,e^{-\xi^2/(2\lambda)}>0\qquad(\xi\in\RR),
+\]
+since $\widehat\omega(0)=\int_0^1\omega>0$. By Lemma~\ref{lem:poisson}, $P_\zeta(\theta)=2m\sum_{l\in\ZZ}\widehat\omega(m(\theta+2\pi l))>0$ for all $\theta$.
+\end{proof}
+
+\begin{remark}
+The proof shows more: if at least one $\zeta_j$ is smaller than $2$, then $M_J(\cdot\,;\zeta)>0$ and $P_\zeta(\theta)\ge2m\,\widehat\omega(0)\sum_{l\in\ZZ}\exp\bigl(-m^2(\theta+2\pi l)^2/(2\lambda)\bigr)$ with $J\le\lambda\le2J$. In the expansion \eqref{eq:Mexp} only even $J$ occur, and tuples with an entry equal to $2$ form a null set; they are nevertheless covered by Proposition~\ref{prop:products}.
+The strict inequality in Theorem~\ref{thm:kernelneg} comes from $S>0$ alone.
+\end{remark}
+
+% Suggested addition to Remark rem:computer (NUMERICAL tests made by the assembly agent, see REPORT.md, Section 13; scripts s3-s6):
+%   for m = 29, 30, 45, 64: M_J >= 0 for J = 2, 4, 6 on 2400 random tuples each in (0,6)^J (min M_J/M_J(0) about 0.58/m^2 for J = 2);
+%   \widehat\omega > 0 on [0,600] for 360 functions each;  the bracket in (eq:Gprime), divided by sigma, is >= 0.28 for the actual functions;
+%   S >= 0.741 (cosh(m tau)-1) on the sampled pairs with C_2 < 2.

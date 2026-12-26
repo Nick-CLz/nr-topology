@@ -2,5 +2,5 @@
   ok  T(C) positive definite for 0 < C <= 2: 27 cases - numbers of intervals [8, 8, 8, 8, 8, 8, 8, 8, 8, 10, 10, 12, 13, 15, 15, 18, 20, 21, 26, 29, 32, 38, 45, 54, 69, 103, 373]
   ok  n = 30: T(0.745) is not positive semidefinite: 1 cases - v^T T v / |v|^2 <= -6.843e-04
   ok  V = F_n + sum of Schur powers at H = -1, all terms >= 0: 150 cases - largest relative error 1.47e-39
-[shifts] all checks passed, 7 s
+[shifts] all checks passed, 10 s
 exit 0

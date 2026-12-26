@@ -4,5 +4,5 @@
   ok  r >= 0 and q >= 0 for 0 <= k < N < 200 (exact): 19900 cases
   ok  identity of the proof and T(theta) >= T(0) cos(theta/2)^(2N(N+lambda)/(lambda-1)): 8358 cases - smallest difference 1.37e-5, identity error 2.65e-31
   ok  Q_j(theta) >= Q_j(0) cos(theta/2)^(2n(m-j)/j) at rational points (exact): 294 cases
-[elementary] all checks passed, 3 s
+[elementary] all checks passed, 5 s
 exit 0
