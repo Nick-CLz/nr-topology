@@ -186,7 +186,7 @@ body { font: 10.6pt/1.42 KaTeX_Main, "Times New Roman", Times, serif; max-width:
 .display { margin: .55em 0; text-align: center; break-inside: avoid } .display .katex-display { margin: 0 }
 h1 { font-size: 15pt; text-align: center; line-height: 1.3; margin: 0 0 1.2em; font-weight: bold } .author { text-align: center; margin: 0 0 1.2em }
 h2 { font-size: 11.6pt; text-align: center; margin: 1.7em 0 .7em; font-weight: bold; break-after: avoid } h3 { font-size: 10.6pt; margin: 1.2em 0 .4em; font-weight: bold; break-after: avoid }
-.par { margin: 0 0 .55em; orphans: 2; widows: 2 } .thm { margin: .95em 0 } .thm.it { font-style: italic } .thm.it .up, .thm.it .head { font-style: normal } .head { font-weight: bold } .opt { font-weight: normal }
+.par { margin: 0 0 .55em; orphans: 2; widows: 2 } .thm { margin: .95em 0 } .thm.it { font-style: italic; word-spacing: .09em } .thm.it .up, .thm.it .head { font-style: normal } .head { font-weight: bold } .opt { font-weight: normal }
 .proof { margin: .8em 0; position: relative } .phead { font-style: italic } .phead + .par { display: inline } .qed { float: right }
 .proof > .par:first-of-type { display: inline } .proof > .par + .par { margin-top: .55em }
 .abstract { margin: 0 10mm 1.6em; font-size: 9.7pt } .ahead { font-weight: bold } .ahead + .par { display: inline }

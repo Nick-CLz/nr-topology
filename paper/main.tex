@@ -4,35 +4,25 @@
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage[margin=1.15in]{geometry}
 \usepackage{enumitem}
-\usepackage{booktabs}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
-\newtheorem{conjecture}[theorem]{Conjecture}
 \theoremstyle{definition}
-\newtheorem{definition}[theorem]{Definition}
 \newtheorem{remark}[theorem]{Remark}
-\newtheorem{example}[theorem]{Example}
 
 \newcommand{\CC}{\mathbb{C}}
 \newcommand{\RR}{\mathbb{R}}
 \newcommand{\ZZ}{\mathbb{Z}}
-\newcommand{\NN}{\mathbb{N}}
 \newcommand{\TT}{\mathbb{T}}
-\newcommand{\eps}{\varepsilon}
-\newcommand{\Sinf}{\mathcal{S}_\infty}
-\newcommand{\Salpha}{\mathcal{S}_\alpha}
-\newcommand{\NR}{\mathrm{NR}}
-\newcommand{\PC}{\mathrm{PC}}
+\newcommand{\FF}[2]{{}_{#1}F_{#2}}
+\newcommand{\hyp}[2]{{}_4F_3\biggl(\genfrac{}{}{0pt}{}{#1}{#2}\,;\,1\biggr)}
+\DeclareMathOperator{\dist}{dist}
 \DeclareMathOperator{\re}{Re}
-\DeclareMathOperator{\im}{Im}
-\DeclareMathOperator{\arccosh}{arccosh}
-\DeclareMathOperator{\rank}{rank}
 
-\title[Rigidity at infinity for the Nikolov--Rafailov conjecture]{Rigidity at infinity and a continuation framework\\ for the Nikolov--Rafailov conjecture}
+\title[Another proof of the Nikolov--Rafailov conjecture]{Another proof of the Nikolov--Rafailov conjecture\\ and the topology of its solution set}
 
 % AUTHOR BLOCK: to be completed by the author.
 \author{}
@@ -41,28 +31,17 @@
 \begin{document}
 
 \begin{abstract}
-Let $n\ge 3$ and let $x_1,\dots,x_n$ be distinct points of the plane. Nikolov and Rafailov conjectured that if
-$\sum_j |z-x_j|^{2(n-1)}$ is constant on a circle, then the $x_j$ are the vertices of a regular $n$-gon inscribed in
-a concentric circle; a shifted version replaces $|z-x_j|^2$ by $H+|z-x_j|^2$ with $H\ge 0$.
-We study the problem from the point of view of continuation and degree theory, whose basic requirement is
-compactness of the set of exceptional solutions.
-We prove that the two scaling limits of the problem are rigid for every $n$:
-the limit at infinity (the statement that $z^{n-1}$ is an orthogonal polynomial for the counting measure of $n$
-points only when the points form a regular polygon centred at the origin) and the limit of large shift.
-The proof combines the paired Fej\'er test of Khandhawit with the classical positivity of cosine sums with convex
-coefficients. We show that the shifted problem reduces exactly to the unshifted one at the level of the pair
-kernel, so that the pair criterion at $H=0$ implies the conjecture for every $H\ge 0$.
-As consequences we obtain: non-effective a priori bounds for non-polygonal solutions that are uniform in the shift;
-the shifted conjecture for all $H\ge\frac3{16}n^3$, for every $n\ge3$ (the circle being normalised to the unit
-circle); the localisation of any counterexample for $H=0$
-(at least one of its points lies in the annulus $(\frac34n^3)^{-1/2}<|x|<(\frac34n^3)^{1/2}$);
-an index theorem showing that the regular polygons carry the whole topological degree $(n-1)!$ of the problem
-(also within each connected family of solutions);
-and a structure theorem by which the conjecture for all shifts (in the form allowing repeated points) is
-equivalent to the absence of critical non-polygonal solutions, that is, of nonzero non-polygonal solutions at
-which the differential of the system fails to be onto. The conjecture itself remains open: what is missing is the positivity of the pair kernel
-at moderate radii; for $n\le606$ it is announced in a computer-assisted preprint, and for larger $n$ we report
-numerical evidence.
+Let $x_1,\dots,x_n$ be points of the plane, not all at the origin. If $\sum_j|z-x_j|^{2(n-1)}$ is
+constant on the unit circle, then the $x_j$ are the vertices of a regular $n$-gon centred at the origin. This was
+conjectured by Nikolov and Rafailov in 2011 and proved in December 2026 in several preprints; the most general result, for the sums $\sum_j(H+|z-x_j|^2)^{p}$ with $H\ge0$ and real $p$,
+is due to Khandhawit and Nikolov. We give another proof, which was found without knowledge of these works, and we claim no priority for the theorem. Like the earlier proofs it establishes the positivity
+of a pair kernel built from the Fej\'er kernel. We derive it from two facts. First, for two fixed radii, the logarithm of the quotient of the normalized radial functions of the
+problem is a function of the square of the frequency whose derivatives alternate in sign; this is a case of a theorem of Hartman. Secondly, for every function $\varphi$ that is completely
+monotone up to order $n-1$ on $(0,(n-1)^2)$ the cosine sum $\sum_{|k|<n}(1-|k|/n)\varphi(k^2)e^{ik\theta}$ is nonnegative.
+The second fact reduces to one family of trigonometric polynomials, for which we give two proofs: a decomposition into squares of
+Gegenbauer polynomials with explicit coefficients, and an elementary argument which yields a lower bound. We then go beyond the conjecture. We describe the topology of the solution set: modulo rotation and scaling the
+solutions are the $(n-1)!$ nondegenerate zeros of a section of a vector bundle with Euler number $(n-1)!$. This gives a
+stability estimate for every $n$ that is uniform in $H\ge0$. And we consider negative shifts: the statement is false for every $H<-1$, and it is true for all $H\ge-1$ if $n\le29$.
 \end{abstract}
 
 \maketitle
@@ -72,1066 +51,864 @@ numerical evidence.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \subsection{The conjecture}
-Let $n\ge3$ and $m=n-1$. If $x_1,\dots,x_n$ are the vertices of a regular $n$-gon, then
-$\sum_j|z-x_j|^{2m}$ is constant on every circle concentric with the polygon. Nikolov and
-Rafailov~\cite{NR} conjectured the converse: \emph{if $x_1,\dots,x_n$ are distinct points of the plane and
-$\sum_j|z-x_j|^{2(n-1)}$ is constant on a circle, then the $x_j$ are the vertices of a regular $n$-gon inscribed in
-a concentric circle.} In the shifted version of the problem \cite{BR}, $|z-x_j|^2$ is replaced by $H+|z-x_j|^2$
-with a parameter $H\ge0$ (the points $z$ lie on a circle at height $\sqrt H$ above the plane of the $x_j$).
-After a similarity we may assume that the circle is the unit circle $\TT$; this rescales $H$. We shall
-consider the following strong form, in which the points need not be distinct.
+If $x_1,\dots,x_n$ are the vertices of a regular $n$-gon, then $\sum_j|z-x_j|^{2(n-1)}$ is constant on every circle
+concentric with the polygon. Nikolov and Rafailov conjectured the converse~\cite[Remark~2.3]{NR11}, \cite[Conjecture~1]{NR}: if $x_1,\dots,x_n$ are distinct
+points of the plane and $\sum_j|z-x_j|^{2(n-1)}$ is constant on one circle, then the $x_j$ are the vertices of a regular
+$n$-gon with the same centre. The exponent $n-1$ is critical: the conditions are $2n-2$ real equations for $2n$ real unknowns, which leaves the two parameters
+of the regular polygons (radius and rotation).
 
-\begin{conjecture}[$\NR(n,H)$]\label{conj:NR}
-Let $n\ge3$ and $H\ge0$. If $x\in\CC^n\setminus\{0\}$ and $\sum_{j=1}^n(H+|z-x_j|^2)^{n-1}$ is constant on
-$|z|=1$, then $x_1,\dots,x_n$ are the vertices of a regular $n$-gon centred at the origin.
-\end{conjecture}
+Nikolov and Rafailov proved the conjecture for $n=3$ \cite[Proposition~2]{NR}, and for all $n$ if the $x_j$ have equal distance from the centre of the circle \cite[Proposition~1]{NR}; see also \cite[Proposition~1]{BR}. Further special cases with unequal distances were treated by Bosuwan and Ruengrot~\cite{BR}.
+Bosuwan~\cite[Conjecture~2.2]{Bosuwan} extended the conjecture to the sums $\sum_j(H+|z-x_j|^2)^{n-1}$ with $H\ge0$, and proved the extension for $n=3$ \cite[Corollary~2.5]{Bosuwan}; here $z$ runs over a circle in a plane parallel to that of the $x_j$, at distance $\sqrt H$.
 
-The exponent $n-1$ is critical: $n$ points impose $2n$ real unknowns, and constancy of a trigonometric
-polynomial of degree $n-1$ imposes $2n-2$ real equations, which leaves the two parameters (radius and rotation)
-of the regular polygons. According to the preprints \cite{Shmalo,Khandhawit}, the conjecture in its original form has been verified
-with computer assistance for $n\le18$ and all $H\ge0$ \cite{Shmalo}, and for $3\le n\le606$ at $H=0$
-\cite{Khandhawit}; both proofs rest on a positivity test built from the Fej\'er kernel. The directed test of
-\cite{Shmalo} fails for $n\ge19$, and the matrix condition by which the paired test of \cite{Khandhawit} was
-certified fails at $n=607$. We have not verified these computations, and we use
-\cite{Khandhawit} only in Corollary~\ref{cor:606}, where this is stated explicitly.
+In December 2026 the conjecture was settled. Shmalo~\cite{Shmalo} proved the shifted conjecture for $n\le18$, and for every $n$ under a condition on the norms $|x_j|$, together with a stability estimate. Khandhawit~\cite{Khandhawit} proved the case $H=0$ for $n\le606$, and for every $n$ if
+all points lie in the closed disc bounded by the circle; he asked \cite[Section~6]{Khandhawit} whether the kernel of the paired form of his test is positive for every $n$. Proofs for every $n$ and $H=0$ were then given by Hornung~\cite{Hornung} and by the AFTD project~\cite{AFTD}, both with formalizations in Lean, and in~\cite{Ledger}.
+Finally Khandhawit and Nikolov~\cite{KN} gave a short analytic proof of the following theorem: if $H\ge0$, $p\ne0$ is real, and $\sum_j(H+|z-x_j|^2)^p$ is constant on the circle for $n\ge2$ points $x_j$ different from its centre (not necessarily distinct), then $p$ is an integer with $1\le p\le n-1$, and $p=n-1$ occurs only for regular $n$-gons.
+Their proof shows in particular that the kernel in question is positive for every $n$. As far as we know, none of these texts has been peer reviewed yet.
+
+So the conjecture, in the form of Theorem~\ref{thm:main} below, is a theorem of Khandhawit and Nikolov. The proof given here was found on 26 December 2026 by an AI system (see the note at the end of the paper) that knew of the preprints \cite{Shmalo} and \cite{Khandhawit} only; the works \cite{Hornung,AFTD,Ledger,KN} came to our attention afterwards, through a search of the literature.
+We claim no priority for Theorem~\ref{thm:main}. We present the proof because its main steps are different from those of~\cite{KN}, and because it leads to further results: Theorem~\ref{thm:cosine}, Theorem~\ref{thm:topology} and Section~\ref{sec:negative}. Its relation to the earlier proofs is described in Section~\ref{sec:relation}.
 
 \subsection{Results}
-The aim of this paper is to set up the continuation (or degree-theoretic) approach to the conjecture and to
-prove everything in it that does not depend on the size of $n$. Such an approach deforms the problem to one that
-can be solved completely (here: very large $H$, or very large configurations) and needs three ingredients:
-nondegeneracy of the known solutions, compactness of the set of unknown ones, and rigidity of the limiting
-problems. Our results are the following; they hold for every $n\ge3$ (the case $n=2$ is trivial).
+After a similarity we may assume that the circle is the unit circle $\TT$. We write \emph{regular $n$-gon} for the set of
+vertices of a regular $n$-gon of positive radius centred at the origin, listed in any order (for $n=2$: two points
+$x,-x$ with $x\ne0$). The points $x_j$ below are not assumed distinct.
 
-\begin{enumerate}[label=\textup{(\arabic*)}]
-\item \emph{Rigidity at infinity} (Theorem~\ref{thm:A}). The limit of the problem at infinity (configurations divided by their size) is the system
-$\sum_ja_j^{\,k}|a_j|^{2(n-1-k)}=0$, $1\le k\le n-1$. Its only nonzero solutions are the regular $n$-gons.
-In particular, $z^{n-1}$ is the monic orthogonal polynomial of degree $n-1$ of the counting measure of $n$
-distinct points only if the points form a regular $n$-gon centred at the origin.
-\item \emph{Rigidity of the large-shift limit} (Theorem~\ref{thm:B}).
-\item \emph{Transfer} (Theorem~\ref{thm:transfer}). The pair kernel of the shifted problem equals the pair kernel
-of the unshifted problem at mapped radii plus a nonnegative term. Hence the pair criterion $\PC(n)$ of
-\cite{Khandhawit} (Definition~\ref{def:PC}) implies $\NR(n,H)$ for all $H\ge0$.
-\item \emph{Compactness} (Theorem~\ref{thm:compact}). There are (non-effective) constants $H_n$ and $0<c_n\le C_n$ such that every
-non-polygonal solution $x\ne0$ has $H\le H_n$ and $c_n\sqrt{1+H}\le\|x\|\le C_n\sqrt{1+H}$.
-\item \emph{An explicit convexity regime} (Theorems~\ref{thm:convex} and~\ref{thm:explicitH},
-Corollary~\ref{cor:annulus}). $\NR(n,H)$ holds for all $H\ge\frac3{16}n^3$. For $H=0$, every non-polygonal solution
-$x\ne0$ has a point in the annulus $(\frac34n^3)^{-1/2}<|x_j|<(\frac34n^3)^{1/2}$. For $3\le n\le7$ the same argument,
-with an exact computer verification of convexity, proves $\NR(n,H)$ for all $H\ge0$ (Proposition~\ref{prop:small}).
-\item \emph{Index} (Theorem~\ref{thm:index}). On each slice of fixed norm the equations define a section of a
-vector bundle of rank $n-1$ over $\CC P^{n-1}$ with Euler number $(n-1)!$, and the $(n-1)!$ labelled regular
-$n$-gons are nondegenerate zeros of index $+1$. Thus the non-polygonal solutions have total index $0$, and the same holds within every connected family of
-non-polygonal solutions.
-\item \emph{Structure} (Theorem~\ref{thm:structure}). The set of nonzero non-polygonal solutions, in the space of pairs
-$(x,H)$, is a compact semialgebraic set, at positive distance from the polygons. At the largest shift for which
-it is nonempty all its points are \emph{critical}, i.e.\ the differential of the system with respect to $x$ is not
-onto there; so $\NR(n,H)$ holds for all $H\ge0$ if and only if there is no critical nonzero non-polygonal solution.
-Solutions with a repeated point are always critical.
-\end{enumerate}
-
-Items (1), (2) and (5) are proved by one method: the paired Fej\'er test (Section~\ref{sec:pair}) reduces
-rigidity to the positivity of a cosine polynomial whose coefficients are $(1-k/n)\cosh L_k$, and in the two
-limits, and more generally when both points are far from the unit circle, the coefficient sequence is convex,
-so that positivity follows from the classical summation-by-parts argument (Lemma~\ref{lem:convex}).
-Item (3) is an exact identity. Items (4), (6) and (7) are the topological part; (4) and (7) use (1) and (2) as
-the description of the boundary of the parameter space, and (6) uses only the nondegeneracy of the polygons
-(Lemma~\ref{lem:nondeg}).
-
-\subsection{What is not proved}
-We do not prove the conjecture. The missing statement is the positivity of the pair kernel $V_0(r,s,\theta)$
-of \eqref{eq:VH} when $1\le s<r$ and $s^2<X_n$, where $X_n<\frac34n^3$ is the number defined in \eqref{eq:Xn}; for $n\le606$ it is asserted in \cite{Khandhawit}. In this range
-convexity is not available in general: numerically, for the tested $n\ge8$ the coefficient sequence fails to be
-convex when $s^2<C_n^*n^3$ and $r/s$ is close to $1$, where $C_n^*$ increases from about $0.011$ $(n=8)$ towards
-$\frac1{18}$ (Remark~\ref{rem:sharpconvex}); for $n\le7$ it is convex throughout, which settles these cases
-(Proposition~\ref{prop:small}). Section~\ref{sec:open} records floating-point
-experiments, which found no negative value of $V_0$ for $n\in\{19,100,606,607,608\}$, together with a slightly
-stronger conjecture (Conjecture~\ref{conj:Omega}) suggested by them. These experiments are evidence, not proof, and are clearly
-separated from the theorems.
-
-\subsection{Organisation}
-Section~\ref{sec:prelim} contains the Fourier form of the problem and the reduction of all shifts to $H=0$.
-Section~\ref{sec:pair} presents the paired Fej\'er test for general radial systems, and Section~\ref{sec:convex}
-the lemma on convex coefficients. Sections~\ref{sec:limits} and~\ref{sec:transfer} contain the rigidity of the two
-limits and the transfer theorem, Section~\ref{sec:compact} nondegeneracy and compactness,
-Section~\ref{sec:explicit} the explicit convexity regime, Section~\ref{sec:degree} the index and structure
-theorems, and Section~\ref{sec:open} the numerical evidence and open problems.
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{The Fourier system and the reduction to $H=0$}\label{sec:prelim}
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-Throughout, $n\ge 2$, $m=n-1$, $H\ge 0$, and $x=(x_1,\dots,x_n)\in\CC^n$ is a list of points, not assumed distinct
-unless said so; we call such a list a \emph{configuration} and write $x_j=r_je^{i\theta_j}$ with $r_j=|x_j|\ge 0$
-(if $r_j=0$ the angle $\theta_j$ is arbitrary; nothing depends on it, because all radial functions below vanish at $0$).
-Put
+\begin{theorem}[Khandhawit and Nikolov~\cite{KN}; for $H=0$ also \cite{Hornung,AFTD,Ledger}]\label{thm:main}
+Let $n\ge2$, $H\ge0$, and let $x=(x_1,\dots,x_n)\in\CC^n$, $x\ne0$. Then
 \[
-  f_x(z)=\sum_{j=1}^n\bigl(H+|z-x_j|^2\bigr)^m .
+  \sum_{j=1}^n\bigl(H+|z-x_j|^2\bigr)^{n-1}\quad\text{is constant on }|z|=1
 \]
-A configuration is a \emph{solution} if $f_x$ is constant on the unit circle $\TT=\{|z|=1\}$. By a
-\emph{regular $n$-gon} we always mean the vertex set of a regular $n$-gon centred at the origin, of positive radius,
-listed in any order. Regular $n$-gons are solutions, and so is the zero configuration $x=0$.
+if and only if $x$ is a regular $n$-gon. Moreover, if $p>n-1$ is a real number, then
+$\sum_{j=1}^n(H+|z-x_j|^2)^{p}$ is not constant on $|z|=1$.
+\end{theorem}
 
-\subsection{Fourier coefficients}
-For $r\ge 0$ and $0\le k\le m$ let
-\begin{equation}\label{eq:fk}
-  f_k(r)=\frac1{2\pi}\int_0^{2\pi}\bigl(H+1+r^2+2r\cos\psi\bigr)^m\cos k\psi\,d\psi
-  =\sum_{b=0}^{\lfloor (m-k)/2\rfloor}\frac{m!}{b!\,(b+k)!\,(m-2b-k)!}\,r^{2b+k}\,(H+1+r^2)^{m-2b-k}.
+The case $H=0$ is the conjecture of Nikolov and Rafailov, and the case $H\ge0$ is Bosuwan's extension. The theorem follows from the theorem of Khandhawit and Nikolov quoted above: points $x_j=0$ contribute constants and may be omitted, and a single
+summand is not constant. Our proof gives slightly more: for real $p\ge n-1$, if only the
+Fourier coefficients of orders $1,\dots,n-1$ of the function in question vanish, then $x$ is a regular $n$-gon; and $H$
+may be negative, as long as $H>-1$ and all summands $H+|z-x_j|^2$ are nonnegative on the circle (Theorem~\ref{thm:fourier}).
+
+The analytic core of our proof is the following result on cosine sums.
+
+\begin{theorem}\label{thm:cosine}
+Let $n\ge2$, $m=n-1$, and let $\varphi\colon[0,m^2]\to\RR$ be continuous on $[0,m^2]$ and $m$ times differentiable on
+$(0,m^2)$, with
+\begin{equation}\label{eq:cm}
+  (-1)^j\varphi^{(j)}\ge0\quad\text{on }(0,m^2)\qquad(j=0,1,\dots,m).
 \end{equation}
-The second expression is the coefficient of $w^k$ in $\bigl(H+1+r^2+r(w+w^{-1})\bigr)^m$. In particular
-$f_k(r)>0$ for $r>0$, $f_k(0)=0$ for $k\ge1$, and $f_m(r)=r^m$.
+Then
+\begin{equation}\label{eq:cosine}
+  \sum_{k=-m}^m\Bigl(1-\frac{|k|}n\Bigr)\varphi(k^2)\,e^{ik\theta}\ \ge0\qquad\text{for all }\theta\in\RR .
+\end{equation}
+If in addition $(-1)^m\varphi^{(m)}>0$ on $(0,m^2)$, the inequality is strict for all $\theta$.
+\end{theorem}
+
+For $\varphi=1$ this is the positivity of the Fej\'er kernel. For $\varphi(\nu)=e^{-t\nu}$ it is immediate, since the sum is then a
+convolution of the Fej\'er kernel with a heat kernel. The point is that $\varphi$ need only be defined on
+$[0,m^2]$; for instance $\varphi(\nu)=(m^2-\nu)^j$ is allowed. For these powers the inequality \eqref{eq:cosine} is Lemma~3 of Khandhawit and Nikolov~\cite{KN}, who prove it by Fourier analysis. Conversely, if $\varphi$ is infinitely differentiable and \eqref{eq:cm} holds for \emph{all} $j\ge0$, then by Bernstein's theorem on absolutely monotone
+functions $\varphi(\nu)=\sum_{i\ge0}C_i(m^2-\nu)^i$ on $[0,m^2]$ with $C_i\ge0$, so that for such $\varphi$ Theorem~\ref{thm:cosine} is equivalent to their lemma. What Theorem~\ref{thm:cosine} adds is that $m$ derivatives suffice, and a different proof with an explicit decomposition \eqref{eq:decomp}.
+
+The third result concerns the set of all solutions. Identify $x\in\CC^n\setminus\{0\}$ up to positive scaling with
+a point $a$ of the unit sphere $S^{2n-1}$, and up to rotation with a point of $\CC P^{n-1}$.
+
+\begin{theorem}\label{thm:topology}
+Let $n\ge2$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For every $H\ge0$ and $\rho>0$, the solutions $x$ of norm $\rho$ correspond, modulo rotation, to the zeros of a
+section of the complex vector bundle $\mathcal O(1)\oplus\dots\oplus\mathcal O(n-1)$ over $\CC P^{n-1}$. This section has exactly
+$(n-1)!$ zeros; they are the labelled regular $n$-gons, each is nondegenerate of index $+1$, and $(n-1)!$ is the Euler
+number of the bundle.
+\item There is a constant $C_n$ such that for all $H\ge0$ and all $x\in\CC^n\setminus\{0\}$
+\[
+  \dist(x,\mathcal R_n)\le C_n\,\|x\|\,\biggl(\sum_{k=1}^{n-1}\frac{|E_k(x;H)|^2}{\|x\|^{2k}\,(1+H+\|x\|^2)^{2(n-1-k)}}\biggr)^{1/2},
+\]
+where $\mathcal R_n\subset\CC^n$ is the set of labelled regular $n$-gons and $(-1)^kE_k(x;H)$ is the coefficient of $e^{-ik\vartheta}$ in
+$\sum_j(H+|e^{i\vartheta}-x_j|^2)^{n-1}$.
+\item There is $\eta_n>0$ such that the first statement of Theorem~\ref{thm:main} remains true for all $H>-\eta_n$.
+\end{enumerate}
+\end{theorem}
+
+Part (i) says that the equations have no solutions beyond those forced by topology. A stability estimate with explicit constants was proved by Shmalo~\cite[Theorem~1.3]{Shmalo} for $n\le18$, and for every $n$ under his condition on the norms; part (ii) holds for every $n$ and all $x$, but its constant is
+not explicit. For $H=-h^2<0$ the quantity
+$|z-x_j|^2-h^2$ in (iii) is the power of the point $z$ with respect to the circle of radius $h$ around $x_j$. If $n\ge3$, the statement is false for every $H<-1$, and we expect it to be true for all $H\ge-1$; we prove this for $n\le29$
+(Section~\ref{sec:negative}).
+
+\subsection{Outline of the proof}
+Expanding in Fourier series on the unit circle turns the hypothesis into
+$\sum_jf_k(|x_j|)e^{ik\arg x_j}=0$, $1\le k\le n-1$, with explicit positive radial functions $f_k$ (for $p=n-1$ this system is due to Bosuwan and Ruengrot~\cite{BR} and Bosuwan~\cite{Bosuwan}). The paired Fej\'er test
+(Proposition~\ref{prop:criterion}), due to Shmalo and Khandhawit, shows that every solution is a regular $n$-gon as soon as a certain kernel
+\[
+  V(r,s,\theta)=\cosh\Bigl(p\log\frac rs\Bigr)+2\sum_{k=1}^{n-1}\Bigl(1-\frac kn\Bigr)\cosh(L_k)\cos k\theta,\qquad
+  L_k=\log\frac{f_k(r)/r^p}{f_k(s)/s^p},
+\]
+is positive for $r\ne s$. The functions $f_k(r)/r^p$ are, up to constants, solutions of a second-order equation in a
+variable $y\ge0$ which are recessive at infinity, and $k^2$ enters the equation as spectral parameter. From this we deduce in Section~\ref{sec:monotone}
+that $L_k=L(k^2)$ with a function $L\geq0$ whose derivatives alternate in sign. Then $\varphi=\cosh L-1$ satisfies
+\eqref{eq:cm}, and Theorem~\ref{thm:cosine} gives the positivity of $V$.
+
+To prove Theorem~\ref{thm:cosine} we interpolate $\varphi$ at the nodes $m^2,(m-1)^2,\dots,1,0$ by Newton's formula. The
+divided differences have alternating signs, so that it suffices to prove
+\begin{equation}\label{eq:Qintro}
+  \sum_{|k|\le m-j}(n-|k|)\binom{m-|k|}j\binom{m+|k|}j\,e^{ik\theta}\ \ge0\qquad(0\le j\le m).
+\end{equation}
+In Section~\ref{sec:squares} we show that the left-hand side is a combination with nonnegative coefficients of the squares
+$C_i^{(j/2+1)}(\cos\frac\theta2)^2$ of Gegenbauer polynomials, and we determine the coefficients. The method is that of Gasper~\cite{Gasper} and of Askey and
+Gasper~\cite{AskeyGasper}; the same squares occur in the Askey--Gasper inequality. A second, elementary proof of \eqref{eq:Qintro} is given in Section~\ref{sec:elementary}.
+
+The proofs of the three theorems above do not depend on computation. All displayed identities were also tested by computer, see
+Remark~\ref{rem:computer}.
+
+\subsection{Relation to the earlier proofs}\label{sec:relation}
+All proofs of the conjecture known to us start from the Fourier system and use a test built from the Fej\'er kernel. The following steps of our proof are also contained in earlier texts, which we did not know when the proof was found.
+
+\emph{The paired kernel and the differential equation.} Khandhawit and Nikolov~\cite{KN} work with the same kernel $V$, including the constant term $\cosh(p\log\frac rs)$, and with the equation of Lemma~\ref{lem:ode}(i) in the form of a Riccati integral equation for $h_k'/h_k$. Their positivity argument is different from ours: by successive approximation $h_k'/h_k$ is a limit of polynomials in $p^2-k^2$ with nonnegative coefficients, and the cosine sums of the powers $(p^2-k^2)^i$ are nonnegative by a lemma which they prove with Fourier
+transforms and Poisson summation. For $H=0$ the text~\cite{Ledger} proceeds along similar lines.
+
+\emph{Newton interpolation and the polynomials $Q_j$.} The Lean development accompanying~\cite{AFTD}, which treats $H=0$ and integer exponents, interpolates at the same nodes (written there in the variable $p^2-k^2$), obtains the signs of the divided differences from the Riccati equation, and proves the nonnegativity of test polynomials which
+agree with our $Q_j$ in \eqref{eq:Qintro} up to positive factors. As far as we can tell from the Lean source, that proof also rests on squares of the same Gegenbauer polynomials, in the form of autocorrelations of their coefficient sequences. So Proposition~\ref{prop:Q} is not new, and the route of Sections~\ref{sec:newton}--\ref{sec:monotone} is close to that of~\cite{AFTD}.
+What we add in these sections is the general Theorem~\ref{thm:cosine}, the case of real exponents and of shifts $H\ge0$, the closed formula for the coefficients of the squares for all real parameters $\lambda\ge1$ (Theorem~\ref{thm:squares}), and the lower bound of Proposition~\ref{prop:elementary}.
+
+\emph{Monotonicity in the spectral parameter.} Proposition~\ref{prop:monotone}(i) is a case of theorems of Hartman~\cite{Hartman76,Hartman79}; see Remark~\ref{rem:hartman}.
+
+We have not found the following in the literature: Theorem~\ref{thm:cosine} for functions with finitely many derivatives; Theorem~\ref{thm:fourier}, in which only the Fourier coefficients of orders up to $n-1$ are used and $H$ may be negative (for $H\ge0$ it can probably also be obtained by the method of~\cite{KN});
+Theorem~\ref{thm:topology}; and the results on negative shifts in Section~\ref{sec:negative}. This is not a claim that they are new.
+
+\subsection{Notation}
+Throughout $n\ge2$, $m=n-1$, $c_k=1-k/n$, and $(a)_s=a(a+1)\cdots(a+s-1)$. The Fej\'er kernel is
+\begin{equation}\label{eq:fejer}
+  F_n(\theta)=\sum_{|k|\le m}c_{|k|}e^{ik\theta}=\frac1n\Bigl(\frac{\sin(n\theta/2)}{\sin(\theta/2)}\Bigr)^2\ge0,
+\end{equation}
+so that $F_n(0)=n$, and $F_n(\theta)=0$ exactly when $\theta\in\frac{2\pi}n\ZZ\setminus2\pi\ZZ$.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{The Fourier system}\label{sec:fourier}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+Let $p>0$ be real. For $y\ge0$ and integers $k\ge0$ let
+\begin{equation}\label{eq:hk}
+  h_k(y)=\frac{(-1)^k}{2\pi}\int_0^{2\pi}(2\cosh y-2\cos\psi)^p\cos k\psi\,d\psi .
+\end{equation}
+
+\begin{lemma}\label{lem:hk}
+For $y>0$ and every integer $k\ge0$,
+\begin{equation}\label{eq:hkseries}
+  h_k(y)=\frac{(-1)^k(-p)_k}{k!}\,e^{(p-k)y}\,\FF21\bigl(-p,k-p;k+1;e^{-2y}\bigr).
+\end{equation}
+If $0\le k\le p$, then $h_k$ is continuous and positive on $[0,\infty)$.
+\end{lemma}
+
+\begin{proof}
+With $q=e^{-y}<1$ we have $2\cosh y-2\cos\psi=q^{-1}(1-qe^{i\psi})(1-qe^{-i\psi})$. Expanding both factors by the binomial
+series $(1-w)^p=\sum_a\frac{(-p)_a}{a!}w^a$, the coefficient of $e^{ik\psi}$ in $(2\cosh y-2\cos\psi)^p$ is
+\[
+  q^{-p}\sum_{l\ge0}\frac{(-p)_{k+l}}{(k+l)!}\,\frac{(-p)_l}{l!}\,q^{k+2l}
+  =\frac{(-p)_k}{k!}\,q^{k-p}\sum_{l\ge0}\frac{(k-p)_l(-p)_l}{(k+1)_l\,l!}\,q^{2l},
+\]
+which is \eqref{eq:hkseries}. Continuity on $[0,\infty)$ is clear from \eqref{eq:hk}. Let $0\le k\le p$. Then
+$(-1)^k(-p)_k=p(p-1)\cdots(p-k+1)>0$. Positivity of $h_k$ on $(0,\infty)$ is part of Lemma~\ref{lem:ode} below, and
+$h_k(0)=\Gamma(2p+1)/\bigl(\Gamma(p+k+1)\Gamma(p-k+1)\bigr)>0$ by the classical integral for
+$\int_0^{2\pi}(2-2\cos\psi)^p\cos k\psi\,d\psi$.
+\end{proof}
+
+For integer $p=m$ the series are finite and $h_k(y)=\sum_{l=0}^{m-k}\binom ml\binom m{l+k}e^{(m-k-2l)y}$, a sum of positive terms.
+
+Now let $H>-1$. We call a number $r\ge0$ \emph{admissible} if $H+(1-r)^2\ge0$, and denote by $\mathcal A$ the set of all admissible $r>0$. For $H\ge0$ every $r\ge0$ is admissible. Since $\min_{|z|=1}|z-x|=\bigl|1-|x|\bigr|$, the number $|x|$ is
+admissible if and only if $H+|z-x|^2\ge0$ for all $|z|=1$. For $r\in\mathcal A$ define $Y(r)=Y_H(r)\ge0$ by
+\begin{equation}\label{eq:Y}
+  \cosh Y(r)=\frac{H+1+r^2}{2r}=1+\frac{H+(1-r)^2}{2r}.
+\end{equation}
+For integers $0\le k\le p$ put
+\begin{equation}\label{eq:fk}
+  f_k(r)=r^p\,h_k(Y(r))=\frac{(-1)^k}{2\pi}\int_0^{2\pi}(H+1+r^2-2r\cos\psi)^p\cos k\psi\,d\psi\quad(r\in\mathcal A),\qquad f_k(0)=0\quad(k\ge1).
+\end{equation}
+By Lemma~\ref{lem:hk}, $f_k>0$ on $\mathcal A$.
 
 \begin{lemma}\label{lem:fourier}
-A configuration $x$ is a solution if and only if
+Let $x\in\CC^n$, $x_j=r_je^{i\theta_j}$ with admissible $r_j\ge0$, and let $1\le k\le p$. The coefficient of $e^{-ik\vartheta}$ in the Fourier
+series of $\vartheta\mapsto\sum_{j=1}^n(H+|e^{i\vartheta}-x_j|^2)^p$ is $(-1)^kE_k(x)$, where
 \begin{equation}\label{eq:Ek}
-  E_k(x):=\sum_{j=1}^n f_k(r_j)\,e^{ik\theta_j}=0\qquad (k=1,\dots,m).
+  E_k(x)=\sum_{j=1}^nf_k(r_j)\,e^{ik\theta_j} .
 \end{equation}
 \end{lemma}
 
 \begin{proof}
-For $z=e^{i\varphi}$ we have $H+|z-x_j|^2=H+1+r_j^2-2r_j\cos(\varphi-\theta_j)$, hence
-$(H+|z-x_j|^2)^m=\sum_{|k|\le m}(-1)^kf_{|k|}(r_j)e^{ik(\varphi-\theta_j)}$ by \eqref{eq:fk} and the substitution
-$\psi\mapsto\psi+\pi$. Summing over $j$, the coefficient of $e^{-ik\varphi}$ in $f_x$ is $(-1)^kE_k(x)$ for
-$1\le k\le m$, and the coefficient of $e^{ik\varphi}$ is its complex conjugate. A trigonometric polynomial is
-constant if and only if these coefficients vanish.
+This follows from $H+|e^{i\vartheta}-x_j|^2=H+1+r_j^2-2r_j\cos(\vartheta-\theta_j)$. A point $x_j=0$ contributes a constant.
 \end{proof}
 
-The system \eqref{eq:Ek} consists of $2n-2$ real equations in $2n$ real unknowns; it is invariant under rotations,
-under complex conjugation and under permutations of the points. The regular $n$-gons form a two-parameter
-family of solutions (radius and rotation).
+For $p=n-1$ the equations $E_1(x)=\dots=E_{n-1}(x)=0$ are, in different notation, the system of Bosuwan and Ruengrot~\cite[Theorem~1]{BR} for $H=0$ and of Bosuwan~\cite[Theorem~2.3]{Bosuwan} for $H\ge0$.
 
-\subsection{The functions $h_k$ and the reduction to $H=0$}
-For $y\in\RR$ and $0\le k\le m$ define
-\begin{equation}\label{eq:hk}
-  h_k(y)=\frac1{2\pi}\int_0^{2\pi}\bigl(2\cosh y+2\cos\psi\bigr)^m\cos k\psi\,d\psi
-  =\sum_{b=0}^{m-k}\binom mb\binom m{b+k}e^{(2b+k-m)y}.
-\end{equation}
-The second expression follows from $2\cosh y+w+w^{-1}=w^{-1}(w+e^y)(w+e^{-y})$. Each $h_k$ is even, positive,
-strictly increasing on $[0,\infty)$ for $k<m$, with $h_k(0)=\binom{2m}{m-k}$,
-$h_k(y)\sim\binom mk e^{(m-k)|y|}$ as $|y|\to\infty$, and $h_m\equiv1$.
-
-\begin{lemma}[Reduction to $H=0$]\label{lem:reduction}
-For $r>0$ define $Y_H(r)\ge0$ by
-\begin{equation}\label{eq:Y}
-  \cosh Y_H(r)=\frac{H+1+r^2}{2r}.
-\end{equation}
-Then $f_k(r)=r^m\,h_k\bigl(Y_H(r)\bigr)$ for $0\le k\le m$. Moreover $Y_0(r)=|\log r|$,
-$Y_H(r)\ge\arccosh\sqrt{H+1}$ with equality exactly at $r=\sqrt{H+1}$, and
-\begin{equation}\label{eq:Ylip}
-  |Y_H(r)-Y_H(s)|\le|\log r-\log s|\qquad(r,s>0),
-\end{equation}
-with strict inequality if $H>0$ and $r\ne s$.
+\begin{lemma}\label{lem:f0}
+Let $p\ge1$, and let $r>s$ be elements of $\mathcal A$. Then $f_0(r)>f_0(s)$ and $r^{-2p}f_0(r)<s^{-2p}f_0(s)$.
 \end{lemma}
 
 \begin{proof}
-Since $H+1+r^2+2r\cos\psi=r\,(2\cosh Y_H(r)+2\cos\psi)$, the first claim follows by comparing \eqref{eq:fk} and
-\eqref{eq:hk}. Write $r=\sqrt{H+1}\,e^u$. Then $\cosh Y_H=\sqrt{H+1}\cosh u\ge\sqrt{H+1}$, with equality iff $u=0$;
-for $H=0$ this gives $Y_0=|u|$. Differentiating, $\sinh Y_H\,dY_H/du=\sqrt{H+1}\sinh u$, and
-$\sinh^2Y_H=(H+1)\cosh^2u-1=(H+1)\sinh^2u+H$. Hence $|dY_H/du|\le1$, strictly if $H>0$, and
-\eqref{eq:Ylip} follows by integration (at $u=0$ with $H=0$ the function $|u|$ is still $1$-Lipschitz).
-\end{proof}
-
-Thus the radial functions of the shifted problem are those of the unshifted problem evaluated at a ``mapped
-radius'' $\rho=e^{Y_H(r)}\ge1$, up to a factor that does not depend on $k$: $f_k(r)/r^m=h_k(\log\rho)$ for every $H$. This elementary observation is the source of
-Theorem~\ref{thm:transfer} below. It is closely related to the change of variables used by Shmalo~\cite{Shmalo}.
-
-\subsection{The Fej\'er kernel}
-Let $c_k=1-k/n$ and
+In the interior of $\mathcal A$ we have
 \[
-  F_n(\theta)=1+2\sum_{k=1}^m c_k\cos k\theta=\frac1n\Bigl(\frac{\sin(n\theta/2)}{\sin(\theta/2)}\Bigr)^2\ \ge0 .
+  f_0'(r)=\frac p\pi\int_0^{2\pi}\omega(\psi)\,(r-\cos\psi)\,d\psi,\qquad \omega(\psi)=(H+1+r^2-2r\cos\psi)^{p-1}.
 \]
-We have $F_n(0)=n$, and $F_n(\theta)=0$ exactly when $\theta\in\frac{2\pi}n\ZZ\setminus2\pi\ZZ$; we call these the
-\emph{Fej\'er zeros}. Recall also that $F_n$ is extremal: if $T$ is a nonnegative trigonometric polynomial of
-degree at most $n-1$ with mean value $1$, then $T(0)\le n$, with equality only for $T=F_n$.
-(Indeed, the $n$-point rule is exact in degree at most $n-1$, so $\frac1n\sum_{l=0}^{n-1}T(2\pi l/n)=1$ and
-$T(0)\le n$; equality forces $T$ to vanish, to second order, at the $n-1$ Fej\'er zeros in $(0,2\pi)$, which
-determines a polynomial of degree at most $n-1$ up to a constant factor.)
+Since $p\ge1$, $\omega$ is a nondecreasing function of $-\cos\psi$, and Chebyshev's inequality gives $\int_0^{2\pi}\omega(\psi)(-\cos\psi)\,d\psi\ge\frac1{2\pi}\int_0^{2\pi}\omega\,d\psi\int_0^{2\pi}(-\cos\psi)\,d\psi=0$. Hence $f_0'(r)>0$. If $H\ge0$, then
+$\mathcal A=(0,\infty)$ and $f_0$ is strictly increasing. If $H=-h^2$ with $0<h<1$, then $\mathcal A=(0,1-h]\cup[1+h,\infty)$, and $f_0$ is strictly increasing on both parts; as $Y(1\pm h)=0$, we have $f_0(1+h)=(1+h)^ph_0(0)>(1-h)^ph_0(0)=f_0(1-h)$, so $f_0$ is
+strictly increasing on $\mathcal A$. Finally, $r\mapsto r^*=(1+H)/r$ is a decreasing bijection of $\mathcal A$ onto itself with $Y(r^*)=Y(r)$, and so $r^{-2p}f_0(r)=r^{-p}h_0(Y(r))=(1+H)^{-p}f_0(r^*)$ is strictly decreasing.
+\end{proof}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{The paired Fej\'er test}\label{sec:pair}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-The following identities are due to Shmalo~\cite{Shmalo} (directed form) and Khandhawit~\cite{Khandhawit}
-(paired form) for the functions \eqref{eq:fk}. We state them for an arbitrary system of the same shape, because
-we shall apply them to limit systems as well.
+The following criterion is due to Shmalo~\cite{Shmalo} (in a directed form, applied to an outermost point) and Khandhawit~\cite[Propositions 3.3 and 3.4]{Khandhawit} (in the paired form
+used here); with the weight $w(r)=r^p$ it is also the starting point of~\cite{KN}. We state it for general radial functions and weights, because we apply it to limiting systems as well.
 
-\begin{definition}\label{def:system}
-A \emph{radial system} is a family $\phi=(\phi_k)_{k=1}^m$ of continuous functions $\phi_k\colon[0,\infty)\to[0,\infty)$
-with $\phi_k(0)=0$ and $\phi_k(r)>0$ for $r>0$. A configuration $x$ is a \emph{solution of $\phi$} if
-$\sum_j\phi_k(r_j)e^{ik\theta_j}=0$ for $k=1,\dots,m$. Its \emph{directed kernel} and \emph{pair kernel} are
-\begin{align}
-  K_\phi(r,R,\theta)&=1+2\sum_{k=1}^m c_k\,\frac{\phi_k(r)}{\phi_k(R)}\cos k\theta\qquad(r\ge0,\ R>0),\label{eq:K}\\
-  V_\phi(r,s,\theta)&=\frac{\phi_m(s)^2K_\phi(r,s,\theta)+\phi_m(r)^2K_\phi(s,r,\theta)}{2\,\phi_m(r)\phi_m(s)}\qquad(r,s>0).\label{eq:V}
-\end{align}
-\end{definition}
-
-Note that $K_\phi(R,R,\theta)=F_n(\theta)$, $K_\phi(0,R,\theta)=1$, $V_\phi(r,r,\theta)=F_n(\theta)$, and that
-\begin{equation}\label{eq:Vcosh}
-  V_\phi(r,s,\theta)=\cosh\Lambda_m+2\sum_{k=1}^m c_k\cosh(\Lambda_k-\Lambda_m)\cos k\theta,
-  \qquad \Lambda_k:=\log\frac{\phi_k(r)}{\phi_k(s)} .
+\begin{proposition}\label{prop:criterion}
+Let $\mathcal A\subset(0,\infty)$, let $f_1,\dots,f_m$ and $w$ be positive functions on $\mathcal A$, and let $f_k(0)=0$. For $r,s\in\mathcal A$ put
+\begin{equation}\label{eq:V}
+  V(r,s,\theta)=\frac12\Bigl(\frac{w(r)}{w(s)}+\frac{w(s)}{w(r)}\Bigr)+2\sum_{k=1}^mc_k\cosh(L_k)\cos k\theta,\qquad
+  L_k=\log\frac{f_k(r)/w(r)}{f_k(s)/w(s)} ,
 \end{equation}
-In particular $V_\phi(r,s,\theta)=V_\phi(s,r,\theta)=V_\phi(r,s,-\theta)$.
-
-\begin{proposition}[Pair criterion]\label{prop:criterion}
-Let $\phi$ be a radial system and suppose that
-\begin{equation}\label{eq:pairpos}
-  V_\phi(r,s,\theta)>0\qquad\text{for all } r\ne s \text{ in } (0,\infty) \text{ and all }\theta\in\RR .
-\end{equation}
-Then every solution $x\ne0$ of $\phi$ is a regular $n$-gon. In particular its points are distinct and nonzero.
+and suppose that $V(r,s,\theta)>0$ for all $r\ne s$ in $\mathcal A$ and all $\theta\in\RR$. If $x\in\CC^n\setminus\{0\}$, $x_j=r_je^{i\theta_j}$ with $r_j\in\mathcal A\cup\{0\}$, satisfies
+$\sum_{j=1}^nf_k(r_j)e^{ik\theta_j}=0$ for $k=1,\dots,m$, then $x$ is a regular $n$-gon.
 \end{proposition}
 
 \begin{proof}
-Let $x\neq0$ be a solution and $N=\{i:r_i>0\}$, $n'=|N|\ge1$. Fix $i\in N$. Taking the real part of
-$e^{-ik\theta_i}\sum_j\phi_k(r_j)e^{ik\theta_j}=0$, multiplying by $2c_k/\phi_k(r_i)$ and summing over $k$ gives
-$\sum_{j=1}^nK_\phi(r_j,r_i,\theta_j-\theta_i)=n$. The term $j=i$ equals $F_n(0)=n$, and each $j\notin N$
-contributes $1$. Hence
-\begin{equation}\label{eq:directed}
-  \sum_{j\in N,\,j\ne i}K_\phi(r_j,r_i,\theta_j-\theta_i)=-(n-n')\qquad(i\in N).
-\end{equation}
-Multiply \eqref{eq:directed} by $\phi_m(r_i)^2$ and sum over $i\in N$. Since $K_\phi$ is even in $\theta$, the
-left-hand side becomes a sum over unordered pairs:
-\begin{equation}\label{eq:pairidentity}
-  \sum_{\{i,j\}\subset N}2\phi_m(r_i)\phi_m(r_j)\,V_\phi(r_i,r_j,\theta_i-\theta_j)=-(n-n')\sum_{i\in N}\phi_m(r_i)^2 .
-\end{equation}
-By \eqref{eq:pairpos} and $V_\phi(r,r,\cdot)=F_n\ge0$ the left-hand side is nonnegative, while the right-hand side
-is nonpositive. Hence both vanish: $n'=n$, and every pair term vanishes, which by \eqref{eq:pairpos} forces
-$r_i=r_j$ and $F_n(\theta_i-\theta_j)=0$ for all $i\ne j$. So all points lie on one circle of positive radius and
-all differences $\theta_i-\theta_j$ $(i\neq j)$ are nonzero multiples of $2\pi/n$ modulo $2\pi$; the $n$ points are therefore the
-$n$ vertices of a regular $n$-gon.
+Let $J=\{j:r_j>0\}$ and $n'=|J|\ge1$. For $r\in\mathcal A\cup\{0\}$ and $R\in\mathcal A$ put $K(r,R,\theta)=1+2\sum_{k=1}^mc_k\frac{f_k(r)}{f_k(R)}\cos k\theta$. Fix
+$i\in J$. Multiplying the real part of $e^{-ik\theta_i}\sum_jf_k(r_j)e^{ik\theta_j}=0$ by $2c_k/f_k(r_i)$ and summing over $k$ we get
+$\sum_{j=1}^nK(r_j,r_i,\theta_j-\theta_i)=n$. The term $j=i$ is $F_n(0)=n$, and every $j\notin J$ contributes $1$. Hence
+\[
+  \sum_{j\in J,\,j\ne i}K(r_j,r_i,\theta_j-\theta_i)=-(n-n')\qquad(i\in J).
+\]
+We multiply by $w(r_i)^2$ and sum over $i\in J$. Since $K$ is even in $\theta$ and
+\[
+  w(r)^2K(s,r,\theta)+w(s)^2K(r,s,\theta)=2w(r)w(s)V(r,s,\theta),
+\]
+we obtain
+\[
+  \sum_{\{i,j\}\subset J,\,i\ne j}2w(r_i)w(r_j)\,V(r_i,r_j,\theta_i-\theta_j)=-(n-n')\sum_{i\in J}w(r_i)^2 .
+\]
+For $r_i=r_j$ we have $V(r_i,r_j,\cdot)=F_n\ge0$; so all terms on the left are nonnegative, whereas the right-hand side is
+nonpositive. Hence $n'=n$ and every term on the left vanishes. By hypothesis this forces $r_i=r_j$ and
+$F_n(\theta_i-\theta_j)=0$ for all $i\ne j$. Thus all points lie on one circle of positive radius, and the differences $\theta_i-\theta_j$, $i\ne j$,
+are multiples of $2\pi/n$ but not of $2\pi$. So the $x_j$ are the $n$ vertices of a regular $n$-gon.
 \end{proof}
 
-\begin{remark}\label{rem:forced}
-The Fej\'er coefficients in \eqref{eq:K} are forced: a kernel $1+2\sum_k\gamma_k(\phi_k(r)/\phi_k(R))\cos k\theta$
-that is nonnegative at $r=R$ and has value at least $n$ at $\theta=0$ must have $\gamma_k=c_k$, by the extremal
-property of $F_n$. The weights $\phi_m(r_i)^2$ in \eqref{eq:pairidentity} are not forced: any positive weights
-$\lambda_i$ give an identity, and only the positivity of the resulting pair terms matters. The choice
-$\lambda=\phi_m^2$ is the one that makes the top mode $k=m$ trivial ($\Lambda_m-\Lambda_m=0$ in \eqref{eq:Vcosh}).
-\end{remark}
-
-For the Nikolov--Rafailov system $\phi_k=f_k$ we have $\phi_m(r)=r^m$, and by Lemma~\ref{lem:reduction}
-\begin{equation}\label{eq:VH}
-  V_H(r,s,\theta):=V_f(r,s,\theta)=\cosh\bigl(m\log\tfrac rs\bigr)+2\sum_{k=1}^m c_k\cosh\bigl(L_k\bigr)\cos k\theta,
-  \qquad L_k=\log\frac{h_k(Y_H(r))}{h_k(Y_H(s))} .
-\end{equation}
-
-\begin{definition}\label{def:PC}
-We say that the \emph{pair criterion $\PC(n)$ holds} if $V_0(r,s,\theta)>0$ for all $1\le s<r$ and all $\theta$.
-\end{definition}
-
-For $H=0$ and $r,s>0$ arbitrary, \eqref{eq:VH} and $Y_0(r)=|\log r|$ give
-$V_0(r,s,\theta)\ge V_0(e^{|\log r|},e^{|\log s|},\theta)$, with equality if $\log r$ and $\log s$ have the same sign.
-If $|\log r|\ne|\log s|$, the right-hand side is positive by $\PC(n)$ and the symmetry of $V_0$ in $(r,s)$; if
-$|\log r|=|\log s|$ and $r\ne s$, then $s=1/r$, all $L_k$ vanish and $V_0(r,s,\theta)=\cosh(2m\log r)-1+F_n(\theta)>0$.
-So $\PC(n)$ implies \eqref{eq:pairpos} for $\phi=f$ at $H=0$, and hence Conjecture~\ref{conj:NR} for $H=0$. According to \cite{Khandhawit}, $\PC(n)$ has been certified for $3\le n\le606$ by a
-computer-assisted verification of a sufficient matrix condition, this matrix condition fails for
-$n=607$, and whether $\PC(n)$ holds for all $n$ is posed there as an open question.
-
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Cosine sums with convex coefficients}\label{sec:convex}
+\section{Reduction of Theorem~\ref{thm:cosine} to explicit polynomials}\label{sec:newton}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\begin{lemma}\label{lem:convex}
-Let $(d_k)_{k\ge0}$ be a real sequence with $d_k=0$ for all large $k$, and put
-$\Delta_j=d_{j-1}-2d_j+d_{j+1}$ for $j\ge1$. Then for all $\theta\in\RR$
-\begin{equation}\label{eq:abel}
-  d_0+2\sum_{k\ge1}d_k\cos k\theta=\sum_{j\ge1}\Delta_j\,S_j(\theta),\qquad
-  S_j(\theta)=\sum_{|l|<j}(j-|l|)e^{il\theta}=\Bigl(\frac{\sin(j\theta/2)}{\sin(\theta/2)}\Bigr)^2\ge0 .
+For $0\le j\le m$ let
+\begin{equation}\label{eq:Q}
+  Q_j(\theta)=\sum_{|k|\le m-j}(n-|k|)\binom{m-|k|}j\binom{m+|k|}j\,e^{ik\theta}.
 \end{equation}
-(At $\theta\in2\pi\ZZ$ the closed form is read as its limit $j^2$.)
-In particular, if $\Delta_j\ge0$ for all $j\ge1$ then $d_0+2\sum_{k\ge1}d_k\cos k\theta\ge \Delta_1$ for all $\theta$.
+In particular $Q_0=nF_n$ and $Q_m=n$.
+
+\begin{proposition}\label{prop:Q}
+$Q_j(\theta)\ge0$ for all $n\ge2$, $0\le j\le m$ and $\theta\in\RR$.
+\end{proposition}
+
+Two proofs are given in Section~\ref{sec:squares}; the statement is also contained in the Lean development of~\cite{AFTD}, see Section~\ref{sec:relation}. Here we deduce Theorem~\ref{thm:cosine} from it.
+
+\begin{proof}[Proof of Theorem~\ref{thm:cosine}]
+Consider the nodes $\nu_i=(m-i)^2$, $0\le i\le m$, so that $m^2=\nu_0>\nu_1>\dots>\nu_m=0$, and let $\varphi[\nu_0,\dots,\nu_j]$ be the
+divided differences of $\varphi$. By Newton's interpolation formula, for every $\nu\in\{\nu_0,\dots,\nu_m\}$
+\[
+  \varphi(\nu)=\sum_{j=0}^m\varphi[\nu_0,\dots,\nu_j]\prod_{i=0}^{j-1}(\nu-\nu_i)=\sum_{j=0}^ma_j\prod_{i=0}^{j-1}(\nu_i-\nu),\qquad
+  a_j=(-1)^j\varphi[\nu_0,\dots,\nu_j].
+\]
+We have $a_0=\varphi(m^2)\ge0$ by continuity, and for $j\ge1$ the mean value theorem for divided differences gives
+$a_j=(-1)^j\varphi^{(j)}(\xi_j)/j!\ge0$ with some $\xi_j\in(\nu_j,\nu_0)$; it only requires $\varphi$ to be continuous on $[\nu_j,\nu_0]$ and $j$ times
+differentiable on $(\nu_j,\nu_0)$, because it is proved by applying Rolle's theorem $j$ times to the difference of $\varphi$ and its interpolation polynomial at $\nu_0,\dots,\nu_j$. For integers $0\le k\le m$,
+\[
+  \prod_{i=0}^{j-1}\bigl((m-i)^2-k^2\bigr)=\prod_{i=0}^{j-1}(m-k-i)\prod_{i=0}^{j-1}(m+k-i)=j!^2\binom{m-k}j\binom{m+k}j,
+\]
+which is $0$ for $k>m-j$. Therefore
+\begin{equation}\label{eq:decomp}
+  \sum_{|k|\le m}c_{|k|}\,\varphi(k^2)\,e^{ik\theta}=\frac1n\sum_{j=0}^mj!^2\,a_j\,Q_j(\theta),
+\end{equation}
+which is nonnegative by Proposition~\ref{prop:Q}. If $(-1)^m\varphi^{(m)}>0$ on $(0,m^2)$, then $a_m>0$, and the term $j=m$ in
+\eqref{eq:decomp} is the positive constant $m!^2a_m$.
+\end{proof}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Sums of squares}\label{sec:squares}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+For an integer $N\ge0$ and real $\lambda\ge1$ let
+\begin{equation}\label{eq:T}
+  T(\theta)=T_N^\lambda(\theta)=\sum_{|k|\le N}\frac{(\lambda+1)_{N-|k|}}{(N-|k|)!}\,\frac{(\lambda)_{N+|k|}}{(N+|k|)!}\,e^{ik\theta}.
+\end{equation}
+Since $(n-|k|)\binom{m-|k|}j=(j+1)\binom{m+1-|k|}{j+1}$ and $\binom{a+b}b=(b+1)_a/a!$, we have
+\begin{equation}\label{eq:QT}
+  Q_j=(j+1)\,T_{m-j}^{\,j+1}\qquad(0\le j\le m).
+\end{equation}
+So Proposition~\ref{prop:Q} is contained in the following result, in which $C_i^{(\mu)}$ are the Gegenbauer polynomials and
+\[
+  \mu=\frac{\lambda+1}2,\qquad \widehat C_i(\theta)=\frac{C_i^{(\mu)}(\cos(\theta/2))}{C_i^{(\mu)}(1)},\qquad q_i=\frac{(\lambda+1)_i}{i!}.
+\]
+
+\begin{theorem}\label{thm:squares}
+Let $N\ge1$ and $\lambda\ge1$. Then
+\[
+  T_N^\lambda(\theta)=\sum_{i=0}^N\kappa_i\,\widehat C_i(\theta)^2\qquad\text{with}\quad
+  \kappa_N>0,\quad\kappa_{N-1}=0,\quad\kappa_i\ge0\ \ (0\le i\le N-2).
+\]
+\end{theorem}
+
+For $\lambda=1$ this is clear: $T_N^1(\theta)=\sum_{|k|\le N}(N+1-|k|)e^{ik\theta}=\bigl(\sin\frac{(N+1)\theta}2/\sin\frac\theta2\bigr)^2=C_N^{(1)}(\cos\frac\theta2)^2$.
+For $\lambda=2$ and real $\lambda\ge3$ the nonnegativity of the coefficients $\kappa_i$ is, as far as we can tell, equivalent to a comparison lemma for autocorrelation sequences in the Lean development of~\cite{AFTD}; this covers all integers $\lambda\ge2$, which are the values needed for Proposition~\ref{prop:Q}. We have not found elsewhere the formula for $\kappa_i$ in \eqref{eq:kappa2} and \eqref{eq:second} below, nor the remaining real values of $\lambda$.
+For the rest of this section let $\lambda>1$ and $N\ge1$, and put
+\[
+  t=\sin^2(\theta/2).
+\]
+
+\subsection{Two hypergeometric functions}
+Let $g(k)=\dfrac{(\lambda)_{N-k}(\lambda)_{N+k}}{(N-k)!\,(N+k)!}$ for $|k|\le N$ and $g(N+1)=0$. As $(\lambda+1)_a=(\lambda)_a(\lambda+a)/\lambda$, we have
+\begin{equation}\label{eq:TGR}
+  \lambda T=(\lambda+N)\,G-R,\qquad G=\sum_{|k|\le N}g(k)e^{ik\theta},\qquad R=\sum_{|k|\le N}|k|g(k)e^{ik\theta}.
+\end{equation}
+
+\begin{lemma}\label{lem:GR}
+We have
+\begin{align}
+  G&=\frac{(\lambda)_N(\lambda+\frac12)_N}{N!\,(\frac12)_N}\ \FF21\Bigl({-N},\,N+\lambda;\ \lambda+\tfrac12;\ t\Bigr),\label{eq:G}\\
+  R&=\frac{(\lambda)_N(\lambda)_{N+1}}{\lambda\,N!\,(N-1)!}\ \FF32\Bigl({-N},\,N+\lambda,\,1;\ \tfrac12,\,\lambda+1;\ t\Bigr).\label{eq:R}
+\end{align}
 \end{lemma}
 
 \begin{proof}
-All sums are finite. For $k\ge0$ the coefficient of $e^{ik\theta}$ on the right of \eqref{eq:abel} is
-$\sum_{j>k}(j-k)(d_{j-1}-2d_j+d_{j+1})$; collecting the coefficient of each $d_i$ gives $1$ for $i=k$,
-$2-2=0$ for $i=k+1$, and $(i+1-k)-2(i-k)+(i-1-k)=0$ for $i\ge k+2$. The last statement follows from $S_j\ge0$
-and $S_1\equiv1$.
+Expanding $(1-2\rho\cos\phi+\rho^2)^{-\lambda}=(1-\rho e^{i\phi})^{-\lambda}(1-\rho e^{-i\phi})^{-\lambda}$ in powers of $\rho$ one sees that $G=C_{2N}^{(\lambda)}(\cos\frac\theta2)$.
+Now $C_{2N}^{(\lambda)}(\cos\phi)=\frac{(2\lambda)_{2N}}{(2N)!}\FF21(-2N,2N+2\lambda;\lambda+\frac12;\sin^2\frac\phi2)$, and \eqref{eq:G} follows from the quadratic transformation \cite[(15.8.18)]{DLMF}
+\begin{equation}\label{eq:quadratic}
+  \FF21\bigl(2a,2b;a+b+\tfrac12;z\bigr)=\FF21\bigl(a,b;a+b+\tfrac12;4z(1-z)\bigr)\qquad(z\text{ near }0)
+\end{equation}
+with $a=-N$, $b=N+\lambda$, $z=\sin^2\frac\phi2$, since both sides are then polynomials in $z$; note that $(2\lambda)_{2N}=4^N(\lambda)_N(\lambda+\frac12)_N$ and
+$(2N)!=4^NN!(\frac12)_N$.
+
+For \eqref{eq:R} we use $\cos k\theta=\FF21(-k,k;\frac12;t)$, that is, for $k\ge1$,
+\[
+  \cos k\theta=\sum_{s=0}^k\frac{(-k)_s(k)_s}{(\frac12)_s\,s!}\,t^s,\qquad (-k)_s(k)_s=(-1)^s\,k\,P_s(k),\qquad
+  P_s(k):=\frac{(k+s-1)!}{(k-s)!}\ \ (k\ge s),
+\]
+and $P_s(k):=0$ for $1\le k<s$. Hence $R=\sum_s\frac{2(-1)^sA_s}{(\frac12)_ss!}t^s$ with $A_s=\sum_{k=1}^Nk^2P_s(k)g(k)$. Put $B_s=\sum_{k=1}^NP_s(k)g(k)$ and
+$h(k)=(N+k)(N-k+\lambda)g(k)$. From the definition of $g$ we get $h(k+1)=(N-k)(N+k+\lambda)g(k)$ for $0\le k\le N$. We also have $(k-s)P_s(k)=0$ at $k=s$ and
+$(k+1-s)P_s(k+1)=(k+s)P_s(k)$ for $k\ge s\ge1$. Therefore, for $s\ge1$ and $k\ge s$,
+\begin{align*}
+  h(k)(k-s)P_s(k)-h(k+1)(k+1-s)P_s(k+1)
+  &=g(k)P_s(k)\bigl[(N+k)(N-k+\lambda)(k-s)-(N-k)(N+k+\lambda)(k+s)\bigr]\\
+  &=g(k)P_s(k)\bigl[2(\lambda+s)k^2-2sN(N+\lambda)\bigr].
+\end{align*}
+Summing over $s\le k\le N$ the left-hand side telescopes to $0$, because $h(N+1)=0$. Hence $(\lambda+s)A_s=sN(N+\lambda)B_s$ for $1\le s\le N$. Since
+$P_{s+1}(k)=(k^2-s^2)P_s(k)$ for $s\ge1$ and $P_1(k)=k=k^2P_0(k)$, we have $B_{s+1}=A_s-s^2B_s$ for all $s\ge0$. For $s\ge1$ this gives
+$B_{s+1}=A_s\bigl(1-\frac{s(\lambda+s)}{N(N+\lambda)}\bigr)=A_s\frac{(N-s)(N+\lambda+s)}{N(N+\lambda)}$, which is also true for $s=0$. Thus
+\[
+  A_{s+1}=\frac{(s+1)N(N+\lambda)}{\lambda+s+1}\,B_{s+1}=\frac{(s+1)(N-s)(N+\lambda+s)}{\lambda+1+s}\,A_s\qquad(0\le s<N),
+\]
+and so $A_s=A_0\,(-1)^s\,s!\,(-N)_s(N+\lambda)_s/(\lambda+1)_s$. This is \eqref{eq:R} up to the constant $2A_0=\sum_{k=1}^N2k\,g(k)$. Finally
+$h(k)-h(k+1)=2\lambda k\,g(k)$, so $2A_0=h(1)/\lambda=(N+1)(N-1+\lambda)g(1)/\lambda=\frac{(\lambda)_N(\lambda)_{N+1}}{\lambda N!(N-1)!}$.
 \end{proof}
 
-This is the classical argument showing that a convex null sequence has a nonnegative cosine series
-(see e.g.\ \cite[Ch.~V]{Zygmund}); we need the finite form and the explicit lower bound $\Delta_1$.
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Rigidity of the two scaling limits}\label{sec:limits}
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-\subsection{The limit at infinity}
-If solutions $x^{(i)}$ with shifts $H_i$ satisfy $\|x^{(i)}\|^2/(1+H_i)\to\infty$, then every limit point of
-$x^{(i)}/\|x^{(i)}\|$ is a solution of the homogeneous system
-\begin{equation}\label{eq:Sinf}
-  \Sinf:\qquad \sum_{j=1}^n a_j^{\,k}\,|a_j|^{2(m-k)}=0\qquad(k=1,\dots,m),
-\end{equation}
-because, for fixed $H$, $f_k(Lr)/L^{2m-k}\to\binom mk r^{2m-k}$ as $L\to\infty$, locally uniformly in $r$
-(in general this is the continuity of the family \eqref{eq:Ffamily} at $\delta=0$; see Section~\ref{sec:compact}).
-In the notation of Definition~\ref{def:system}, $\Sinf$ is the radial system $\phi_k(r)=r^{2m-k}$.
-For every configuration $a$, $\Sinf$ says that $z^m$ is orthogonal to all polynomials of degree less than $m$ in
-$L^2(\mu_a)$, where $\mu_a=\sum_j\delta_{a_j}$ (points counted with multiplicity): indeed
-$\sum_ja_j^{\,k}|a_j|^{2(m-k)}=\sum_j a_j^{\,m}\,\overline{a_j^{\,m-k}}$. If the $a_j$ are distinct, this means that the
-monic orthogonal polynomial of degree $n-1$ of $\mu_a$ is $z^{n-1}$.
-
-For $\phi_k(r)=r^{2m-k}$ we get $\Lambda_k=(2m-k)\tau$ with $\tau=\log(r/s)$, and by \eqref{eq:Vcosh}
-\begin{equation}\label{eq:Vinf}
-  V_\infty(\tau,\theta):=V_\phi(r,s,\theta)=\cosh m\tau+2\sum_{k=1}^m c_k\cosh\bigl((m-k)\tau\bigr)\cos k\theta .
+With $(\lambda)_{N+1}=(\lambda)_N(\lambda+N)$ and $(\lambda)_N/\lambda=(\lambda+1)_{N-1}$, Lemma~\ref{lem:GR} and \eqref{eq:TGR} give
+\begin{equation}\label{eq:Tt}
+  T=\frac{(\lambda)_N(\lambda+N)}{\lambda\,N!}\Bigl\{\frac{(\lambda+\frac12)_N}{(\frac12)_N}\,\FF21\Bigl({-N},N+\lambda;\lambda+\tfrac12;t\Bigr)
+  -q_{N-1}\,\FF32\Bigl({-N},N+\lambda,1;\tfrac12,\lambda+1;t\Bigr)\Bigr\}.
 \end{equation}
 
-\begin{lemma}\label{lem:Vinf}
-Let $n\ge2$. For all real $\tau$ and $\theta$,
+\subsection{Expansion in squares}
+Clausen's formula $\FF21(a,b;a+b+\frac12;z)^2=\FF32(2a,2b,a+b;2a+2b,a+b+\frac12;z)$ \cite[(16.12.2)]{DLMF} and \eqref{eq:quadratic} give, for every $i\ge0$,
+\begin{equation}\label{eq:clausen}
+  \widehat C_i(\theta)^2=\FF32\Bigl({-i},\,i+2\mu,\,\mu;\ 2\mu,\,\mu+\tfrac12;\ t\Bigr).
+\end{equation}
+Indeed $\widehat C_i(\theta)=\FF21(-i,i+2\mu;\mu+\frac12;z)$ with $z=\sin^2\frac\theta4$; for $z$ near $0$ this equals $\FF21(-\frac i2,\frac i2+\mu;\mu+\frac12;t)$, and
+Clausen's formula applies with $a+b=\mu$. Both sides of \eqref{eq:clausen} are polynomials in $z$, so \eqref{eq:clausen} holds for all $\theta$.
+
+\begin{lemma}\label{lem:inversion}
+Let $\gamma>0$, let $\alpha_0,\alpha_1,\dots$ be nonzero numbers, and let $p_i(t)=\sum_{s=0}^i\frac{(-i)_s(i+\gamma)_s}{s!}\alpha_st^s$. Then for all $s\ge0$
 \[
-  V_\infty(\tau,\theta)\ \ge\ \Delta_1(\tau):=\cosh m\tau-2c_1\cosh\bigl((m-1)\tau\bigr)+c_2\cosh\bigl((m-2)\tau\bigr),
+  \alpha_st^s=\sum_{i=0}^s\frac{(-1)^i\binom si}{(\gamma+i)_i\,(\gamma+2i+1)_{s-i}}\ p_i(t).
 \]
-and $\Delta_1(\tau)>0$ for $\tau\ne0$. Moreover $V_\infty(0,\cdot)=F_n$.
+Consequently, if $f(t)=\sum_{s=0}^N\beta_s\,\alpha_st^s/s!$, then
+\begin{equation}\label{eq:expansion}
+  f=\sum_{i=0}^N\Bigl[\frac{(-1)^i}{i!\,(\gamma+i)_i}\sum_{r=0}^{N-i}\frac{\beta_{i+r}}{r!\,(\gamma+2i+1)_r}\Bigr]p_i .
+\end{equation}
 \end{lemma}
 
 \begin{proof}
-The last statement is the definition of $F_n$, and both sides of the inequality are even in $\tau$; so let $\tau>0$.
-Put $d_k=g(k)$ for $0\le k\le n$ and $d_k=0$ for $k>n$, where
-$g(t)=(1-t/n)\cosh((m-t)\tau)$; note $d_0=\cosh m\tau$, $d_m=1/n$, $d_n=0$, so that
-$V_\infty=d_0+2\sum_{k\ge1}d_k\cos k\theta$ and $d_0-2d_1+d_2=\Delta_1(\tau)$. On $[0,m]$,
+This is a special case of the expansion formulas of Fields and Wimp~\cite{FieldsWimp}; here is a direct proof. We have
+$(\gamma+i)_i(\gamma+2i+1)_{s-i}=\frac{\Gamma(\gamma+i+s+1)}{(\gamma+2i)\,\Gamma(\gamma+i)}$. So the coefficient of $\alpha_rt^r$, $0\le r\le s$, on the right of the first formula is
 \[
-  g''(t)=\Bigl(1-\frac tn\Bigr)\tau^2\cosh((m-t)\tau)+\frac{2\tau}n\sinh((m-t)\tau)>0,
+  \frac1{r!}\sum_{i=r}^s(-1)^{i+r}\frac{s!}{(s-i)!\,(i-r)!}\,\frac{(\gamma+2i)\,\Gamma(\gamma+i+r)}{\Gamma(\gamma+i+s+1)}
+  =\frac{s!}{r!\,d!}\sum_{l=0}^d(-1)^l\binom dl\frac{a+2l}{(a+l)_{d+1}},\quad d=s-r,\ a=\gamma+2r .
 \]
-so $\Delta_j=g(j-1)-2g(j)+g(j+1)>0$ for $1\le j\le m-1$. The function $g$ is not convex on $[m,n]$, so the remaining
-second differences are computed directly:
-$\Delta_m=d_{m-1}-2d_m+d_{m+1}=\frac2n(\cosh\tau-1)>0$, $\Delta_n=d_m=\frac1n>0$, and $\Delta_j=0$ for $j>n$.
-(For $n=2$ the list reduces to $\Delta_1=\cosh\tau-1$, $\Delta_2=\frac12$.) By Lemma~\ref{lem:convex},
-$V_\infty(\tau,\theta)\ge \Delta_1>0$.
+For $d=0$ this is $1$. For $d\ge1$ put $W_l=(-1)^{l+1}\binom{d-1}{l-1}/(a+l)_d$; then
+\[
+  W_{l+1}-W_l=(-1)^l\,\frac{\binom{d-1}l(a+l)+\binom{d-1}{l-1}(a+l+d)}{(a+l)_{d+1}}=(-1)^l\binom dl\frac{a+2l}{(a+l)_{d+1}},
+\]
+and the sum is $W_{d+1}-W_0=0$. Formula \eqref{eq:expansion} follows by summation over $s$, with $r=s-i$.
 \end{proof}
 
-\begin{theorem}[Rigidity at infinity]\label{thm:A}
-Let $n\ge2$. Every solution $a\in\CC^n\setminus\{0\}$ of $\Sinf$ is a regular $n$-gon.
-Equivalently: if $z^{n-1}$ is orthogonal to all polynomials of lower degree with respect to the counting measure
-of a multiset of $n$ points of the plane, not all zero, then the points are the vertices of a regular $n$-gon centred at the origin.
-\end{theorem}
+We apply \eqref{eq:expansion} with $\gamma=2\mu=\lambda+1$ and $\alpha_s=(\mu)_s/\bigl((2\mu)_s(\mu+\frac12)_s\bigr)$, so that $p_i=\widehat C_i^{\,2}$ by \eqref{eq:clausen}. Note that $\mu+\frac12=\frac\lambda2+1$.
+For the two hypergeometric functions in \eqref{eq:Tt} the numbers $\beta_s$ are, respectively,
+\[
+  \beta_s^{(1)}=\frac{(-N)_s(N+\lambda)_s(\lambda+1)_s(\frac\lambda2+1)_s}{(\lambda+\frac12)_s(\frac{\lambda+1}2)_s},\qquad
+  \beta_s^{(2)}=\frac{(-N)_s(N+\lambda)_s\,s!\,(\frac\lambda2+1)_s}{(\frac12)_s(\frac{\lambda+1}2)_s}.
+\]
+Fix $0\le i\le N$ and put $M=N-i$. Since $(u)_{i+r}=(u)_i(u+i)_r$, the inner sums in \eqref{eq:expansion} are $\beta_i^{(1)}\Phi_1$ and $\beta_i^{(2)}\Phi_2$ with
+\begin{align*}
+  \Phi_1&=\hyp{-M,\ N+\lambda+i,\ \lambda+1+i,\ \tfrac\lambda2+1+i}{\lambda+\tfrac12+i,\ \tfrac{\lambda+1}2+i,\ \lambda+2i+2},\\
+  \Phi_2&=\hyp{-M,\ N+\lambda+i,\ 1+i,\ \tfrac\lambda2+1+i}{\tfrac12+i,\ \tfrac{\lambda+1}2+i,\ \lambda+2i+2}.
+\end{align*}
+Hence $T=\sum_i\kappa_i\widehat C_i^{\,2}$ with
+\begin{equation}\label{eq:kappa1}
+  \kappa_i=\frac{(\lambda)_N(\lambda+N)}{\lambda N!}\cdot\frac{(-1)^i}{i!\,(\lambda+1+i)_i}
+  \Bigl\{\frac{(\lambda+\frac12)_N}{(\frac12)_N}\,\beta^{(1)}_i\Phi_1-q_{N-1}\,\beta^{(2)}_i\Phi_2\Bigr\}.
+\end{equation}
+
+\subsection{The signs of the coefficients}
+We use Whipple's transformation of terminating balanced series \cite[Theorem~3.3.3]{AAR}, \cite[(16.4.14)]{DLMF}: if $M\ge0$ is an integer and $a+b+c+1=d+e+f+M$, then
+\begin{equation}\label{eq:whipple}
+  \hyp{-M,\,a,\,b,\,c}{d,\,e,\,f}=\frac{(e-a)_M(f-a)_M}{(e)_M(f)_M}\,
+  \hyp{-M,\ a,\ d-b,\ d-c}{d,\ a-e-M+1,\ a-f-M+1},
+\end{equation}
+provided no denominator parameter is one of $0,-1,\dots,-(M-1)$. For $\Phi_1$ the hypothesis holds: with
+$d=\lambda+2i+2$, $e=\lambda+\frac12+i$, $f=\frac{\lambda+1}2+i$ both sides equal $\frac{5\lambda}2+3+4i+M$.
+
+\emph{First application.} Take $a=N+\lambda+i$, $b=\lambda+1+i$, $c=\frac\lambda2+1+i$. Then $d-b=1+i$, $d-c=\frac\lambda2+1+i$, $a-e-M+1=\frac12+i$ and
+$a-f-M+1=\frac{\lambda+1}2+i$, so the series on the right of \eqref{eq:whipple} is $\Phi_2$. Moreover $e-a=\frac12-N$ and $f-a=\frac{1-\lambda}2-N$, and by
+$(u-N)_M=(-1)^M(1-u+i)_M$ we get $(e-a)_M=(-1)^M(\frac12+i)_M$ and $(f-a)_M=(-1)^M(\frac{\lambda+1}2+i)_M=(-1)^M(f)_M$. Hence
+\begin{equation}\label{eq:first}
+  \Phi_1=\frac{(\frac12+i)_M}{(\lambda+\frac12+i)_M}\,\Phi_2 .
+\end{equation}
+We insert this into \eqref{eq:kappa1} and use $(\lambda+\frac12)_N=(\lambda+\frac12)_i(\lambda+\frac12+i)_M$ and $(\frac12)_N=(\frac12)_i(\frac12+i)_M$. The result is
+\begin{equation}\label{eq:kappa2}
+  \kappa_i=K_i\,(q_i-q_{N-1})\,\Phi_1,\qquad
+  K_i=\frac{(\lambda)_N(\lambda+N)}{\lambda N!}\cdot\frac{(-1)^i(-N)_i(N+\lambda)_i(\frac\lambda2+1)_i}{(\lambda+1+i)_i(\frac{\lambda+1}2)_i}\cdot
+  \frac{(\lambda+\frac12+i)_M}{(\frac12)_N}>0 .
+\end{equation}
+
+\emph{Second application.} Let $M\ge2$ and take $a=\frac\lambda2+1+i$, $b=\lambda+1+i$, $c=N+\lambda+i$, with $d,e,f$ as before. Then $d-b=1+i$, $d-c=2-M$, $e-a=\frac{\lambda-1}2$,
+$f-a=-\frac12$, $a-e-M+1=\frac{3-\lambda}2-M$ and $a-f-M+1=\frac32-M$. As $\lambda>1$, the last two numbers do not belong to $\{0,-1,\dots,-(M-1)\}$, and
+\begin{equation}\label{eq:second}
+  \Phi_1=\frac{(\frac{\lambda-1}2)_M(-\frac12)_M}{(\lambda+\frac12+i)_M(\frac{\lambda+1}2+i)_M}\,\Psi,\qquad
+  \Psi=\sum_{s=0}^{M-2}\frac{(-M)_s(2-M)_s(1+i)_s(\frac\lambda2+1+i)_s}{(\lambda+2i+2)_s(\frac32-M)_s(\frac{3-\lambda}2-M)_s\,s!};
+\end{equation}
+the sum stops at $s=M-2$ because of the factor $(2-M)_s$. For $0\le s\le M-2$ the four symbols $(-M)_s$, $(2-M)_s$, $(\frac32-M)_s$ and $(\frac{3-\lambda}2-M)_s$ are products
+of $s$ negative numbers. Hence every term of $\Psi$ is positive. As $(\frac{\lambda-1}2)_M>0$ and $(-\frac12)_M<0$, we conclude that $\Phi_1<0$ if $M\ge2$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:squares}]
+Let $\lambda>1$. The sequence $q_i=(\lambda+1)_i/i!$ is strictly increasing. For $i=N$ we have $\Phi_1=1$ and $q_N>q_{N-1}$, so $\kappa_N>0$. For $i=N-1$ we get
+$\kappa_{N-1}=0$ from \eqref{eq:kappa2}. For $i\le N-2$ we have $M\ge2$, hence $\Phi_1<0$, $q_i-q_{N-1}<0$, and $\kappa_i>0$.
+\end{proof}
+
+By \eqref{eq:QT} this proves Proposition~\ref{prop:Q} (for $j=m$ we have $Q_m=n$), and with it Theorem~\ref{thm:cosine}.
+
+\subsection{A second, elementary proof, with a lower bound}\label{sec:elementary}
+The following argument proves Proposition~\ref{prop:Q} without hypergeometric functions. It uses an integrating factor. The idea is taken from the proof of Lemma~3 in~\cite{KN}, where it is applied to a Fourier integral; the discrete version below was found in the course of the refereeing described at the end of the paper.
+
+\begin{proposition}\label{prop:elementary}
+Let $\lambda>1$ and $N\ge1$. Then
+\[
+  T_N^\lambda(\theta)\ \ge\ T_N^\lambda(0)\,\Bigl(\cos\frac\theta2\Bigr)^{2N(N+\lambda)/(\lambda-1)}\qquad(|\theta|\le\pi).
+\]
+Consequently $Q_j(\theta)\ge Q_j(0)\,\bigl(\cos\frac\theta2\bigr)^{2n(m-j)/j}$ for $1\le j\le m$ and $|\theta|\le\pi$.
+\end{proposition}
 
 \begin{proof}
-By Lemma~\ref{lem:Vinf}, the radial system $\phi_k(r)=r^{2m-k}$ satisfies \eqref{eq:pairpos}, and
-Proposition~\ref{prop:criterion} applies.
+Let $A_k=\frac{(\lambda+1)_{N-k}}{(N-k)!}\,\frac{(\lambda)_{N+k}}{(N+k)!}$, $0\le k\le N$, be the coefficients of $T=T_N^\lambda$, let $A_{N+1}=0$, and put
+\[
+  \rho=\frac{\lambda-1}{N(N+\lambda)},\qquad g_k=A_k-A_{k+1}-\rho\bigl(kA_k+(k+1)A_{k+1}\bigr)\quad(0\le k\le N).
+\]
+From $T=A_0+2\sum_{k=1}^NA_k\cos k\theta$ and the formulas $2\sin\frac\theta2\cos k\theta=\sin(k+\frac12)\theta-\sin(k-\frac12)\theta$ and $2\cos\frac\theta2\sin k\theta=\sin(k+\frac12)\theta+\sin(k-\frac12)\theta$ we get
+\begin{equation}\label{eq:IF}
+  \rho\cos\frac\theta2\,T'(\theta)+\sin\frac\theta2\,T(\theta)=\sum_{k=0}^Ng_k\sin\bigl(k+\tfrac12\bigr)\theta .
+\end{equation}
+We claim that $g_0\ge g_1\ge\dots\ge g_N>0$. Since $A_{k+1}/A_k=\frac{(N-k)(N+k+\lambda)}{(N-k+\lambda)(N+k+1)}$, a direct computation gives
+\[
+  g_k=\frac{A_k\,\bigl[N+k+1+\rho\,k(2k^2+2k-N)\bigr]}{(N-k+\lambda)(N+k+1)}\qquad(0\le k\le N),
+\]
+in particular $g_N=A_N(N+1)/(N+\lambda)>0$, and for $0\le k\le N-1$
+\[
+  g_k-g_{k+1}=\frac{2(k+1)\,\rho\,A_k\,\bigl[r+(\lambda-1)q\bigr]}{(N-k+\lambda)(N+k+1)(N-k-1+\lambda)(N+k+2)},
+\]
+where, with $j=N-k\ge1$,
+\[
+  r=j^3+kj^2-(2k+1)j+k(k+1)(2k+1),\qquad q=N^2-(3k+1)N+k(2k+1)(k+2).
+\]
+After multiplication by $N(N+\lambda)$ both formulas are identities between polynomials in $N$, $k$ and $\lambda$; they were also confirmed by computer algebra (Remark~\ref{rem:computer}). We have $q\ge0$: for $k=0$ it is $N(N-1)$, and for $k\ge1$ the discriminant $(3k+1)^2-4k(2k+1)(k+2)=1-2k-11k^2-8k^3$ of $q$,
+as a polynomial in $N$, is negative. We have $r\ge0$: for $k=0$ it is $j^3-j$; for $k\ge1$ and $j\le k(k+1)$ we have $(2k+1)j\le k(k+1)(2k+1)$; and for $k\ge1$ and $j>k(k+1)$ we have $j\ge3$, hence $j^2+kj>2k+1$. This proves the claim.
+
+Let $0<\theta<\pi$. We multiply the right-hand side of \eqref{eq:IF} by $2\sin\frac\theta2$ and sum by parts:
+\[
+  \sum_{k=0}^Ng_k\bigl(\cos k\theta-\cos(k+1)\theta\bigr)=g_0-\sum_{k=1}^N(g_{k-1}-g_k)\cos k\theta-g_N\cos(N+1)\theta\ \ge\ g_0-\sum_{k=1}^N(g_{k-1}-g_k)-g_N=0 .
+\]
+Hence $\rho\cos\frac\theta2\,T'+\sin\frac\theta2\,T\ge0$ on $(0,\pi)$. This says that the function $(\cos\frac\theta2)^{-2/\rho}\,T(\theta)$ is nondecreasing on $[0,\pi)$, and the first assertion follows, since $T$ is even and continuous. The second assertion follows from \eqref{eq:QT}: for $1\le j<m$ take $\lambda=j+1$ and $N=m-j$, so that
+$2N(N+\lambda)/(\lambda-1)=2n(m-j)/j$; for $j=m$ both sides are equal to $n$.
 \end{proof}
 
-\begin{remark}[An explicit positive formula]\label{rem:poisson}
-For $\tau>0$ let $\rho=e^{-\tau}$ and let $P_\rho(\psi)=\sum_{k\in\ZZ}\rho^{|k|}e^{ik\psi}=(1-\rho^2)/(1-2\rho\cos\psi+\rho^2)$
-be the Poisson kernel. The $2m$-periodic sequence $A_k=\sum_{j\in\ZZ}\rho^{|k-2mj|}$ satisfies
-$\cosh((m-|k|)\tau)=\sinh(m\tau)\,A_k$ for $|k|\le m$, and by Poisson summation
-$A_k=\frac1{2m}\sum_{p=0}^{2m-1}P_\rho(\pi p/m)e^{i\pi pk/m}$. Inserting this into \eqref{eq:Vinf} gives
-\begin{equation}\label{eq:Vinfpoisson}
-  V_\infty(\tau,\theta)=\frac{\sinh m\tau}{2m}\sum_{p=0}^{2m-1}P_{e^{-\tau}}\Bigl(\frac{\pi p}m\Bigr)\,
-  F_n\Bigl(\theta+\frac{\pi p}m\Bigr),
-\end{equation}
-a manifestly nonnegative expression. It is positive, because consecutive translates of $F_n$ by $\pi/m$ have
-no common zero: the zeros of $F_n$ are the points $2\pi l/n$ with $n\nmid l$, so if $\theta$ and $\theta+\pi/m$ were
-both zeros, $\pi/m$ would be an integer multiple of $2\pi/n$, i.e.\ $n/(2(n-1))$ would be an integer; this forces
-$n=2$, where the only zero is $\pi$ and $\pi+\pi$ is not a zero. This gives a second proof of
-Lemma~\ref{lem:Vinf} (without the lower bound) and hence of Theorem~\ref{thm:A}. It also shows that for $\tau\ne0$ the
-Toeplitz matrix $\bigl(\cosh((m-|i-j|)\tau)\bigr)_{i,j=0}^m$ is positive definite, being a principal submatrix of the
-circulant $\bigl(\sinh(m\tau)A_{i-j}\bigr)_{i,j\in\ZZ/2m}$, whose eigenvalues $\sinh(m\tau)P_\rho(\pi p/m)$ are positive.
+Since $Q_0=nF_n\ge0$, Proposition~\ref{prop:elementary} gives a second proof of Proposition~\ref{prop:Q}. It also shows that $Q_j>0$ on $(-\pi,\pi)$ for $j\ge1$, and by \eqref{eq:decomp} it turns Theorem~\ref{thm:cosine} into the quantitative inequality
+\[
+  \sum_{|k|\le m}c_{|k|}\,\varphi(k^2)\,e^{ik\theta}\ \ge\ \frac1n\sum_{j=1}^mj!^2\,a_j\,Q_j(0)\,\Bigl(\cos\frac\theta2\Bigr)^{2n(m-j)/j}\qquad(|\theta|\le\pi).
+\]
+
+\begin{remark}
+In terms of the homogeneous polynomial $u(z_1,z_2)=\sum_{a=0}^mz_1^az_2^{m-a}$ we have
+$j!^2Q_j(\theta)=(\partial_{z_1}\partial_{z_2})^j\,u^2$ at $z_1=e^{i\theta/2}$, $z_2=e^{-i\theta/2}$. So Proposition~\ref{prop:Q} says that all iterated Laplacians
+$\Delta^j(u^2)$ of the function $u(re^{i\phi})=r^m\sin((m+1)\phi)/\sin\phi$ in the plane are nonnegative.
 \end{remark}
 
-\subsection{The limit of large shift}
-If $H\to\infty$ and the configuration is measured in units of $\sqrt{1+H}$, the system \eqref{eq:Ek} converges to
-\begin{equation}\label{eq:Salpha}
-  \Salpha:\qquad \sum_{j=1}^n x_j^{\,k}\,\bigl(\alpha+|x_j|^2\bigr)^{m-k}=0\qquad(k=1,\dots,m)
-\end{equation}
-with $\alpha=1$ (only the term $b=0$ of \eqref{eq:fk} survives); we allow any $\alpha>0$.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Monotonicity in the square of the frequency}\label{sec:monotone}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\begin{theorem}[Rigidity of the large-shift limit]\label{thm:B}
-Let $n\ge2$ and $\alpha>0$. Every solution $x\in\CC^n\setminus\{0\}$ of $\Salpha$ is a regular $n$-gon.
-\end{theorem}
+Let $p\ge1$ be real. For $y>0$ and $\kappa\ge0$ put
+\begin{equation}\label{eq:u}
+  u(y;\kappa)=e^{(p-\kappa)y}\,\FF21\bigl(-p,\kappa-p;\kappa+1;e^{-2y}\bigr).
+\end{equation}
+By Lemma~\ref{lem:hk}, for integers $0\le k\le p$ the function $u(\cdot\,;k)$ is a positive multiple of $h_k$. The function $u$ is real analytic in $(y,\kappa)$, also for $\kappa$ in a neighbourhood of $0$.
+
+\begin{lemma}\label{lem:ode}
+Let $\kappa\ge0$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $u''-2p\coth(y)\,u'+(p^2-\kappa^2)u=0$, where $'=\partial_y$.
+\item $\psi(y;\kappa):=u(y;\kappa)/\sinh^py$ satisfies $\psi''=\Bigl(\kappa^2+\dfrac{p(p+1)}{\sinh^2y}\Bigr)\psi$, and $\psi>0$ on $(0,\infty)$. In particular $u>0$.
+\end{enumerate}
+\end{lemma}
 
 \begin{proof}
-Here $\phi_k(r)=r^k(\alpha+r^2)^{m-k}$. Writing $r=\sqrt\alpha\,e^u$ we have
-$\alpha+r^2=2\sqrt\alpha\,r\cosh u$, so $\phi_k(r)=r^m(2\sqrt\alpha\cosh u)^{m-k}$. For two radii
-$r=\sqrt\alpha e^u$, $s=\sqrt\alpha e^v$ put $\sigma=\log(\cosh u/\cosh v)$. Then
-$\Lambda_k-\Lambda_m=(m-k)\sigma$ and $\Lambda_m=m(u-v)$, so by \eqref{eq:Vcosh} and \eqref{eq:Vinf}
+(i) Write $u=\sum_{l\ge0}\alpha_le^{\rho_ly}$ with $\rho_l=p-\kappa-2l$. After multiplication by $2\sinh y$, the coefficient of $e^{(\rho_l+1)y}$ in the equation is
 \[
-  V_\phi(r,s,\theta)=\bigl[\cosh m(u-v)-\cosh m\sigma\bigr]+V_\infty(\sigma,\theta).
+  \alpha_l\bigl[(\rho_l-p)^2-\kappa^2\bigr]-\alpha_{l-1}\bigl[(\rho_{l-1}+p)^2-\kappa^2\bigr]
+  =4\bigl[l(l+\kappa)\alpha_l-(p-l+1)(p-\kappa-l+1)\alpha_{l-1}\bigr]
 \]
-Since $\log\cosh$ has derivative $\tanh\in(-1,1)$, we have $|\sigma|<|u-v|$ whenever $u\ne v$. Hence for $r\ne s$
-the bracket is strictly positive, while $V_\infty(\sigma,\theta)\ge0$ by Lemma~\ref{lem:Vinf}. So \eqref{eq:pairpos} holds and Proposition~\ref{prop:criterion} applies.
+(with $\alpha_{-1}=0$), and this vanishes because $\alpha_l/\alpha_{l-1}=\frac{(-p+l-1)(\kappa-p+l-1)}{(\kappa+l)\,l}$ by \eqref{eq:u}.
+
+(ii) The differential equation follows from (i) by a direct computation. Moreover
+\begin{equation}\label{eq:psiinf}
+  \psi(y;\kappa)=2^pe^{-\kappa y}\bigl(1+O(e^{-2y})\bigr)\qquad(y\to\infty),
+\end{equation}
+so $\psi$ is bounded and positive for large $y$. Suppose that $\psi$ has a zero, and let $y_0$ be the largest one. On $(y_0,\infty)$ we have $\psi>0$, hence $\psi''>0$. Since $\psi(y_0)=0$ and
+$\psi>0$ on $(y_0,\infty)$ there is a point $y_1>y_0$ with $\psi'(y_1)>0$; by convexity $\psi$ is unbounded, a contradiction.
 \end{proof}
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Transfer from $H=0$ to all shifts}\label{sec:transfer}
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+For $\nu\ge0$ let
+\[
+  b(y;\nu)=\partial_y\log u(y;\sqrt\nu),\qquad \chi(y;\nu)=-\partial_y\log\psi(y;\sqrt\nu)=p\coth y-b(y;\nu).
+\]
+Both are real analytic on $(0,\infty)\times(0,\infty)$ and continuous on $(0,\infty)\times[0,\infty)$.
 
-\begin{theorem}[Transfer]\label{thm:transfer}
-For all $H\ge0$, $r,s>0$ and $\theta\in\RR$,
-\begin{equation}\label{eq:transfer}
-  V_H(r,s,\theta)=V_0\bigl(e^{Y_H(r)},e^{Y_H(s)},\theta\bigr)
-  +\Bigl[\cosh\bigl(m\log\tfrac rs\bigr)-\cosh\bigl(m(Y_H(r)-Y_H(s))\bigr)\Bigr],
-\end{equation}
-and the bracket is nonnegative; it is positive if $H>0$ and $r\ne s$. Consequently, if $\PC(n)$ holds, then for
-every $H\ge0$ every solution $x\ne0$ of the shifted system \eqref{eq:Ek} is a regular $n$-gon.
-\end{theorem}
+\begin{proposition}\label{prop:monotone}
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $(-1)^{j}\partial_\nu^{\,j}b(y;\nu)>0$ for all $j\ge1$, $y>0$, $\nu>0$.
+\item $b(y;p^2)=0$, and $b(y;\nu)>0$ for $0\le\nu<p^2$.
+\end{enumerate}
+\end{proposition}
 
 \begin{proof}
-The identity is \eqref{eq:VH} applied twice, using $Y_0(e^{Y})=Y$ for $Y\ge0$; the sign of the bracket is
-\eqref{eq:Ylip}. Assume $\PC(n)$ and let $r\ne s$. If $Y_H(r)\ne Y_H(s)$, the first term on the right of
-\eqref{eq:transfer} is positive by $\PC(n)$ and the symmetry of $V_0$ in its two radial arguments. If $Y_H(r)=Y_H(s)$, the first term equals $F_n(\theta)\ge0$ and the
-bracket equals $\cosh(m\log(r/s))-1>0$. Thus \eqref{eq:pairpos} holds for $\phi=f$, and
-Proposition~\ref{prop:criterion} applies.
+(i) Let $\nu>0$ and $W=\psi\,\partial_\nu\psi'-\psi'\,\partial_\nu\psi$. By Lemma~\ref{lem:ode}(ii), $W'=\psi\,\partial_\nu\psi''-\psi''\,\partial_\nu\psi=\psi^2$. By \eqref{eq:u}, the asymptotic
+relation \eqref{eq:psiinf} may be differentiated in $y$ and in $\kappa$, locally uniformly in $\kappa>0$; so $\psi$, $\psi'$, $\partial_\nu\psi$, $\partial_\nu\psi'$ and $W$ tend to $0$ exponentially as $y\to\infty$. Hence $W(y)=-\int_y^\infty\psi^2$ and
+\begin{equation}\label{eq:Qnu}
+  \partial_\nu \chi(y;\nu)=-\frac{W(y)}{\psi(y;\sqrt\nu)^2}=\int_y^\infty\Bigl(\frac{\psi(v;\sqrt\nu)}{\psi(y;\sqrt\nu)}\Bigr)^2dv
+  =\int_y^\infty e^{G(v;\nu)}\,dv,\qquad G(v;\nu)=-2\int_y^v\chi(\eta;\nu)\,d\eta .
+\end{equation}
+We show by induction on $j\ge1$ that
+\begin{equation}\label{eq:Qj}
+  (-1)^{j-1}\partial_\nu^{\,j}\chi(y;\nu)>0\qquad(y>0,\ \nu>0).
+\end{equation}
+For $j=1$ this is \eqref{eq:Qnu}. Suppose that it holds for $1,\dots,j$. Then $(-1)^i\partial_\nu^{\,i}G(v;\nu)>0$ for $1\le i\le j$ and $v>y$. By Fa\`a di Bruno's formula
+$\partial_\nu^{\,j}e^G=e^G\sum_\pi\prod_{B\in\pi}\partial_\nu^{|B|}G$, where $\pi$ runs over the partitions of $\{1,\dots,j\}$; since $(-1)^j=\prod_{B\in\pi}(-1)^{|B|}$, every term of $(-1)^j\partial_\nu^{\,j}e^G$ is positive.
+Differentiating \eqref{eq:Qnu} $j$ times under the integral sign we obtain $(-1)^j\partial_\nu^{\,j+1}\chi>0$. The differentiation is permitted because
+$e^{G(v;\nu)}=\psi(v;\sqrt\nu)^2/\psi(y;\sqrt\nu)^2$ and its $\nu$-derivatives decay exponentially in $v$, locally uniformly in $\nu>0$. This proves \eqref{eq:Qj}, and (i) follows since $b=p\coth y-\chi$.
+
+(ii) By \eqref{eq:u} we have $u(y;p)=1$, so $b(y;p^2)=0$. By (i) with $j=1$, $b(y;\cdot)$ is strictly decreasing.
 \end{proof}
 
-\begin{remark}\label{rem:nonstrict}
-For $H>0$ the proof gives more, since the bracket in \eqref{eq:transfer} is then positive for all $r\ne s$, and
-$e^{Y_H(r)}\ge\sqrt{H+1}+\sqrt H$ for all $r>0$: if $H>0$ and $V_0(R,S,\theta)\ge0$ for all
-$R,S\ge\sqrt{H+1}+\sqrt H$ and all $\theta$, then every solution $x\ne0$ of \eqref{eq:Ek} with shift $H$ is a regular
-$n$-gon. Strict positivity of $V_0$ is needed only for $H=0$.
+\begin{remark}\label{rem:hartman}
+Statement (i), with $\ge$ in place of $>$, is a case of known results of Hartman on principal solutions of disconjugate equations $x''=q(t,\lambda)x$ for which $\partial q/\partial\lambda$ is a completely monotone function of $\lambda$: the function $-\partial_\lambda(x'/x)$ is then completely monotone in $\lambda$ \cite[Theorem~3.1]{Hartman79}.
+The equation of Lemma~\ref{lem:ode}(ii) is of this kind, with $\lambda=\nu$, and $\psi$ is its principal solution at infinity. In integrated form, that is, for the quotients $\psi(y_1;\sqrt\nu)/\psi(y_2;\sqrt\nu)$, the statement also follows from \cite[Theorem~1.1]{Hartman76}; with $t=\coth y$ the equation becomes Legendre's equation, which is
+discussed in \cite[p.~272]{Hartman76}. See also Hartman and Watson~\cite{HartmanWatson} for modified Bessel functions. We have included the short proof to keep the paper self-contained, and because it gives strict inequalities. For large $p$ and fixed $\kappa_0=\sqrt\nu/p$ the function $\chi(y;\nu)$ is close to $p\sqrt{\kappa_0^2+\sinh^{-2}y}$.
 \end{remark}
 
-\begin{corollary}\label{cor:606}
-Assume that $\PC(n)$ holds for $3\le n\le606$; this is announced in the preprint \cite{Khandhawit}, which we have
-not verified. Then for these $n$ and
-every $H\ge0$, the only configurations $x\ne0$ for which $\sum_j(H+|z-x_j|^2)^{n-1}$ is constant on the unit circle
-are the regular $n$-gons centred at the origin.
-\end{corollary}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Proof of the main theorem}\label{sec:proof}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-Previously the shifted conjecture had been announced for $n\le18$ \cite{Shmalo}.
+\begin{theorem}\label{thm:kernel}
+Let $n\ge2$, let $p\ge m=n-1$ be real, let $y_1,y_2\ge0$, and put $L_k=\log\bigl(h_k(y_1)/h_k(y_2)\bigr)$ for $0\le k\le m$. Then
+\begin{equation}\label{eq:core}
+  \sum_{|k|\le m}c_{|k|}\cosh(L_{|k|})\,e^{ik\theta}\ \ge\ F_n(\theta)\qquad\text{for all }\theta\in\RR .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The claim is that
+\begin{equation}\label{eq:toshow}
+  \sum_{|k|\le m}c_{|k|}\bigl(\cosh(L_{|k|})-1\bigr)e^{ik\theta}\ge0 .
+\end{equation}
+The left-hand side is symmetric in $y_1,y_2$, it vanishes for $y_1=y_2$, and it is continuous in $y_2\in[0,\infty)$; so we may assume $y_1>y_2>0$. For $0\le\nu\le m^2$ let
+\[
+  L(\nu)=\int_{y_2}^{y_1}b(y;\nu)\,dy=\log\frac{u(y_1;\sqrt\nu)}{u(y_2;\sqrt\nu)} .
+\]
+Then $L(k^2)=L_k$ for $0\le k\le m$. The function $L$ is continuous on $[0,m^2]$ and smooth on $(0,m^2]$. Since $m\le p$, Proposition~\ref{prop:monotone} gives $L\ge0$ on $[0,m^2]$ and
+$(-1)^jL^{(j)}>0$ on $(0,m^2)$ for $j\ge1$. Let $\varphi=\cosh L-1$. By Fa\`a di Bruno's formula $(-1)^j\varphi^{(j)}$ is, for $j\ge1$, a sum of products of the nonnegative numbers
+$\cosh^{(i)}(L)$, $i\ge1$, and $(-1)^iL^{(i)}$, $i\ge1$; so $\varphi$ satisfies \eqref{eq:cm}, and \eqref{eq:toshow} is \eqref{eq:cosine}.
+\end{proof}
+
+\begin{remark}[A second proof of Theorem~\ref{thm:kernel}]\label{rem:second}
+There is another way to deduce \eqref{eq:toshow}, which avoids the induction in Section~\ref{sec:monotone} and the formula of Fa\`a di Bruno, and which needs Theorem~\ref{thm:cosine} only for the polynomials $(p^2-\nu)^{2i}$, $i\ge1$. Let $y_1>y_2>0$. The functions $u$ and $\psi$ are analytic in $\kappa$ for $\operatorname{Re}\kappa>-1$. Let $\nu\in\CC\setminus(-\infty,0]$ and $\kappa=\sqrt\nu$, $\operatorname{Re}\kappa>0$. Multiplying the equation for $\psi=\psi(\cdot\,;\kappa)$ by $\bar\psi$ and
+integrating over $(y,\infty)$ we get
+\[
+  -\psi'(y)\,\overline{\psi(y)}=\int_y^\infty\Bigl(|\psi'|^2+\frac{p(p+1)}{\sinh^2v}|\psi|^2\Bigr)dv+\nu\int_y^\infty|\psi|^2\,dv .
+\]
+So $\psi(y)\ne0$, and $\chi(y;\cdot)$ is analytic in $\CC\setminus(-\infty,0]$ and maps the upper half-plane into itself. It extends continuously to both sides of the cut, with $\operatorname{Im}\chi(y;-s+i0)=4^p\sqrt s\,|\psi(y;i\sqrt s)|^{-2}>0$ for $s>0$: by \eqref{eq:psiinf} the Wronskian of $\psi(\cdot\,;i\sqrt s)$ and its conjugate is the constant $2i\sqrt s\,4^p$, and in particular $\psi(y;i\sqrt s)\ne0$.
+For $\nu>0$ we have $\psi>0$, $\psi''>0$ and $\psi\to0$, hence $\psi'<0$, and $\psi'(y)^2=-2\int_y^\infty\psi'\psi''\,dv\le\bigl(\nu+\frac{p(p+1)}{\sinh^2y}\bigr)\psi(y)^2$; so $\chi(y;\nu)=O(\sqrt\nu)$ as $\nu\to+\infty$. Therefore the Herglotz representation of $\chi(y;\cdot)$ has no linear term, and as $\chi(y;\cdot)$ is continuous at $0$, it can be written in the form
+\[
+  \chi(y;\nu)=\chi(y;0)+\frac\nu\pi\int_0^\infty\frac{4^p\sqrt s\,|\psi(y;i\sqrt s)|^{-2}}{s\,(s+\nu)}\,ds .
+\]
+As $b(y;\nu)=\chi(y;p^2)-\chi(y;\nu)$, integration over $y\in[y_2,y_1]$ yields $L(\nu)=(p^2-\nu)\,\mathcal G(\nu)$ with
+\[
+  \mathcal G(\nu)=\int_0^\infty\frac{\varrho(s)}{s+\nu}\,ds,\qquad\varrho(s)=\frac{4^p\sqrt s}{\pi(s+p^2)}\int_{y_2}^{y_1}\frac{dy}{|\psi(y;i\sqrt s)|^2}>0 .
+\]
+The numbers $1/(s+k^2)$, $k\in\ZZ$, are the Fourier coefficients of the positive function $\frac{\pi\cosh(\sqrt s(\pi-\theta))}{\sqrt s\,\sinh(\pi\sqrt s)}$, $0\le\theta\le2\pi$. Hence $\mathcal G(k^2)$, $k\in\ZZ$, are the Fourier coefficients of a nonnegative integrable function $g$, and
+\[
+  \sum_{|k|\le m}c_{|k|}\bigl(\cosh L_{|k|}-1\bigr)e^{ik\theta}=\sum_{i\ge1}\frac1{(2i)!}\,\bigl(S_{2i}*g*\dots*g\bigr)(\theta),\qquad S_i(\theta)=\sum_{|k|\le m}c_{|k|}(p^2-k^2)^{i}e^{ik\theta},
+\]
+with $2i$ factors $g$ and normalized convolutions. By Theorem~\ref{thm:cosine} for the functions $(p^2-\nu)^{2i}$ all $S_{2i}$ are nonnegative, and \eqref{eq:toshow} follows.
+Since $(p^2-\nu)^{2i}$ is a polynomial in $m^2-\nu$ with nonnegative coefficients, the nonnegativity of $S_{2i}$ is also a consequence of \cite[Lemma~3]{KN}. With that lemma in place of Theorem~\ref{thm:cosine}, the argument of this remark proves Theorem~\ref{thm:kernel} without Sections~\ref{sec:newton} and~\ref{sec:squares}.
+\end{remark}
+
+\begin{theorem}\label{thm:fourier}
+Let $n\ge2$, let $p\ge n-1$ be real, let $H>-1$, and let $x\in\CC^n\setminus\{0\}$ be such that $H+|z-x_j|^2\ge0$ for all $|z|=1$ and all $j$. The Fourier coefficients of orders $1,\dots,n-1$ of the function
+$\vartheta\mapsto\sum_{j=1}^n(H+|e^{i\vartheta}-x_j|^2)^p$ vanish if and only if $x$ is a regular $n$-gon.
+\end{theorem}
+
+For $H\ge0$ the condition on $x$ is void.
+
+\begin{proof}
+If $x$ is a regular $n$-gon, the function is invariant under $\vartheta\mapsto\vartheta+2\pi/n$, so all Fourier coefficients of orders not divisible by $n$ vanish. Conversely, suppose that the coefficients of orders
+$1,\dots,m$ vanish. The radii $r_j=|x_j|$ are admissible, and Lemma~\ref{lem:fourier} gives $\sum_jf_k(r_j)e^{ik\theta_j}=0$ for $1\le k\le m$, with the functions \eqref{eq:fk}. We apply Proposition~\ref{prop:criterion} with the set $\mathcal A$ of positive
+admissible numbers and $w(r)=r^p$. Then $f_k(r)/w(r)=h_k(Y(r))$, and with $y_1=Y(r)$, $y_2=Y(s)$ Theorem~\ref{thm:kernel} gives
+\[
+  V(r,s,\theta)=\cosh\bigl(p\log\tfrac rs\bigr)+2\sum_{k=1}^mc_k\cosh(L_k)\cos k\theta\ \ge\ \cosh\bigl(p\log\tfrac rs\bigr)-\cosh(L_0)+F_n(\theta),\qquad L_0=\log\frac{r^{-p}f_0(r)}{s^{-p}f_0(s)} .
+\]
+Let $r>s$. The two inequalities of Lemma~\ref{lem:f0} say that $L_0>-p\log\frac rs$ and $L_0<p\log\frac rs$. Hence $V(r,s,\theta)>0$. Since $V(r,s,\theta)=V(s,r,\theta)$, the hypothesis of Proposition~\ref{prop:criterion} is satisfied, and $x$ is a regular $n$-gon.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For $p=m=n-1$ the function $\vartheta\mapsto\sum_j(H+|e^{i\vartheta}-x_j|^2)^m$ is a real trigonometric polynomial of degree at most $m$. It is constant if and only if its Fourier coefficients of orders $1,\dots,m$ vanish, and
+Theorem~\ref{thm:fourier} applies. Let now $p>n-1$, and suppose that the function is constant. By Theorem~\ref{thm:fourier}, $x$ is a regular $n$-gon, say with radius $r>0$ and $\theta_j=\theta_1+2\pi(j-1)/n$ after relabelling. The computation in Lemma~\ref{lem:fourier} shows
+that the coefficient of $e^{-in\vartheta}$ is $(-1)^nn\,r^ph_n(Y(r))e^{in\theta_1}$. If $Y(r)>0$, then by \eqref{eq:hkseries} and \eqref{eq:u} $h_n(Y(r))=\frac{(-1)^n(-p)_n}{n!}u(Y(r);n)$, which is not zero because $u>0$ and $p\notin\{0,1,\dots,n-1\}$.
+If $Y(r)=0$, then $H=0$, $r=1$, and $h_n(0)=\Gamma(2p+1)/(\Gamma(p+n+1)\Gamma(p-n+1))\ne0$ since $p-n+1>0$. In both cases we have a contradiction.
+\end{proof}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Nondegeneracy of polygons and compactness}\label{sec:compact}
+\section{The topology of the solution set}\label{sec:topology}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+In this section $p=m=n-1$. We write $E_k(x;H)$ for the sums \eqref{eq:Ek}. The proof of Theorem~\ref{thm:topology} combines the rigidity theorem with two further facts: regular $n$-gons are nondegenerate solutions, and rigidity persists
+in the limits $H\to\infty$, $\|x\|^2/(1+H)\to0$ and $\|x\|^2/(1+H)\to\infty$.
 
 \subsection{Nondegeneracy}
-The next lemma computes the linearisation at a polygon for arbitrary systems of the same
-shape; only positivity and monotonicity of the radial profiles are used.
 
-\begin{lemma}[Nondegeneracy of polygons]\label{lem:nondeg}
-Let $g_1,\dots,g_m\colon(0,\infty)\to(0,\infty)$ be $C^1$ functions with $g_k'\ge0$, and let
-$\mathcal E=(\mathcal E_1,\dots,\mathcal E_m)\colon(\CC\setminus\{0\})^n\to\CC^m$,
-$\mathcal E_k(x)=\sum_{j=1}^n x_j^{\,k}\,g_k(|x_j|^2)$.
-Every regular $n$-gon $x^*$ is a zero of $\mathcal E$, and the kernel of the real differential
-$d\mathcal E(x^*)\colon\CC^n\to\CC^m$ is the complex line $\CC x^*$. In particular $d\mathcal E(x^*)$ has real rank $2n-2$,
-and its kernel is the tangent space at $x^*$ of the two-parameter family $\{\lambda x^*:\lambda\in\CC\setminus\{0\}\}$ of regular $n$-gons.
+\begin{lemma}\label{lem:nondeg}
+Let $g_1,\dots,g_m\colon(0,\infty)\to(0,\infty)$ be $C^1$ functions with $g_k'\ge0$, and let $\mathcal E_k(x)=\sum_{j=1}^nx_j^{\,k}g_k(|x_j|^2)$ for $x\in(\CC\setminus\{0\})^n$. Every regular $n$-gon $x^*$ is a zero of
+$\mathcal E=(\mathcal E_1,\dots,\mathcal E_m)$, and the kernel of the real differential $d\mathcal E(x^*)\colon\CC^n\to\CC^m$ is the complex line $\CC x^*$.
 \end{lemma}
 
 \begin{proof}
-$\mathcal E$ is invariant under permutations of the points and satisfies
-$\mathcal E_k(e^{i\vartheta}x)=e^{ik\vartheta}\mathcal E_k(x)$, so we may assume $x^*_j=R\,\omega^j$ with
-$\omega=e^{2\pi i/n}$, $R>0$ and $j\in\ZZ/n\ZZ$. Then $\mathcal E_k(x^*)=R^kg_k(R^2)\sum_j\omega^{jk}=0$ for $1\le k\le m$.
-Write a tangent vector as $\dot x_j=x_j^*\xi_j$ with $\xi\in\CC^n$, and put $t=R^2$,
-$a_k=k\,g_k(t)+t\,g_k'(t)$, $b_k=t\,g_k'(t)$, so that $a_k>b_k\ge0$. Since
-$d\bigl(x^kg_k(x\bar x)\bigr)=x^k\bigl[(kg_k+x\bar xg_k')\,\dot x/x+x\bar x\,g_k'\,\overline{\dot x/x}\bigr]$, we get
+We have $\mathcal E_k(e^{i\vartheta}x)=e^{ik\vartheta}\mathcal E_k(x)$, and $\mathcal E$ is invariant under permutations; so let $x_j^*=R\,\omega^j$ with $\omega=e^{2\pi i/n}$, $R>0$, $j\in\ZZ/n\ZZ$. Then $\mathcal E_k(x^*)=R^kg_k(R^2)\sum_j\omega^{jk}=0$.
+Write a tangent vector as $\dot x_j=x_j^*\xi_j$, and put $\tau=R^2$, $a_k=kg_k(\tau)+\tau g_k'(\tau)$, $b_k=\tau g_k'(\tau)$, so that $a_k>b_k\ge0$. Then
 \[
-  d\mathcal E_k(x^*)[\dot x]=R^k\sum_{j}\omega^{jk}\bigl(a_k\xi_j+b_k\bar\xi_j\bigr)
-  =nR^k\bigl(a_k\hat\xi_{-k}+b_k\overline{\hat\xi_{k}}\bigr),\qquad \hat\xi_l:=\frac1n\sum_j\xi_j\omega^{-jl}\quad(l\in\ZZ/n\ZZ).
+  d\mathcal E_k(x^*)[\dot x]=R^k\sum_j\omega^{jk}\bigl(a_k\xi_j+b_k\bar\xi_j\bigr)=nR^k\bigl(a_k\hat\xi_{-k}+b_k\overline{\hat\xi_k}\bigr),\qquad
+  \hat\xi_l=\frac1n\sum_j\xi_j\omega^{-jl}\quad(l\in\ZZ/n\ZZ).
 \]
-Suppose $d\mathcal E(x^*)[\dot x]=0$ and let $1\le k\le m$. The equations with indices $k$ and $n-k$ give
-$a_k|\hat\xi_{n-k}|=b_k|\hat\xi_k|$ and $a_{n-k}|\hat\xi_k|=b_{n-k}|\hat\xi_{n-k}|$. Multiplying,
-$(a_ka_{n-k}-b_kb_{n-k})|\hat\xi_k||\hat\xi_{n-k}|=0$, and $a_ka_{n-k}>b_kb_{n-k}$; hence one of
-$\hat\xi_k,\hat\xi_{n-k}$ vanishes, and then so does the other because $a_k,a_{n-k}>0$. Thus $\hat\xi_l=0$ for all
-$l\ne0$, i.e.\ $\xi_j=\hat\xi_0$ for all $j$ and $\dot x=\hat\xi_0x^*$. Conversely $\CC x^*$ is contained in the
-kernel, since $\mathcal E(\lambda x^*)=0$ for all $\lambda\in\CC\setminus\{0\}$.
+If this vanishes for all $k$, the equations with indices $k$ and $n-k$ give $a_k|\hat\xi_{n-k}|=b_k|\hat\xi_k|$ and $a_{n-k}|\hat\xi_k|=b_{n-k}|\hat\xi_{n-k}|$. As $a_ka_{n-k}>b_kb_{n-k}$, we get
+$\hat\xi_k=\hat\xi_{n-k}=0$ for $1\le k\le m$. So $\xi_j=\hat\xi_0$ for all $j$, and $\dot x\in\CC x^*$. Conversely, $\mathcal E$ vanishes on $(\CC\setminus\{0\})x^*$.
 \end{proof}
 
-\begin{lemma}[Local uniqueness with parameters]\label{lem:local}
-Let $U\subset\CC^n$ and $M\subset\RR^p$ be open, let $F\colon U\times M\to\CC^m$ be $C^1$, and let
-$x^*\in U$, $\mu^*\in M$. Assume that $F(\lambda x^*,\mu)=0$ for all $\mu\in M$ and all $\lambda\in\CC$ with $\lambda x^*\in U$, and
-that the kernel of $d_xF(x^*,\mu^*)$ is $\CC x^*$. Then there is a neighbourhood $W$ of $(x^*,\mu^*)$ such that every
-zero $(x,\mu)\in W$ of $F$ satisfies $x\in\CC x^*$.
-\end{lemma}
-
-\begin{proof}
-Let $T\subset\CC^n$ be a real subspace complementary to $\CC x^*$; it has real dimension $2n-2=2m$. The map
-$(\lambda,t)\mapsto\lambda x^*+t$ is a real-linear isomorphism $\CC\times T\to\CC^n$. Put
-$\Psi(\lambda,t,\mu)=F(\lambda x^*+t,\mu)$. Then $d_t\Psi(1,0,\mu^*)=d_xF(x^*,\mu^*)|_T$ is injective, hence
-an isomorphism $T\to\CC^m$. By the implicit function theorem there are neighbourhoods $A$ of $(1,\mu^*)$ and $B$ of
-$0\in T$ such that $\lambda x^*\in U$ for $(\lambda,\mu)\in A$ and such that for each $(\lambda,\mu)\in A$ the equation $\Psi(\lambda,t,\mu)=0$ has exactly one solution
-$t\in B$. Since $t=0$ is a solution, it is the only one. Hence
-$W=\{(\lambda x^*+t,\mu):(\lambda,\mu)\in A,\ t\in B\}$, which is open because
-$(\lambda,t,\mu)\mapsto(\lambda x^*+t,\mu)$ is a real-linear isomorphism, has the required property.
-\end{proof}
-
-\subsection{A two-parameter compactification}
-Let $\gamma_{k,b}=\dfrac{m!}{b!\,(b+k)!\,(m-2b-k)!}$ and define, for real $\kappa,\delta$ and $a\in\CC^n$,
-\begin{equation}\label{eq:Ffamily}
-  \mathcal F_k(a;\kappa,\delta)=\sum_{j=1}^na_j^{\,k}\sum_{b=0}^{\lfloor(m-k)/2\rfloor}\gamma_{k,b}\,\kappa^b|a_j|^{2b}\bigl(\delta+|a_j|^2\bigr)^{m-2b-k}
-  \qquad(k=1,\dots,m).
+\subsection{A compact family of systems}
+By \eqref{eq:fk} and the binomial theorem, $E_k(x;H)=\sum_jx_j^{\,k}\sum_{l}\gamma_{k,l}|x_j|^{2l}(H+1+|x_j|^2)^{m-2l-k}$, where $0\le l\le\frac{m-k}2$ and $\gamma_{k,l}=\frac{m!}{l!\,(l+k)!\,(m-2l-k)!}$. For $a\in\CC^n$ and real $\alpha,\beta$ define
+\begin{equation}\label{eq:Phi}
+  \Phi_k(a;\alpha,\beta)=\sum_{j=1}^na_j^{\,k}\sum_{l=0}^{\lfloor(m-k)/2\rfloor}\gamma_{k,l}\,\alpha^l\bigl[\beta(1-\beta)\bigr]^l|a_j|^{2l}\bigl(\beta+(1-\beta)|a_j|^2\bigr)^{m-2l-k}\qquad(1\le k\le m).
 \end{equation}
-By \eqref{eq:fk}, the left-hand sides of the shifted system \eqref{eq:Ek} are
-\begin{equation}\label{eq:Epoly}
-  E_k(x;H)=\mathcal F_k(x;1,H+1)\qquad(k=1,\dots,m),
+Let $S=S^{2n-1}$ be the unit sphere of $\CC^n$. For $x\ne0$ and $H>-1$ put
+\begin{equation}\label{eq:chart}
+  a=\frac x{\|x\|}\in S,\qquad\alpha=\frac1{1+H}\in(0,\infty),\qquad\beta=\frac{1+H}{1+H+\|x\|^2}\in(0,1).
 \end{equation}
-which are polynomials in $x$, $\bar x$ and $H$. We write $E=(E_1,\dots,E_m)$, and $d_xE$ for the real differential
-of $E$ with respect to $x$. Moreover
-$\mathcal F_k(\lambda a;\lambda^2\kappa,\lambda^2\delta)=\lambda^{2m-k}\mathcal F_k(a;\kappa,\delta)$ for $\lambda>0$. Hence, writing
-$\|x\|=(\sum_j|x_j|^2)^{1/2}$,
-\begin{equation}\label{eq:normalise}
-  x\ne0\text{ solves \eqref{eq:Ek} with shift }H\iff \mathcal F(a;\eps\delta,\delta)=0,\qquad
-  a=\frac x{\|x\|},\quad \eps=\frac1{1+H},\quad\delta=\frac{1+H}{\|x\|^2}.
+The map $(x,H)\mapsto(a,\alpha,\beta)$ is a bijection of $(\CC^n\setminus\{0\})\times(-1,\infty)$ onto $S\times(0,\infty)\times(0,1)$, and inserting $H+1+|x_j|^2=(1+H+\|x\|^2)(\beta+(1-\beta)|a_j|^2)$ one finds
+\begin{equation}\label{eq:EPhi}
+  E_k(x;H)=\|x\|^k\,(1+H+\|x\|^2)^{m-k}\,\Phi_k(a;\alpha,\beta).
 \end{equation}
-To compactify the range of $\delta$ we put $s=\delta/(1+\delta)$ and define, for real $\eps,s$ and $a\in\CC^n$,
-\begin{equation}\label{eq:Phifamily}
-  \Phi_k(a;\eps,s)=\sum_{j=1}^na_j^{\,k}\sum_{b=0}^{\lfloor(m-k)/2\rfloor}\gamma_{k,b}\,\eps^b\bigl[s(1-s)\bigr]^b|a_j|^{2b}
-  \bigl(s+(1-s)|a_j|^2\bigr)^{m-2b-k}\qquad(k=1,\dots,m),
-\end{equation}
-a polynomial in $a$, $\bar a$, $\eps$ and $s$. Since $s(1-s)=\delta/(1+\delta)^2$ and $s+(1-s)t=(\delta+t)/(1+\delta)$,
-\begin{equation}\label{eq:PhiF}
-  \Phi_k\Bigl(a;\eps,\frac\delta{1+\delta}\Bigr)=(1+\delta)^{-(m-k)}\,\mathcal F_k(a;\eps\delta,\delta)\qquad(\delta\ge0).
-\end{equation}
-By \eqref{eq:normalise},
-\begin{equation}\label{eq:normalise2}
-  x\ne0\text{ solves \eqref{eq:Ek} with shift }H\iff \Phi(a;\eps,s)=0,\qquad
-  a=\frac x{\|x\|},\quad \eps=\frac1{1+H},\quad s=\frac{1+H}{1+H+\|x\|^2},
-\end{equation}
-and the map $(x,H)\mapsto(a,\eps,s)$ is a homeomorphism of $(\CC^n\setminus\{0\})\times[0,\infty)$ onto
-$S^{2n-1}\times(0,1]\times(0,1)$; its inverse is $H=\eps^{-1}-1$, $x=\bigl((1-s)/(\eps s)\bigr)^{1/2}a$.
-Let $\mathcal Q=[0,1]^2$ be the closed parameter square. On its three remaining sides,
-\begin{align*}
-  \Phi_k(a;\eps,0)&=\tbinom mk\sum_ja_j^{\,k}|a_j|^{2(m-k)} &&\text{(the system $\Sinf$; side $s=0$)},\\
-  \Phi_k(a;0,s)&=\tbinom mk\sum_ja_j^{\,k}\bigl(s+(1-s)|a_j|^2\bigr)^{m-k}&&\text{(side $\eps=0$)},\\
-  \Phi_k(a;\eps,1)&=\tbinom mk\sum_ja_j^{\,k}&&\text{(power sums; side $s=1$)},
-\end{align*}
-and for $0<s<1$ the system on the side $\eps=0$ is $\Salpha$ with $\alpha=s/(1-s)$, up to the factors
-$(1-s)^{m-k}$. The sides $s=0$ and $s=1$ correspond to $\|x\|^2/(1+H)=\infty$ and $0$, and the side $\eps=0$ to
-$H=\infty$. For every $(\eps,s)\in\mathcal Q$ the system $\Phi(\cdot\,;\eps,s)=0$ is of the form considered in
-Lemma~\ref{lem:nondeg}: the radial profiles
-$g_k(t)=\sum_b\gamma_{k,b}\,\eps^b[s(1-s)]^b\,t^b\bigl(s+(1-s)t\bigr)^{m-2b-k}$ are polynomials in $t$ with nonnegative
-coefficients, and they are positive on $(0,\infty)$ because their term $b=0$ is.
+The parameters with $H\ge0$ fill the half-open rectangle $(0,1]\times(0,1)$. We consider its closure $\mathcal Q=[0,1]^2$.
 
-\begin{theorem}[Compactness]\label{thm:compact}
-For every $n\ge2$ there are constants $H_n<\infty$ and $0<c_n\le C_n<\infty$ with the following property.
-If $H\ge0$ and $x\in\CC^n\setminus\{0\}$ is a solution of \eqref{eq:Ek} which is not a regular $n$-gon, then
-\[
-  H\le H_n\qquad\text{and}\qquad c_n\sqrt{1+H}\le\|x\|\le C_n\sqrt{1+H}.
-\]
-In particular, for every $H>H_n$ the only configurations $x\ne0$ for which $\sum_j(H+|z-x_j|^2)^{n-1}$ is
-constant on the unit circle are the regular $n$-gons centred at the origin.
-\end{theorem}
-
-\begin{proof}
-Let $Z\subset S^{2n-1}\times\mathcal Q$ be the zero set of $\Phi$; it is closed, hence compact. Let $P\subset Z$ be the
-set of points $(a,\eps,s)$ for which $a$ is a regular $n$-gon (regular $n$-gons solve all the systems involved), and
-$\mathcal N=Z\setminus P$. The set $P$ is closed, because the regular $n$-gons form a closed subset of $S^{2n-1}$.
-
-\emph{$P$ is open in $Z$.} Let $(a^*,\eps^*,s^*)\in P$. We apply Lemma~\ref{lem:local} to the polynomial map
-$(x,(\eps,s))\mapsto\Phi(x;\eps,s)$ on $\CC^n\times\RR^2$, which vanishes at $x=0$ and at all regular $n$-gons for all
-real parameters; the hypothesis on the kernel at $(a^*,(\eps^*,s^*))$ is Lemma~\ref{lem:nondeg}. Hence all zeros of
-$\Phi$ near $(a^*,\eps^*,s^*)$ have $a\in\CC a^*$, and those on the unit sphere are regular $n$-gons.
-
-Consequently $\mathcal N$ is open and closed in $Z$, hence compact. \emph{$\mathcal N$ does not meet the three sides
-$\{s=0\}$, $\{\eps=0\}$, $\{s=1\}$ of $\mathcal Q$}: on $\{s=0\}$ the system is $\Sinf$ and
-Theorem~\ref{thm:A} applies; on $\{\eps=0,\ 0<s<1\}$ it is equivalent to $\Salpha$ with $\alpha=s/(1-s)$ and
-Theorem~\ref{thm:B} applies; on $\{s=1\}$ it says that the power sums $\sum_ja_j^{\,k}$, $1\le k\le n-1$, vanish, so by
-Newton's identities $\prod_j(z-a_j)=z^n-w$ for some $w\in\CC$, and $w\ne0$ because $a\ne0$; thus $a$ is a regular
-$n$-gon. Hence the image of $\mathcal N$ in $\mathcal Q$ is a compact subset of $(0,1]\times(0,1)$, and is contained in
-$[\eps_n,1]\times[s_n',s_n'']$ for some $\eps_n>0$ and $0<s_n'\le s_n''<1$. By
-\eqref{eq:normalise2} this is the assertion, with $H_n=\eps_n^{-1}-1$, $c_n=\bigl((1-s_n'')/s_n''\bigr)^{1/2}$ and
-$C_n=\bigl((1-s_n')/s_n'\bigr)^{1/2}$.
-\end{proof}
-
-\begin{remark}
-The proof is by compactness and gives no information on the size of the constants. An explicit value of $H_n$
-is obtained by a different argument in Theorem~\ref{thm:explicitH}. The three bounds use different sides of the
-square: the lower bound $\|x\|\ge c_n\sqrt{1+H}$ uses only the side $s=1$ (Newton's identities), the upper bound
-$\|x\|\le C_n\sqrt{1+H}$ only the side $s=0$ (Theorem~\ref{thm:A}), and the bound $H\le H_n$ the side $\eps=0$
-(Theorem~\ref{thm:B} and the two corners).
-\end{remark}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{An explicit convexity regime}\label{sec:explicit}
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-In this section $n\ge3$. We show that the convexity argument of Lemma~\ref{lem:Vinf} persists for the true pair
-kernel $V_0$ as soon as both points are at logarithmic distance at least $\frac12\log(\frac34n^3)$ from the unit
-circle, and we deduce the shifted conjecture for all $H\ge\frac3{16}n^3$.
-
-For $0\le k\le m$ let $p_k(t)=\sum_{b=0}^{m-k}\binom mb\binom m{b+k}t^b$, so that $h_k(y)=e^{-(m-k)y}p_k(e^{2y})$ by
-\eqref{eq:hk}.
-
-\begin{lemma}\label{lem:zeros}
-Let $0\le k\le m$. The polynomial $p_k$ has $m-k$ distinct zeros $-a_{k,1},\dots,-a_{k,m-k}$, all real and negative, and
-$\sum_ia_{k,i}=s_1(k):=\dfrac{m(m-k)}{k+1}$. Consequently, for all $y\in\RR$,
-\begin{equation}\label{eq:beta}
-  \beta_k(y):=(m-k)-\frac{h_k'(y)}{h_k(y)}=\sum_{i=1}^{m-k}\frac{2a_{k,i}}{a_{k,i}+e^{2y}},\qquad
-  \frac{2s_1(k)}{e^{2y}}-\frac{2s_1(k)^2}{e^{4y}}\ \le\ \beta_k(y)\ \le\ \frac{2s_1(k)}{e^{2y}} .
-\end{equation}
-Moreover $h_k'\ge0$ on $[0,\infty)$.
-\end{lemma}
-
-\begin{proof}
-By the explicit formula for Jacobi polynomials \cite[(4.3.2)]{Szego} with $\alpha=\beta=k$ and degree $N=m-k$,
-\[
-  P^{(k,k)}_{N}(x)=\sum_{\nu=0}^{N}\binom{m}{N-\nu}\binom{m}{\nu}\Bigl(\frac{x-1}2\Bigr)^{\nu}\Bigl(\frac{x+1}2\Bigr)^{N-\nu}
-  =\Bigl(\frac{x+1}2\Bigr)^{N}p_k\Bigl(\frac{x-1}{x+1}\Bigr),
-\]
-because $\binom m{N-\nu}=\binom m{\nu+k}$. The polynomial $P_N^{(k,k)}$ has $N$ distinct zeros in $(-1,1)$
-\cite[Theorem 3.3.1]{Szego}, and $x\mapsto(x-1)/(x+1)$ maps $(-1,1)$ bijectively onto $(-\infty,0)$. Since $p_k$ has
-degree $N$ with leading coefficient $\binom mk$, these are all its zeros, and
-$p_k(t)=\binom mk\prod_i(t+a_{k,i})$. (For $k=m$ there are no zeros, the product is empty and $s_1(m)=0$.) For $k<m$ the sum of the $a_{k,i}$ is the
-quotient of the coefficients of $t^{N-1}$ and $t^{N}$, namely $\binom m{k+1}\binom m{m-1}/\binom mk=m(m-k)/(k+1)$. Now
-$h_k(y)=\binom mk\prod_i(e^y+a_{k,i}e^{-y})$, and logarithmic differentiation gives the identity in \eqref{eq:beta}.
-The two bounds follow from $\frac{2a}{x}-\frac{2a^2}{x^2}\le\frac{2a}{a+x}\le\frac{2a}x$ for $a,x>0$ and
-$\sum_ia_{k,i}^2\le s_1(k)^2$. Finally, the coefficients of $p_k$ are symmetric under $b\mapsto m-k-b$, so
-$h_k(y)=\sum_b\binom mb\binom m{b+k}\cosh((m-k-2b)y)$, whence $h_k'\ge0$ on $[0,\infty)$.
-\end{proof}
-
-\begin{theorem}[Convexity regime]\label{thm:convex}
-Let $n\ge3$ and put
-\begin{equation}\label{eq:Xn}
-  X_n:=\tfrac14\,(n-1)(3n^2-13n+16)\quad(n\ge4),\qquad X_3:=1 ;
-\end{equation}
-thus $X_n<\frac34n^3$. Let $y_1>y_2\ge0$ with $e^{2y_2}\ge X_n$, and put $D=y_1-y_2$,
-$L_k=\log\bigl(h_k(y_1)/h_k(y_2)\bigr)$, and
-\[
-  d_0=\cosh(mD),\qquad d_k=c_k\cosh L_k\ \ (1\le k\le m),\qquad d_k=0\ \ (k\ge n).
-\]
-Then $\Delta_j:=d_{j-1}-2d_j+d_{j+1}\ge0$ for all $j\ge1$ and $\Delta_1>0$. Consequently
-$V_0(e^{y_1},e^{y_2},\theta)\ge \Delta_1>0$ for all $\theta$.
-\end{theorem}
-
-\begin{proof}
-Let $X=e^{2y_2}$, $U=1-e^{-2D}$ and $\delta_k=\int_{y_2}^{y_1}\beta_k(y)\,dy$, so that $L_k=(m-k)D-\delta_k$ and
-$\delta_m=0$. By Lemma~\ref{lem:zeros} we have $L_k\ge0$, and integrating the upper bound in \eqref{eq:beta} gives
-\begin{equation}\label{eq:deltabounds}
-  0\le\delta_k\le s_1(k)\,\frac UX,\qquad\text{hence}\qquad 0\le L_k\le(m-k)D .
-\end{equation}
-We compare $(d_k)$ with the sequence $d_k^0=c_k\cosh((m-k)D)$, $0\le k\le n$, of the limit at infinity
-(Lemma~\ref{lem:Vinf} with $\tau=D$), and put $e_k=d_k^0-d_k$. Then $e_0=e_m=e_n=0$, and for $1\le k\le m-1$
-\begin{equation}\label{eq:defect}
-  0\ \le\ e_k=c_k\int_{L_k}^{(m-k)D}\sinh t\,dt\ \le\ c_k\,\delta_k\,\sinh((m-k)D)\ \le\ c_k\,s_1(k)\,\frac UX\,\sinh((m-k)D).
-\end{equation}
-
-\emph{Step 1: the second differences of $(d^0_k)$.} Let $1\le j\le m-1$ and $q=n-j$, so that $2\le q\le n-1$,
-$n\,d^0_{j-1}=(q+1)\cosh(qD)$, $n\,d^0_j=q\cosh((q-1)D)$ and $n\,d^0_{j+1}=(q-1)\cosh((q-2)D)$. By the addition theorems,
-\begin{equation}\label{eq:ideal}
-  n\Delta^0_j:=n\bigl(d^0_{j-1}-2d^0_j+d^0_{j+1}\bigr)=2q(\cosh D-1)\cosh((q-1)D)+2\sinh D\,\sinh((q-1)D)\ >\ 0 .
-\end{equation}
-
-\emph{Step 2: $U\sinh(qD)\le n\Delta_j^0$.} Since $U=2e^{-D}\sinh D$, $2e^{-D}\cosh D=1+e^{-2D}$ and
-$2e^{-D}\sinh^2D=(1+e^{-D})^2(\cosh D-1)$, the addition theorem for $\sinh(qD)$ gives
-\[
-  U\sinh(qD)=(1+e^{-2D})\sinh D\,\sinh((q-1)D)+(1+e^{-D})^2(\cosh D-1)\cosh((q-1)D),
-\]
-and the claim follows from \eqref{eq:ideal}, because $1+e^{-2D}\le2$ and $(1+e^{-D})^2\le4\le2q$.
-
-\emph{Step 3: the second differences of $(d_k)$.} For $1\le j\le m-1$ we have
-$\Delta_j=\Delta_j^0-e_{j-1}+2e_j-e_{j+1}\ge\Delta_j^0-e_{j-1}-e_{j+1}$. We insert \eqref{eq:defect} and Step 2, using
-$c_{j-1}=(q+1)/n$, $s_1(j-1)=mq/j$, $c_{j+1}=(q-1)/n$, $s_1(j+1)=m(q-2)/(j+2)$ and $\sinh((q-2)D)\le\sinh(qD)$:
-\[
-  e_{j-1}\le\frac{m\,q(q+1)}{jX}\,\Delta_j^0\quad(j\ge2),\qquad e_0=0,\qquad
-  e_{j+1}\le\frac{m\,(q-1)(q-2)}{(j+2)X}\,\Delta_j^0 .
-\]
-Hence
-\begin{equation}\label{eq:Rj}
-  \Delta_j\ \ge\ \Delta_j^0\Bigl(1-\frac mX\,R_j\Bigr),\qquad
-  R_1=\frac{(n-2)(n-3)}3,\quad R_j=\frac{(n-j+1)(n-j)}j+\frac{(n-j-1)(n-j-2)}{j+2}\ \ (2\le j\le m-1).
-\end{equation}
-For $2\le j\le m-1$ the number $R_j$ decreases in $j$, so that $R_j\le R_2=\frac14(3n^2-13n+16)$; moreover
-$R_1<R_2$ when $n\ge4$, since $12(R_2-R_1)=5n^2-19n+24>0$. Thus, if $n\ge4$ and $X\ge X_n=mR_2$, then
-$\Delta_j\ge0$ for $2\le j\le m-1$ and $\Delta_1\ge\Delta_1^0(1-R_1/R_2)>0$. If $n=3$, the only index is $j=1$ and $R_1=0$, so
-that $\Delta_1\ge\Delta_1^0>0$ without any condition on $X$. Finally
-$\Delta_m=d_{m-1}-2d_m=\frac2n(\cosh L_{m-1}-1)\ge0$, $\Delta_n=d_m=\frac1n$ and $\Delta_j=0$ for $j>n$.
-Lemma~\ref{lem:convex} gives the last assertion, because
-$V_0(e^{y_1},e^{y_2},\theta)=d_0+2\sum_{k\ge1}d_k\cos k\theta$ by \eqref{eq:VH}.
-\end{proof}
-
-\begin{corollary}\label{cor:pairsfar}
-Let $n\ge3$ and $r\ne s$ in $(0,\infty)$ with $\min(|\log r|,|\log s|)\ge\frac12\log X_n$. Then
-$V_0(r,s,\theta)>0$ for all $\theta$.
-\end{corollary}
-
-\begin{proof}
-By \eqref{eq:VH} with $Y_0=|\log\cdot|$,
-$V_0(r,s,\theta)-V_0(e^{|\log r|},e^{|\log s|},\theta)=\cosh(m\log\frac rs)-\cosh\bigl(m(|\log r|-|\log s|)\bigr)\ge0$.
-If $|\log r|\ne|\log s|$, Theorem~\ref{thm:convex} applies (after exchanging $r$ and $s$ if necessary, which does not
-change $V_0$). Otherwise $s=1/r\ne1$, all $L_k$ vanish, and
-$V_0(r,s,\theta)=\cosh(2m\log r)-1+F_n(\theta)>0$.
-\end{proof}
-
-\begin{theorem}[Explicit large shift]\label{thm:explicitH}
-Let $n\ge3$ and let $H\ge0$ satisfy $\bigl(\sqrt{H+1}+\sqrt H\bigr)^2\ge X_n$; this holds if $H\ge X_n/4$, in
-particular if $H\ge\frac3{16}n^3$ (and for every $H\ge0$ if $n=3$). If $x\in\CC^n\setminus\{0\}$ and
-$\sum_j(H+|z-x_j|^2)^{n-1}$ is constant on the unit circle, then $x$ is a regular $n$-gon centred at the origin.
-\end{theorem}
-
-\begin{proof}
-For every $r>0$ we have $\cosh Y_H(r)\ge\sqrt{H+1}$, hence $e^{Y_H(r)}\ge\sqrt{H+1}+\sqrt H$ and
-$e^{2Y_H(r)}\ge X_n$ (note $(\sqrt{H+1}+\sqrt H)^2\ge4H$). Let $r\ne s$. If $Y_H(r)\ne Y_H(s)$, the first term on the
-right of \eqref{eq:transfer} is positive by Theorem~\ref{thm:convex} (and the symmetry of $V_0$ in its two radial
-arguments) and the bracket is nonnegative. If
-$Y_H(r)=Y_H(s)$, the first term equals $F_n(\theta)\ge0$ and the bracket is positive. So \eqref{eq:pairpos} holds
-for $\phi=f$ and Proposition~\ref{prop:criterion} applies.
-\end{proof}
-
-\begin{corollary}[Localisation of counterexamples]\label{cor:annulus}
-Let $n\ge3$, $H\ge0$, and let $x\ne0$ be a solution of \eqref{eq:Ek} which is not a regular $n$-gon. Then
-$e^{2Y_H(|x_j|)}<X_n$ for at least one $j$ with $x_j\ne0$. For $H=0$ this says that at least one point lies in the
-annulus $X_n^{-1/2}<|x_j|<X_n^{1/2}$, which is contained in the annulus
-$(\frac34n^3)^{-1/2}<|x_j|<(\frac34n^3)^{1/2}$.
-\end{corollary}
-
-\begin{proof}
-The proof of Proposition~\ref{prop:criterion} uses \eqref{eq:pairpos} only for pairs of radii of nonzero points
-of $x$. If $e^{2Y_H(|x_j|)}\ge X_n$ for all nonzero points, these pair terms are positive for distinct radii, as
-in the proof of Theorem~\ref{thm:explicitH}.
-\end{proof}
-
-For small $n$ the convexity argument can be pushed to its limit by an exact computation.
-
-\begin{proposition}[Small $n$; computer-assisted]\label{prop:small}
-\begin{enumerate}[label=\textup{(\alph*)}]
-\item For $3\le n\le7$ the conclusion of Theorem~\ref{thm:convex} holds for all $y_1>y_2\ge0$. Hence $\PC(n)$ holds
-for $3\le n\le7$, and for these $n$ and every $H\ge0$ every solution $x\ne0$ of \eqref{eq:Ek} is a regular $n$-gon.
-\item For $8\le n\le20$ the conclusion of Theorem~\ref{thm:convex} holds for all $y_1>y_2$ with
-$e^{2y_2}\ge\lceil n^3/16\rceil$.
-\end{enumerate}
+\begin{proposition}\label{prop:square}
+For every $(\alpha,\beta)\in\mathcal Q$ the zeros of $\Phi(\cdot\,;\alpha,\beta)$ on $S$ are exactly the regular $n$-gons in $S$.
 \end{proposition}
 
 \begin{proof}
-Put $X=e^{2y_2}$ and $w=e^D$. Then $e^{L_k}=w^{-(m-k)}p_k(Xw^2)/p_k(X)$ and $\cosh mD=(w^{2m}+1)/(2w^m)$, so that each
-$\Delta_j$, $1\le j\le m$, is a rational function $N_j(X,w)/M_j(X,w)$ with integer coefficients, whose denominator
-$M_j=2n\,w^{m-j+1}\prod_kp_k(X)p_k(Xw^2)$ (the product over $k\in\{j-1,j,j+1\}$ with $1\le k\le m$) is positive for
-$X,w>0$. Let $X_0=1$ in case (a) and $X_0=\lceil n^3/16\rceil$ in case (b). For the values of $n$ in question, every
-coefficient of the polynomial $N_j(X_0+a,1+b)\in\ZZ[a,b]$ is nonnegative, for every $j$, and $N_1(X_0+a,1+b)$ contains
-a pure power of $b$ with a positive coefficient. This is a finite computation in exact integer arithmetic; it is
-carried out by the script \texttt{certify\_convexity.py} which accompanies this paper. Hence $\Delta_j\ge0$ and
-$\Delta_1>0$ for all $X\ge X_0$ and all $w>1$, while $\Delta_n=\frac1n$ and $\Delta_j=0$ for $j>n$ as before. The remaining
-assertions of (a) follow from Lemma~\ref{lem:convex} and Theorem~\ref{thm:transfer}.
-\end{proof}
+For all $(\alpha,\beta)\in\mathcal Q$ the system has the form of Lemma~\ref{lem:nondeg}, hence regular $n$-gons are zeros. Let $a\in S$ be a zero. If $0<\alpha\le1$ and $0<\beta<1$, then $a$ is a regular $n$-gon by \eqref{eq:EPhi} and Theorem~\ref{thm:main}.
+If $\beta=1$, then $\Phi_k=\binom mk\sum_ja_j^{\,k}$; so the power sums of orders $1,\dots,n-1$ of the $a_j$ vanish, and by Newton's identities $\prod_j(z-a_j)=z^n-c$ with $c\ne0$ because $a\ne0$.
 
-\begin{remark}\label{rem:small}
-For $n=3$ and $n=4$ part (a) can be checked by hand. For $n=3$ we have $h_1=4\cosh y$ and $h_2=1$, so $0\le L_1\le D$ and,
-with $c=\cosh D$,
-$\Delta_1=\cosh2D-\frac43\cosh L_1+\frac13\ge\frac23(3c+1)(c-1)>0$, $\Delta_2=\frac23(\cosh L_1-1)\ge0$, $\Delta_3=\frac13$.
-For $n=4$ we have $h_1=3+12\cosh^2y$, $h_2=6\cosh y$ and $h_3=1$; with $\rho=\cosh y_1/\cosh y_2=e^{L_2}>1$ one finds
-$e^{L_1}\ge E:=(1+4\rho^2)/5$, hence
-$4\Delta_2=3\cosh L_1+1-4\cosh L_2\ge(\rho-1)^2(48\rho^3+16\rho^2+48\rho-20)/(50E\rho)\ge0$, and
-$\Delta_1\ge\cosh3D-\frac32\cosh2D+\frac12=(c-1)(4c^2+c-2)>0$, $\Delta_3=\frac12(\cosh L_2-1)\ge0$, $\Delta_4=\frac14$.
-The cases $n\le7$ of the conjecture are covered by the results announced in \cite{Shmalo,Khandhawit}; the point of
-Proposition~\ref{prop:small} is that for these $n$ the convexity lemma alone suffices. For $n=8$ it does not:
-$\Delta_2<0$ at $e^{2y_2}=1$, $e^D=\frac{1001}{1000}$.
-\end{remark}
-
-\begin{remark}[Sharpness of the exponent]\label{rem:sharpconvex}
-The exponent $3$ cannot be improved by the convexity method: \emph{if $0<C<\frac1{18}$ is fixed and $n$ is large,
-then for $e^{2y_2}=Cn^3$ and small $D>0$ the sequence $(d_k)$ of Theorem~\ref{thm:convex} is not convex.}
-Indeed, put $b_k=h_k'/h_k=(m-k)-\beta_k$ at $y=y_2$. Then $L_k=b_kD+O(D^2)$ as $D\to0$, hence
-$\Delta_2=\frac{D^2}2I_2+O(D^3)$ with $I_2=c_1b_1^2-2c_2b_2^2+c_3b_3^2$. By \eqref{eq:beta},
-$c_kb_k^2=c_k(m-k)^2-4c_k(m-k)s_1(k)/X+O(1/n)$ for $X=Cn^3$ and bounded $k$. The second difference at $k=2$ of
-$c_k(m-k)^2=(n-k)(n-1-k)^2/n$ is $(6n-16)/n$, and
-$4c_k(m-k)s_1(k)/X=\frac4C\,\frac{1+O(k/n)}{k+1}$ has second difference $\frac4C\bigl(\frac12-\frac23+\frac14\bigr)+O(1/n)=\frac1{3C}+O(1/n)$.
-So $I_2\to6-\frac1{3C}$ as $n\to\infty$, which is negative for $C<\frac1{18}$. Together with
-Theorem~\ref{thm:convex} this shows that the best constant $C$ in a condition $e^{2y_2}\ge Cn^3$ ensuring convexity for all
-large $n$ lies between $\frac1{18}$ and $\frac34$.
-
-Numerically (Section~\ref{sec:open}), for $8\le n\le1200$ the sequence $(d_k)$ fails to be convex for some pairs
-with small $D$ exactly when $e^{2y_2}$ is below a threshold $C_n^*n^3$, where $C_n^*$ increases from about $0.011$
-$(n=8)$ to about $0.055$ $(n=1200)$, in agreement with the limit $\frac1{18}$; in all cases examined the failing index is $j=2$. For
-$3\le n\le7$ there is no non-convex pair at all (Proposition~\ref{prop:small}). For $n\ge8$ and $e^{2y_2}$ below the
-threshold, $V_0$ appears to remain positive, but for a different reason.
-\end{remark}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Degree count and the structure of the exceptional set}\label{sec:degree}
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-\subsection{An index theorem}
-Let $S=S^{2n-1}\subset\CC^n$ and let $S^1$ act on $S$ by scalar multiplication, with quotient $\CC P^{n-1}$. For
-$k\in\ZZ$ let $\mathcal O(k)=(S\times\CC)/\bigl((a,v)\sim(\lambda a,\lambda^kv),\ |\lambda|=1\bigr)$, a complex line bundle over
-$\CC P^{n-1}$ (the $k$-th power of the hyperplane bundle); its sections are the functions $\sigma\colon S\to\CC$ with
-$\sigma(e^{i\vartheta}a)=e^{ik\vartheta}\sigma(a)$. Let $\mathcal L=\mathcal O(1)\oplus\dots\oplus\mathcal O(m)$, a complex vector
-bundle of rank $m=\dim_\CC\CC P^{n-1}$. Base and fibres carry their complex orientations.
-
-For $\mu=(\eps,s)\in\mathcal Q=[0,1]^2$ the map $a\mapsto\Phi(a;\eps,s)$ of \eqref{eq:Phifamily}, restricted to $S$,
-satisfies $\Phi_k(e^{i\vartheta}a;\eps,s)=e^{ik\vartheta}\Phi_k(a;\eps,s)$ and therefore defines a section $\sigma_\mu$ of
-$\mathcal L$, which depends polynomially on $\mu$. By \eqref{eq:normalise2}, for $\mu\in(0,1]\times(0,1)$ the zeros of
-$\sigma_\mu$ correspond, under $x=\|x\|a$, to the $S^1$-orbits of (labelled) solutions of \eqref{eq:Ek} with shift
-$H=\eps^{-1}-1$ and norm $\|x\|=\bigl((1-s)/(\eps s)\bigr)^{1/2}$.
-The regular $n$-gons in $S$, with all possible labellings, form $(n-1)!$ orbits of $S^1$; we call the
-corresponding points of $\CC P^{n-1}$ the \emph{polygon classes}. Let $Z$ and $\mathcal N$ be the compact subsets of
-$S\times\mathcal Q$ of the proof of Theorem~\ref{thm:compact}: $Z$ is the zero set of $\Phi$, and $\mathcal N$ consists of the
-zeros $(a,\mu)$ for which $a$ is not a regular $n$-gon. For $\mathcal C\subset Z$ and $\mu\in\mathcal Q$ we write
-$\mathcal C_\mu=\{[a]\in\CC P^{n-1}:(a,\mu)\in\mathcal C\}$; thus $\mathcal N_\mu$ is the set of zeros of $\sigma_\mu$ that are
-not polygon classes.
-
-We recall the local index. Let $\sigma$ be a smooth section of an oriented real vector bundle $E$ of rank $2m$
-over a closed oriented $2m$-manifold $M$. At a zero $p$ the \emph{intrinsic derivative}
-$D\sigma(p)\colon T_pM\to E_p$ is well defined (it is the derivative of $\sigma$ in any local trivialisation); the zero
-is \emph{nondegenerate} if $D\sigma(p)$ is an isomorphism, and its index is then the sign of $\det D\sigma(p)$ with
-respect to the two orientations. More generally, let $K$ be a compact open subset of the zero set. Choose an open
-set $U\supset K$ whose closure meets the zero set only in $K$, a metric on $E$, and a smooth section $\sigma'$
-which is transverse to the zero section and satisfies $\sup_U|\sigma'-\sigma|<\min_{\partial U}|\sigma|$; then
-$\operatorname{ind}(\sigma,K)\in\ZZ$ is the number of zeros of $\sigma'$ in $U$, counted with signs, and it does not
-depend on the choices. The index is additive over disjoint unions, it is invariant under homotopies of sections
-which have no zeros on $\partial U$, and the index of the whole zero set is the Euler number of $E$ (the
-Poincar\'e--Hopf theorem for sections; see e.g.\ \cite[\S11]{BottTu}).
-
-\begin{theorem}[Index count]\label{thm:index}
-Let $n\ge2$.
-\begin{enumerate}[label=\textup{(\roman*)}]
-\item The Euler number of $\mathcal L$ is $(n-1)!$.
-\item For every $\mu\in \mathcal Q$, each polygon class is a nondegenerate zero of $\sigma_\mu$ of index $+1$.
-\item For every $\mu\in \mathcal Q$, the set $\mathcal N_\mu$ is compact and open in the zero set of $\sigma_\mu$, and
-$\operatorname{ind}(\sigma_\mu,\mathcal N_\mu)=0$.
-\item More generally, if $\mathcal C$ is an open and closed subset of $\mathcal N$ (for instance a connected component
-of $\mathcal N$), then $\operatorname{ind}(\sigma_\mu,\mathcal C_\mu)=0$ for every $\mu\in\mathcal Q$.
-\end{enumerate}
-In particular, for every $H\ge0$ and every $\rho>0$, the non-polygonal solutions of \eqref{eq:Ek} of norm
-$\rho$, counted modulo rotation, have total index zero: if they are all nondegenerate as zeros of $\sigma_\mu$,
-they are finite in number, and there are as many of index $+1$ as of index $-1$. By \textup{(iv)} the same holds
-within each connected family of non-polygonal solutions.
-\end{theorem}
-
-\begin{proof}
-Let $a^*\in S$ be a regular $n$-gon. By Lemma~\ref{lem:nondeg}, for every $\mu\in \mathcal Q$ the kernel of the
-differential at $a^*$ of $\Phi(\cdot\,;\mu)$ is $\CC a^*$, which is spanned by the direction $ia^*$ of the
-$S^1$-orbit and the normal direction $a^*$ of the sphere. Hence the intrinsic derivative of $\sigma_\mu$ at the
-class of $a^*$, which is the restriction of that differential to the complex orthogonal complement
-$(\CC a^*)^\perp\cong T_{[a^*]}\CC P^{n-1}$ (the differential of the Hopf projection and the identification
-$[a^*,v]\mapsto v$ of the fibre of $\mathcal L$ with $\CC^m$ are complex linear, so the complex orientations
-correspond), is injective, and thus an isomorphism of real vector spaces of dimension
-$2m$: polygon classes are nondegenerate zeros, with index $\pm1$. The determinant of this intrinsic derivative
-depends continuously on $\mu$ and does not vanish on the connected set $\mathcal Q$, so the index of a polygon
-class does not depend on $\mu$.
-
-For $s=1$ we have $\sigma_\mu=(\binom mk\,\nu_k)_{k}$ with $\nu_k(a)=\sum_ja_j^{\,k}$. Its intrinsic derivative
-at a zero is complex linear, so its determinant is positive and the index is $+1$; this proves (ii). By Newton's
-identities (as in the proof of Theorem~\ref{thm:compact}) the zeros of this section are exactly the $(n-1)!$
-polygon classes, so the Euler number is $(n-1)!$, which is (i); this agrees with
-$c_m(\mathcal L)=\prod_{k=1}^mc_1(\mathcal O(k))=m!\,h^m$, where $h$ is the hyperplane class. For (iii), $\mathcal N_\mu$ is
-closed and open in the zero set of $\sigma_\mu$ because polygon classes are isolated zeros, and
-$\operatorname{ind}(\sigma_\mu,\mathcal N_\mu)=(n-1)!-(n-1)!\cdot1=0$ by additivity.
-
-(iv) The set $\mathcal N$ is semialgebraic (it is defined by $\Phi=0$, $\|a\|=1$, $\mu\in\mathcal Q$ and
-$\sum_{k=1}^{n-1}|\nu_k(a)|^2>0$), so it has finitely many connected components, and each of them is open and closed
-in $\mathcal N$. Let $\mathcal C$ be open and closed in $\mathcal N$. Since $\mathcal N$ is open and closed in $Z$ (proof of
-Theorem~\ref{thm:compact}), the sets $\mathcal C$ and $\mathcal C'=Z\setminus\mathcal C$ are compact and disjoint; they
-are invariant under $S^1$, because $S^1$-orbits are connected. Fix $\mu_0\in\mathcal Q$ and choose an open set
-$U\subset\CC P^{n-1}$ which contains $\mathcal C_{\mu_0}$ and whose closure $\overline U$ does not meet $\mathcal C'_{\mu_0}$. By
-compactness of $\mathcal C$ and $\mathcal C'$ there is a convex neighbourhood $B$ of $\mu_0$ in $\mathcal Q$ such that
-$\mathcal C_\mu\subset U$ and $\overline U\cap\mathcal C'_\mu=\emptyset$ for all $\mu\in B$. Thus for $\mu\in B$ the zeros
-of $\sigma_\mu$ in $\overline U$ are exactly the points of $\mathcal C_\mu$, none of them lies on $\partial U$, and by
-homotopy invariance $\operatorname{ind}(\sigma_\mu,\mathcal C_\mu)=\operatorname{ind}(\sigma_{\mu_0},\mathcal C_{\mu_0})$. So
-$\mu\mapsto\operatorname{ind}(\sigma_\mu,\mathcal C_\mu)$ is locally constant on the connected set $\mathcal Q$, and it
-vanishes on the side $s=1$, where $\mathcal C_\mu=\emptyset$.
-\end{proof}
-
-The next lemma relates nondegeneracy of a zero of $\sigma_\mu$ to the differential of the original system.
-
-\begin{lemma}\label{lem:rank}
-Let $x\ne0$ be a solution of \eqref{eq:Ek} with shift $H\ge0$, and let $a=x/\|x\|$ and $\mu=(\eps,s)$ be as in
-\eqref{eq:normalise2}. Then $ix\in\ker d_xE(x;H)$, and
+In the remaining cases $\beta=0$, or $\alpha=0$ and $0<\beta<1$, only the terms $l=0$ of \eqref{eq:Phi} remain and $\Phi_k=\binom mk\sum_ja_j^{\,k}(\beta+(1-\beta)|a_j|^2)^{m-k}$ with $0\le\beta<1$. We apply
+Proposition~\ref{prop:criterion} with $f_k(r)=r^k(\beta+(1-\beta)r^2)^{m-k}$ and $w(r)=r^m$. Here $f_k(r)/w(r)=e^{(m-k)\eta(r)}$ with $\eta(r)=\log\bigl(\beta r^{-1}+(1-\beta)r\bigr)$, so that
 \[
-  \operatorname{rank}_\RR\,d\bigl(E(\cdot\,;H),\|\cdot\|^2\bigr)(x)=2n-1-\dim_\RR\ker D\sigma_\mu([a]).
+  V(r,s,\theta)=\cosh\bigl(m\log\tfrac rs\bigr)+2\sum_{k=1}^mc_k\cosh\bigl((m-k)\tau\bigr)\cos k\theta,\qquad\tau=|\eta(r)-\eta(s)| .
 \]
-In particular, $[a]$ is a nondegenerate zero of $\sigma_\mu$ if and only if the map
-$x\mapsto(E(x;H),\|x\|^2)\in\CC^m\times\RR$ has real rank $2n-1$ at $x$, and in this case $d_xE(x;H)$ is onto $\CC^m$.
+We have $|r\eta'(r)|=\bigl|\frac{(1-\beta)r-\beta/r}{(1-\beta)r+\beta/r}\bigr|\le1$, hence $\tau\le|\log\frac rs|$. Let $r\ne s$. If $\tau=0$, then $V=\cosh(m\log\frac rs)-1+F_n(\theta)>0$. If $\tau>0$, let $L(\nu)=(m-\sqrt\nu)\tau$ and $\varphi=\cosh L-1$
+on $[0,m^2]$. Then $L\geq0$ and $(-1)^jL^{(j)}>0$ on $(0,m^2)$ for $j\ge0$; as in the proof of Theorem~\ref{thm:kernel}, $\varphi$ satisfies \eqref{eq:cm}, and with strict inequalities. So
+\[
+  V(r,s,\theta)=\bigl[\cosh\bigl(m\log\tfrac rs\bigr)-\cosh(m\tau)\bigr]+F_n(\theta)+\sum_{|k|\le m}c_{|k|}\varphi(k^2)e^{ik\theta}>0
+\]
+by the last statement of Theorem~\ref{thm:cosine}. Hence $a$ is a regular $n$-gon.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:topology}}
+For every $\alpha\ge0$ and $\beta\in[0,1]$ the system \eqref{eq:Phi} has the form of Lemma~\ref{lem:nondeg}: the functions $g_k(\tau)=\sum_l\gamma_{k,l}\alpha^l[\beta(1-\beta)]^l\tau^l(\beta+(1-\beta)\tau)^{m-2l-k}$ are polynomials with nonnegative coefficients,
+and they are positive for $\tau>0$ because of the term $l=0$. Therefore
+\begin{equation}\label{eq:kernel}
+  \ker d_a\Phi(a^*;\alpha,\beta)=\CC a^*\qquad\text{for every regular $n$-gon }a^*\in S,\ \alpha\ge0,\ \beta\in[0,1].
+\end{equation}
+
+\begin{lemma}\label{lem:local}
+Let $a^*\in S$ be a regular $n$-gon, $\alpha^*\ge0$ and $\beta^*\in[0,1]$. There are $c>0$ and a neighbourhood of $(a^*,\alpha^*,\beta^*)$ in $S\times[0,\infty)\times[0,1]$ in which $|\Phi(a;\alpha,\beta)|\ge c\,\dist(a,\mathcal R_n\cap S)$.
 \end{lemma}
 
 \begin{proof}
-Since $E_k(e^{i\vartheta}x;H)=e^{ik\vartheta}E_k(x;H)=0$ for all $\vartheta$, we have $d_xE(x;H)[ix]=0$. Let $\rho=\|x\|$
-and $\delta=(1+H)/\rho^2$. By \eqref{eq:Epoly}, homogeneity and \eqref{eq:PhiF},
-$E_k(\rho a';H)=\rho^{2m-k}(1+\delta)^{m-k}\Phi_k(a';\eps,s)$ for all $a'\in S$. Hence on the tangent space
-$(\RR x)^\perp$ of the sphere of radius $\rho$ the differential $d_xE(x;H)$ coincides with the differential of
-$\Phi(\cdot\,;\eps,s)$ at $a$, up to the positive factors $\rho^{2m-k-1}(1+\delta)^{m-k}$ on the components. The kernel of
-$d(E,\|\cdot\|^2)(x)$ is the kernel of the restriction of $d_xE(x;H)$ to $(\RR x)^\perp=\RR\,ix\oplus(\CC x)^\perp$, and
-$D\sigma_\mu([a])$ is the restriction of the differential of $\Phi(\cdot\,;\eps,s)$ to $(\CC a)^\perp=(\CC x)^\perp$. So that kernel is
-$\RR\,ix\oplus\ker D\sigma_\mu([a])$, which gives the rank formula. The last statement follows because the rank of
-$(E,\|\cdot\|^2)$ exceeds the rank of $E$ by at most one, and the latter is at most $2m=2n-2$.
+Let $\Pi\subset\CC^n$ be the orthogonal complement of $\CC a^*$. Near $a^*$ we write $a=\zeta a^*+v$ with $\zeta\in\CC$ near $1$ and $v\in\Pi$ near $0$. The function $\Phi$ vanishes for $v=0$, and its differential in $v$ at $(\zeta,v)=(1,0)$ and $(\alpha^*,\beta^*)$ is injective on
+$\Pi$ by \eqref{eq:kernel}. By continuity of the differential and the mean value formula $\Phi(\zeta a^*+v;\alpha,\beta)=\int_0^1d_v\Phi(\zeta a^*+\sigma v;\alpha,\beta)[v]\,d\sigma$ we get $|\Phi|\ge2c\|v\|$ near $(a^*,\alpha^*,\beta^*)$, with some $c>0$.
+If $\|a\|=1$, then $\bigl||\zeta|-1\bigr|=\bigl|\|\zeta a^*\|-\|a\|\bigr|\le\|v\|$, so the distance of $a$ to the regular $n$-gon $\frac\zeta{|\zeta|}a^*\in S$ is at most $2\|v\|$.
 \end{proof}
+
+\begin{proof}[Proof of \textup{(ii)}]
+We claim that there is $C_n$ with $\dist(a,\mathcal R_n\cap S)\le C_n|\Phi(a;\alpha,\beta)|$ for all $a\in S$ and $(\alpha,\beta)\in\mathcal Q$. Otherwise there are $a_l\in S$ and $(\alpha_l,\beta_l)\in\mathcal Q$, which we may assume to converge to $a$ and $(\alpha,\beta)$, such that
+$\dist(a_l,\mathcal R_n\cap S)>l\,|\Phi(a_l;\alpha_l,\beta_l)|$. Then $\Phi(a;\alpha,\beta)=0$, so $a$ is a regular $n$-gon by Proposition~\ref{prop:square}, and Lemma~\ref{lem:local} gives a contradiction. Now multiply by $\|x\|$ and use \eqref{eq:EPhi}.
+\end{proof}
+
+\begin{proof}[Proof of \textup{(iii)}]
+Let $\mathcal N$ be the set of $(a,\alpha,\beta)\in S\times[0,2]\times[0,1]$ such that $\Phi(a;\alpha,\beta)=0$ and $a$ is not a regular $n$-gon. By Lemma~\ref{lem:local} zeros near a regular $n$-gon are regular $n$-gons, so $\mathcal N$ is closed, hence compact. By Proposition~\ref{prop:square}
+it contains no point with $\alpha\le1$. Hence there is $\epsilon>0$ such that $\alpha\ge1+\epsilon$ on $\mathcal N$. By \eqref{eq:chart} and \eqref{eq:EPhi} the first statement of Theorem~\ref{thm:main} holds whenever $\frac1{1+H}<1+\epsilon$ and $\frac1{1+H}\le2$, that is, for $H>-\eta_n$ with a suitable $\eta_n>0$.
+\end{proof}
+
+\begin{proof}[Proof of \textup{(i)}]
+Let $S^1$ act on $S$ by scalar multiplication, with quotient $\CC P^{n-1}$, and let $\mathcal O(k)$ be the line bundle over $\CC P^{n-1}$ whose sections are the functions $\sigma\colon S\to\CC$ with $\sigma(e^{i\vartheta}a)=e^{ik\vartheta}\sigma(a)$. Since
+$\Phi_k(e^{i\vartheta}a;\alpha,\beta)=e^{ik\vartheta}\Phi_k(a;\alpha,\beta)$, for every $(\alpha,\beta)\in\mathcal Q$ the restriction of $\Phi(\cdot\,;\alpha,\beta)$ to $S$ is a section $\sigma_{\alpha,\beta}$ of $\mathcal L=\mathcal O(1)\oplus\dots\oplus\mathcal O(m)$, a complex vector bundle of rank
+$m=\dim_\CC\CC P^{n-1}$. By \eqref{eq:chart} and \eqref{eq:EPhi} its zeros correspond for $0<\alpha\le1$, $0<\beta<1$ to the solutions $x$ with shift $H=\alpha^{-1}-1$ and norm $\rho$, $\rho^2=(1+H)(1-\beta)/\beta$, modulo rotation.
+
+By Proposition~\ref{prop:square} the zeros of $\sigma_{\alpha,\beta}$ are the classes of the labelled regular $n$-gons. There are $n!$ ways to label the vertices of a given regular $n$-gon, and rotations by multiples of $2\pi/n$ identify them in groups of $n$; so there are $(n-1)!$ classes. The intrinsic
+derivative of $\sigma_{\alpha,\beta}$ at the class of $a^*$ is the restriction of $d_a\Phi(a^*;\alpha,\beta)$ to $(\CC a^*)^\perp\cong T_{[a^*]}\CC P^{n-1}$, which is injective by \eqref{eq:kernel}, hence an isomorphism onto $\CC^m$. Its determinant as a real linear map between complex vector
+spaces is a continuous function of $(\alpha,\beta)\in\mathcal Q$ without zeros. For $\beta=1$ the derivative is complex linear, because $\Phi_k=\binom mk\sum_ja_j^{\,k}$; so the determinant is positive there, and hence on all of $\mathcal Q$. Thus every zero is nondegenerate with index $+1$, and the
+Euler number, which is the sum of the indices, is $(n-1)!$. This agrees with $c_m(\mathcal L)=\prod_{k=1}^mk\,\mathsf h=m!\,\mathsf h^m$, where $\mathsf h=c_1(\mathcal O(1))$.
+\end{proof}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Remarks}\label{sec:remarks}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \begin{remark}
-Thus the regular $n$-gons account for the whole topological degree of the problem: Conjecture~\ref{conj:NR}
-asserts that the equations have no solutions beyond those forced by topology. Conversely, degree theory alone
-cannot prove the conjecture, since it does not exclude the birth of pairs of non-polygonal solutions of opposite
-index. The symmetries of the problem preserve the index: a permutation of the points acts holomorphically on
-$\CC P^{n-1}$ and trivially on the fibres, and complex conjugation reverses the complex structure of the base and of
-each of the $m$ summands of $\mathcal L$, so that it changes both orientations by the same sign $(-1)^m$.
-Consequently, if for some shift and norm the set of non-polygonal solutions is nonempty and all of them are
-nondegenerate as zeros of $\sigma_\mu$ (equivalently, by Lemma~\ref{lem:rank}, $x\mapsto(E(x;H),\|x\|^2)$ has real rank
-$2n-1$ at each of them), then they do not form a single orbit of the group generated by rotations, permutations
-and conjugation.
+The weights $c_k=1-k/n$ in the pair kernel are forced: a nonnegative trigonometric polynomial of degree at most $n-1$ with mean value $1$ has value at most $n$ at $\theta=0$, with equality only for $F_n$. What is not forced is the weight $w$ in Proposition~\ref{prop:criterion}. The choice
+$w(r)=r^p$, which is also the one of~\cite{KN}, makes the zero mode of $V$ larger than $\cosh L_0$; this is the content of Lemma~\ref{lem:f0}.
 \end{remark}
 
-\subsection{What a counterexample must look like}
-Let
-\[
-  \mathcal X_n=\bigl\{(x,H)\in\CC^n\times[0,\infty):\ E(x;H)=0,\ x\ne0,\ x\text{ is not a regular $n$-gon}\bigr\}
-\]
-and let $\mathcal T_n\subset[0,\infty)$ be its projection to the $H$-axis; thus $\mathcal T_n$ is the set of shifts
-for which Conjecture~\ref{conj:NR} fails. We call a solution $x\ne0$ of \eqref{eq:Ek} with shift $H$ \emph{critical}
-if $\operatorname{rank}_\RR d_xE(x;H)<2n-2$, that is, if $d_xE(x;H)\colon\CC^n\to\CC^m$ is not onto. By
-Lemma~\ref{lem:rank} a critical solution gives a degenerate zero of $\sigma_\mu$; the converse does not hold (see
-\textup{(iv)} below). Regular $n$-gons are not critical, by Lemma~\ref{lem:nondeg}. On the other hand,
-\emph{every solution with a repeated point is critical}: if $x_1=x_2$, then $d_xE(x;H)[(v,-v,0,\dots,0)]=0$ for all
-$v\in\CC$, because each $E_k$ is a sum of functions of the single points, and these vectors together with $ix$ span a
-real subspace of dimension $3$ of the kernel.
+\begin{remark}
+The hypothesis $p\ge n-1$ is used in two places. It guarantees that $L\ge0$ on $[0,m^2]$, without which $\cosh L-1$ need not satisfy \eqref{eq:cm}, and that all $f_k$ with $k\le n-1$ are different from zero. For an integer $p<n-1$ there are many more solutions: the condition consists of only $2p<2n-2$ real equations.
+\end{remark}
 
-\begin{theorem}[Structure of the exceptional set]\label{thm:structure}
+\subsection{Negative shifts}\label{sec:negative}
+Let $n\ge3$. The first statement of Theorem~\ref{thm:main} makes sense for all real $H$. By Theorem~\ref{thm:topology}(iii) it is true for $H>-\eta_n$. By Theorem~\ref{thm:fourier} it is true for $-1<H<0$ and all $x$ such that the summands $H+|z-x_j|^2$ are
+nonnegative on $|z|=1$, that is, $\bigl||x_j|-1\bigr|\ge\sqrt{-H}$ for all $j$.
+
+\begin{proposition}\label{prop:negative}
 Let $n\ge3$.
 \begin{enumerate}[label=\textup{(\roman*)}]
-\item $\mathcal X_n$ is a compact semialgebraic set, at positive distance from $\{x=0\}$ and from the set of
-regular $n$-gons. It is invariant under rotations, permutations of the points and complex conjugation.
-\item $\mathcal T_n$ is a finite union of points and compact intervals, contained in $[0,H_n]$ and in $[0,X_n/4)\subset[0,\frac3{16}n^3)$, with $X_n$ as in \eqref{eq:Xn}; $\mathcal T_3=\emptyset$.
-\item Let $\mathcal C$ be a connected component of $\mathcal X_n$. Every point of $\mathcal C$ at which $H$ is maximal on
-$\mathcal C$ is critical, and so is every point of $\mathcal C$ at which $H$ is minimal on $\mathcal C$, provided that this
-minimum is positive. In particular, if $\mathcal T_n\ne\emptyset$ and $H^*=\max\mathcal T_n$, then every
-$(x,H^*)\in\mathcal X_n$ is critical.
-\item If $H\in\mathcal T_n$ and $x$ maximises (or minimises) $\|x\|$ among all $(x,H)\in\mathcal X_n$, then $x/\|x\|$
-represents a degenerate zero of $\sigma_\mu$; equivalently, the map $x\mapsto(E(x;H),\|x\|^2)\in\CC^m\times\RR$ has real
-rank less than $2n-1$ at $x$.
+\item If $H<-1$, then there are points $x_1,\dots,x_n$, not all zero, which are not the vertices of a regular $n$-gon, such that $\sum_j(H+|z-x_j|^2)^{n-1}$ is constant on $|z|=1$.
+\item If $n\le29$, then the first statement of Theorem~\ref{thm:main} holds for all $H\ge-1$.
 \end{enumerate}
-Consequently, Conjecture~\ref{conj:NR} holds for this $n$ and all $H\ge0$ if and only if there is no critical
-non-polygonal solution $x\ne0$, for any $H\ge0$.
-\end{theorem}
+\end{proposition}
+
+Part (ii) is the only statement of this paper whose proof uses a computer, and only for $5\le n\le29$.
 
 \begin{proof}
-(i) Under the homeomorphism \eqref{eq:normalise2}, $\mathcal X_n$ corresponds to the set $\mathcal N$ of the proof of
-Theorem~\ref{thm:compact}, which is compact and contained in $S^{2n-1}\times(0,1]\times(0,1)$; hence $\mathcal X_n$ is
-compact. A configuration $x$ is a regular $n$-gon if and only if $x\ne0$ and its power sums of orders
-$1,\dots,n-1$ vanish; hence
-$\mathcal X_n=\{(x,H):E(x;H)=0,\ H\ge0,\ \sum_{k=1}^{n-1}|\sum_jx_j^{\,k}|^2>0\}$ is defined by polynomial equations
-and inequalities in the real and imaginary parts of $x$ and in $H$. The set
-$\{x:\sum_jx_j^{\,k}=0\text{ for }1\le k\le n-1\}\times[0,\infty)$, which consists of the pairs $(x,H)$ with $x=0$ or $x$ a
-regular $n$-gon, is closed and disjoint from the compact set $\mathcal X_n$; hence their distance is positive.
-The invariance is clear.
+(i) Let $R=\sqrt{-1-H}$. If $|x|=R$ and $|z|=1$, then $H+|z-x|^2=-2\re(z\bar x)$. If $n$ is even, then $n-1$ is odd, and the sum vanishes identically whenever the points form $n/2$ pairs $\pm x$ on the circle of radius $R$. If $n$ is odd, then $n-1$ is even, and the sum
+does not change if we replace a vertex $x_1$ of a regular $n$-gon of radius $R$ by $-x_1$.
 
-(ii) By the Tarski--Seidenberg theorem $\mathcal T_n$ is a semialgebraic subset of $\RR$, i.e.\ a finite union of
-points and intervals, and it is compact; the bounds are Theorem~\ref{thm:compact} and Theorem~\ref{thm:explicitH}.
+(ii) Let $H\ge-1$, and let $f_k(r)=\sum_l\gamma_{k,l}\,r^{2l+k}(H+1+r^2)^{m-2l-k}$ be the radial functions of the system, with $\gamma_{k,l}$ as in Section~\ref{sec:topology}; they are positive for $r>0$. We apply Proposition~\ref{prop:criterion} with $w(r)=r^m$. With
+$C(r)=(H+1+r^2)/r$ and $g_k(C)=\sum_l\gamma_{k,l}\,C^{m-2l-k}$ we have $f_k(r)/w(r)=g_k(C(r))$. Let $\beta_k(C)=Cg_k'(C)/g_k(C)$ for $C>0$. As $g_k$ is a polynomial of degree $m-k$ with nonnegative coefficients, we have $0\le\beta_k\le m-k$, and $\beta_k$ is nondecreasing, because $\log g_k(e^t)$ is a convex function of $t$.
 
-(iii) Let $(x_0,H_0)\in\mathcal C$ be not critical. Since $E$ is a polynomial map on $\CC^n\times\RR$ and
-$d_xE(x_0;H_0)$ is onto, the implicit function theorem gives $t_0>0$ and a continuous curve $t\mapsto x(t)$,
-$|t|<t_0$, with $x(0)=x_0$ and $E(x(t);H_0+t)=0$. For small $|t|$ the configuration $x(t)$ is different from $0$ and
-is not a regular $n$-gon, because these are open conditions. Hence $(x(t),H_0+t)\in\mathcal X_n$ whenever $|t|$ is
-small and $H_0+t\ge0$, and these points belong to $\mathcal C$, because they form a connected set containing
-$(x_0,H_0)$. So $H_0$ is not the maximum of $H$ on $\mathcal C$, and it is not the minimum unless $H_0=0$. The last
-sentence of (iii) follows by applying this to the component of $(x,H^*)$.
+Let $r\ne s$, $\ell=|\log\frac rs|$ and $\tau=|\log\frac{C(r)}{C(s)}|$. From $\bigl|\frac{d\log C}{d\log r}\bigr|=\bigl|\frac{r^2-H-1}{r^2+H+1}\bigr|\le1$ we get $\tau\le\ell$. If $\tau=0$, then $V(r,s,\theta)=\cosh m\ell-1+F_n(\theta)>0$. So let $\tau>0$ and, by symmetry, $C(r)>C(s)$.
 
-(iv) If the rank is $2n-1$, then $d_xE(x;H)$ is onto, the solutions with shift $H$ near $x$ form a smooth surface,
-and the restriction of $\|\cdot\|^2$ to this surface has no critical point at $x$; so there are non-polygonal
-solutions with shift $H$ of larger and of smaller norm than $x$. The two formulations are equivalent by
-Lemma~\ref{lem:rank}.
+\emph{The case $n\le4$.} We have $|L_k|\le(m-k)\tau\le(m-k)\ell$. As $(\cosh ax-1)/a^2$ is a nondecreasing function of $a>0$,
+\[
+  V(r,s,\theta)\ge F_n(\theta)+(\cosh m\ell-1)-2\sum_{k=1}^{m-1}c_k(\cosh L_k-1)\ge F_n(\theta)+(\cosh m\ell-1)\Bigl(1-2\sum_{k=1}^{m-1}c_k\frac{(m-k)^2}{m^2}\Bigr).
+\]
+The last bracket is $\frac23$ for $n=3$ and $\frac29$ for $n=4$. Hence $V(r,s,\theta)>0$.
 
-For the last statement: if no critical non-polygonal solution exists, then $\mathcal T_n=\emptyset$ by (iii); the
-converse is trivial.
+\emph{A sufficient condition for all $n$.} For $C>0$ let $T(C)$ be the symmetric Toeplitz matrix of order $m$ with the entries $\frac1m$ on the diagonal and $\beta_k(C)/(m^2-k^2)$ at the places $(i,j)$ with $|i-j|=k$, $1\le k<m$. We claim that $V(r,s,\theta)>0$ if $T(C)$ is positive definite for all $C>0$. Indeed, the integral of
+$T(e^t)$ over $\log C(s)\le t\le\log C(r)$ is then a positive definite Toeplitz matrix with the entries $P_0=\tau/m$ and $P_k=L_k/(m^2-k^2)$, $1\le k<m$. Since $L_m=0$, expanding the hyperbolic cosines we get
+\[
+  V(r,s,\theta)=\bigl[\cosh m\ell-\cosh m\tau\bigr]+F_n(\theta)+\sum_{i\ge1}\frac1{(2i)!}\sum_{|k|<m}c_{|k|}(m^2-k^2)^{2i}P_{|k|}^{2i}e^{ik\theta} .
+\]
+By Theorem~\ref{thm:cosine} for the function $(m^2-\nu)^{2i}$, the trigonometric polynomial $\vartheta\mapsto\sum_{|k|<m}c_{|k|}(m^2-k^2)^{2i}e^{ik(\theta+\vartheta)}$ is nonnegative. By the theorem of Fej\'er and Riesz it has the form $\bigl|\sum_{j=0}^{m-1}a_je^{ij\vartheta}\bigr|^2$, and
+the inner sum above is $\sum_{j,l}a_j\bar a_l\,P_{|j-l|}^{2i}$. This is positive, because the entrywise powers of a positive definite matrix are positive definite by Schur's theorem, and $(a_j)\ne0$. This proves the claim.
+
+\emph{The matrix $T(C)$ for $C\ge2$.} For $C=2\cosh y$, $y>0$, we have $g_k(C)=h_k(y)$ with $p=m$, so $\beta_k(C)=\coth(y)\,b(y;k^2)$. By Remark~\ref{rem:second} the numbers $\beta_k(C)/(m^2-k^2)$, $0\le k<m$, are Fourier coefficients of a nonnegative function which is not zero; so the Toeplitz matrix formed with them is positive definite. As $\beta_0(C)/m^2\le\frac1m$, the matrix $T(C)$ is positive definite, too.
+For $C=2$ we have $g_k(2)=\binom{2m}{m+k}$ and $\beta_k(2)/(m^2-k^2)=\frac1{2m-1}<\frac1m$, with the same conclusion.
+
+\emph{The matrix $T(C)$ for $0<C\le2$.} If $a\le C\le b$, then the entries of $T(C)-T(a)$ lie between $0$ and those of $T(b)-T(a)$, because the $\beta_k$ are nondecreasing. So the norm of $T(C)-T(a)$ is at most the largest row sum $\rho$ of $T(b)-T(a)$, and $T(C)$ is positive definite if $T(a)-\rho I$ is. For $a=0$ we take the limits of $\beta_k(C)$ as $C\to0$, which are $0$ if $m-k$ is even and $1$ if $m-k$ is odd. For every $n$ with $3\le n\le29$ we have covered $(0,2]$ by finitely many intervals
+(between $8$ and $373$) on which a criterion of this kind was verified in exact integer arithmetic; see Remark~\ref{rem:computer}.
 \end{proof}
 
-\begin{remark}\label{rem:collisions}
-Since solutions with a repeated point are critical, the criterion of Theorem~\ref{thm:structure} contains the
-absence of non-polygonal solutions with repeated points; it is a criterion for the strong form of the conjecture,
-in which repeated points are allowed. For the original conjecture, in which the points are distinct, it gives a
-sufficient condition only: the set of non-polygonal solutions with distinct points need not be closed, and
-statement \textup{(iii)} does not say whether the solutions at the largest shift have distinct points.
+So for $3\le n\le29$ the first statement of Theorem~\ref{thm:main} is true exactly for $H\ge-1$, and we expect the same for every $n\ge3$. For $n=30$ the matrix $T(C)$ is no longer positive semidefinite for all $C$ (for instance at $C=0.745$), so that another argument is needed.
+Since the kernel $V(r,s,\theta)$ depends on $H$ only through $\ell\ge\tau$ and through the numbers $C(r)$, $C(s)$, and since $\ell=\tau$ for $H=-1$, positivity of the kernel for $H=-1$ would imply the
+statement for all $H\ge-1$. If $C(r)$ and $C(s)$ are at least $2$, it follows from \eqref{eq:core}, since $|L_0|\le m\tau$. If one of them is smaller than $2$, the kernel for $H=-1$ was larger than $\frac12(\cosh m\tau-1)$ in all our numerical experiments ($n\le2500$), but we have no proof for $n\ge30$.
+
+\begin{remark}
+The constants $C_n$ and $\eta_n$ of Theorem~\ref{thm:topology} come from a compactness argument. It would be interesting to have explicit values. An explicit estimate, which however is not uniform in $H$ and $\|x\|$, is contained in the proof of Proposition~\ref{prop:criterion}: for $H\ge0$, $p=m$ and every $x\ne0$ the
+computation given there yields, with $J=\{j:r_j>0\}$,
+\[
+  (n-|J|)\sum_{i\in J}r_i^{2m}+\sum_{\{i,j\}\subset J,\,i\ne j}2r_i^mr_j^m\,V(r_i,r_j,\theta_i-\theta_j)=2\re\sum_{k=1}^mc_k\,E_k(x;H)\,\sum_{i\in J}\frac{r_i^{2m}e^{-ik\theta_i}}{f_k(r_i)} .
+\]
+The left-hand side is nonnegative, and it vanishes only if $x$ is a regular $n$-gon.
 \end{remark}
 
-Theorems~\ref{thm:compact}, \ref{thm:index} and \ref{thm:structure} make precise the sense in which a
-continuation argument reduces the conjecture to the exclusion of folds: a family of counterexamples cannot
-escape to infinity or to the origin, cannot collide with the polygons, cannot survive for large shifts, has
-index zero on every slice, and must therefore end, as $H$ increases, at critical non-polygonal solutions (and it
-begins at such solutions, unless it is already present at $H=0$). For $n=3$ there is nothing to exclude: the
-system \eqref{eq:Ek} is then $\mathcal S_{H+1}$ up to constant factors ($f_1=2r(H+1+r^2)$, $f_2=r^2$), so that
-Theorem~\ref{thm:B} gives $\NR(3,H)$ for all $H\ge0$. The pair criterion $\PC(n)$ is one way
-of excluding non-polygonal solutions altogether, and it is the only one we know.
+\begin{remark}[Computer checks]\label{rem:computer}
+A computer is used only in the proof of Proposition~\ref{prop:negative}(ii) for $5\le n\le29$. There the numbers $\beta_k(C)/(m^2-k^2)$ at dyadic rational points $C$ are enclosed between consecutive multiples of $2^{-60}$, and positive definiteness of the resulting integer matrices is decided by fraction-free elimination.
+The following tests of the other results were made as a safeguard. All programs accompany the paper. Theorem~\ref{thm:squares} with the coefficients \eqref{eq:kappa2}, \eqref{eq:second} was confirmed in exact rational arithmetic for $1\le N\le11$ and twelve rational values of $\lambda\ge1$.
+The two formulas for $g_k$ and $g_k-g_{k+1}$ in the proof of Proposition~\ref{prop:elementary} were confirmed symbolically, the chain $g_0\ge\dots\ge g_N>0$ in exact arithmetic for $N\le12$ and seven rational values of $\lambda$, and the bound itself numerically.
+For $p=n-1$ and $\varphi=\cosh L-1$ the numbers $a_j$ in \eqref{eq:decomp} are rational if $e^{y_1}$ and $e^{y_2}$ are; exact arithmetic confirmed that $a_1,\dots,a_m>0$ for twelve such pairs and sixteen values of $n\le100$.
+The inequality of Theorem~\ref{thm:kernel} was tested numerically with $40$ to $60$ digits, for real $p\ge n-1$ and $n\le14$, and for $p=n-1$ and selected $n$ up to $9000$.
+Programs written independently in the course of the refereeing described below confirmed in exact arithmetic that $Q_j\ge0$ for $0\le j\le m\le60$ (Sturm sequences), and that \eqref{eq:core} holds for $p=n-1$, $2\le n\le12$ and all $y_1,y_2\ge0$.
+\end{remark}
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{The pair criterion: evidence and open problems}\label{sec:open}
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-The results of this section are \emph{not} theorems: they are floating-point experiments and heuristic
-asymptotics, recorded because they indicate what remains to be proved.
-
-\subsection{Reformulation}
-By Section~\ref{sec:pair} and Theorem~\ref{thm:transfer}, the conjecture for all $H\ge0$ follows from the
-inequality
-\begin{equation}\label{eq:PCform}
-  V_0(e^{y_1},e^{y_2},\theta)=\cosh(mD)+2\sum_{k=1}^mc_k\cosh\Bigl(\log\frac{h_k(y_1)}{h_k(y_2)}\Bigr)\cos k\theta>0
-  \qquad(y_1>y_2\ge0,\ D=y_1-y_2),
-\end{equation}
-and by Theorem~\ref{thm:convex} only the range $e^{2y_2}<X_n$ is open. A stronger statement, which removes the
-double zeros of the Fej\'er kernel from the problem, is suggested by the experiments:
-
-\begin{conjecture}\label{conj:Omega}
-For all $n\ge3$, $y_1>y_2\ge0$ and $\theta$, with $L_k=\log\bigl(h_k(y_1)/h_k(y_2)\bigr)$,
-\[
-  \Omega(y_1,y_2,\theta):=V_0(e^{y_1},e^{y_2},\theta)-F_n(\theta)
-  =(\cosh mD-1)+2\sum_{k=1}^{m-1}c_k\bigl(\cosh L_k-1\bigr)\cos k\theta\ >0 .
-\]
-\end{conjecture}
-
-At infinity this is a theorem. In the limit $y_2\to\infty$ with $D$ fixed we have $L_k\to(m-k)D$ by
-\eqref{eq:deltabounds}, and $\Omega$ tends to
-$\Omega_\infty(D,\theta)=d_0'+2\sum_{k\ge1}d_k'\cos k\theta$ with $d_k'=c_k\bigl(\cosh((m-k)D)-1\bigr)$ for $0\le k\le m$ and
-$d_k'=0$ for $k>m$. This sequence is convex: for $1\le j\le m-1$ its second difference is
-$c_j\bigl(w_{j-1}-2w_j+w_{j+1}\bigr)+\frac1n(w_{j-1}-w_{j+1})\ge0$ with $w_k=\cosh((m-k)D)$, for $j=m$ it is
-$\frac2n(\cosh D-1)$, and it vanishes for $j>m$. By Lemma~\ref{lem:convex},
-$\Omega_\infty\ge d_0'-2d_1'+d_2'>0$ for $D>0$. As $D\to0$,
-\begin{equation}\label{eq:Tn}
-  \frac{\Omega_\infty(D,\pi)}{\cosh mD-1}\longrightarrow\frac{T_n}{(n-1)^2},\qquad
-  T_n:=m^2+2\sum_{k=1}^{m-1}(-1)^kc_k(m-k)^2 ,
-\end{equation}
-and $T_n=\frac{3n-4}2$ for $n=4,100$, $T_n=\frac{3n-4}2+\frac1{2n}$ for $n=19,607$ (exact rational arithmetic); so
-this ratio is about $\frac3{2n}$.
-
-\subsection{Experiments}
-All computations in this subsection are in double precision unless stated otherwise, with the $h_k$ evaluated in logarithmic scale;
-they are numerical evidence only. The scripts are part of the supplementary material.
-
-\emph{Positivity of $V_0$.} For $n\in\{19,100,606,607,608\}$ we evaluated \eqref{eq:PCform} on $2280$ pairs
-$(y_1,y_2)$: $y_2\in\{0\}\cup\{56\text{-point geometric grid in }[10^{-3},12]\}$ with
-$mD\in\{0.003,0.01,0.03,0.1,0.3,1,2,4,8,16,32,64\}$, and all pairs of grid points; and on the $8n$ angles
-$\theta=2\pi p/(8n)$. No negative value was found. The smallest values of $V_0/(\cosh mD-1)$ were
-$8.24\cdot10^{-2}$, $1.51\cdot10^{-2}$, $2.478\cdot10^{-3}$, $2.474\cdot10^{-3}$, $2.470\cdot10^{-3}$ respectively.
-In particular the experiments show no trace of the value $n=607$ at which, according to \cite{Khandhawit}, the
-matrix criterion ceases to hold.
-
-\emph{Positivity of $\Omega$.} For $n\in\{4,19,100,607\}$ we evaluated $\Omega$ on $410$ pairs
-($y_2\in\{0\}\cup\{40\text{-point geometric grid in }[10^{-2},10]\}$, $mD\in\{0.01,0.03,0.1,0.3,1,2,4,8,16,32\}$) and $8n$
-angles. It was positive in all cases, and the smallest values of $\Omega/(\cosh mD-1)$ were
-$0.444$, $0.0819$, $0.0151$, $0.00248$. They occur at the largest radius of the grid, the smallest separation and
-$\theta=\pi$, and agree with the limit values $T_n/(n-1)^2$ of \eqref{eq:Tn}
-($0.4444$, $0.08187$, $0.01510$, $0.002474$) to within a relative difference of $4\cdot10^{-5}$ for $n\le100$ and
-$1.2\cdot10^{-3}$ for $n=607$, where the difference is a finite-radius effect. This suggests that the infimum of
-$\Omega/(\cosh mD-1)$ is the limit value at infinity.
-
-\emph{Convexity threshold.} For $n\in\{8,19,50,100,300,607,1200\}$, on a $140$-point geometric grid of
-$y_2\in[0.05,30]$ and $mD\in\{0.1,0.3,1,3,10,30\}$, the sequence $(d_k)$ of Theorem~\ref{thm:convex} was convex for
-all tested pairs with $y_2\ge y_n^*$ and not convex for some pair below; a bisection gives
-$e^{y_n^*}/n^{3/2}\approx0.107,\,0.194,\,0.221,\,0.228,\,0.233,\,0.2345,\,0.235$ for these $n$, which suggests the limit
-$1/\sqrt{18}$. For $3\le n\le7$ there is no non-convex pair (Proposition~\ref{prop:small}). A separate check with $50$-digit arithmetic
-($n\in\{3,4,5,6,8,13,19,30,60,120\}$, $e^{2y_2}\in\{X_n,\frac34n^3,2n^3\}$ and thirteen values of $D$ between $10^{-6}$
-and $12$) confirmed \eqref{eq:deltabounds}, \eqref{eq:defect}, \eqref{eq:ideal}, Step~2, \eqref{eq:Rj} and the
-conclusion of Theorem~\ref{thm:convex}; at $e^{2y_2}=X_n$ the smallest value of $\Delta_j/\Delta_j^0$ found was
-$0.488$ ($n=4$, $j=2$, $D\to0$), so the theorem is not sharp even at its own threshold.
-
-\emph{Near the diagonal.} For $y_1=y+D$, $y_2=y$ and $D\to0$,
-$V_0=F_n(\theta)+\frac{D^2}2W(y,\theta)+O(D^3)$ with
-$W(y,\theta)=m^2+2\sum_{k=1}^mc_k\bigl(h_k'(y)/h_k(y)\bigr)^2\cos k\theta$, so that $\PC(n)$ requires
-$W(y,2\pi l/n)\ge0$ at the Fej\'er zeros. On the radii of the first experiment, $\min_lW(y,2\pi l/n)$ was positive
-for all five values of $n$.
-
-\subsection{Why the intermediate range is different}
-Three mechanisms can make $V_0$ positive, and each is effective in a different range.
-(a) \emph{Convexity} of the coefficient sequence, for $e^{2y_2}\ge X_n$ (Theorem~\ref{thm:convex}).
-(b) \emph{The gain from the weights}: since $L_0=mD-\delta_0<mD$, the constant term $\cosh(mD)$ exceeds
-$\cosh L_0$, and trivially $V_0\ge\cosh(mD)-2\sum_{k=1}^mc_k\cosh L_k$; numerically this lower bound is positive when the separation is large (for instance whenever $e^D\ge3$).
-(c) \emph{The Fej\'er term} $F_n(\theta)$, which controls a neighbourhood of the diagonal away from the Fej\'er
-zeros.
-For $n\ge8$ and $e^{2y_2}$ below the threshold of the previous subsection, the sequence $(d_k)$ is not convex for
-small $D$: by \eqref{eq:beta} the second difference in $k$ of $\delta_k$ is of size about $m^2D/(j^3e^{2y_2})$, and it
-then exceeds the convexity margin, which is of size about $D/n$. In this range positivity near the Fej\'er zeros
-would have to come from cancellation between the modes, and we do not know how to capture it.
-
-\subsection{Open problems}
-\begin{enumerate}[label=\arabic*.]
-\item Prove \eqref{eq:PCform}, or Conjecture~\ref{conj:Omega}, for all $n$. By Theorem~\ref{thm:transfer} this would
-settle Conjecture~\ref{conj:NR} for all $n$ and all $H\ge0$.
-\item Prove the infinitesimal version: $W(y,2\pi l/n)>0$ for $y>0$ and $1\le l\le n-1$.
-\item Improve the threshold $\frac3{16}n^3$ of Theorem~\ref{thm:explicitH} beyond what convexity can give (Remark~\ref{rem:sharpconvex}), or make the constants of
-Theorem~\ref{thm:compact} effective by another method.
-\item Decide whether critical non-polygonal solutions (Theorem~\ref{thm:structure}) can be excluded directly:
-first for configurations with a repeated point, which are always critical, then in symmetric classes of
-configurations.
-\item Determine the convexity threshold $C_n^*$ of Remark~\ref{rem:sharpconvex} and prove that it tends to $\frac1{18}$.
-\end{enumerate}
+\subsection*{How this paper was produced}
+The proofs in this paper were found, written and checked by Claude, an AI system by Anthropic, working at the request of the author on material in which, of the recent literature, only the preprints \cite{Shmalo} and \cite{Khandhawit} were taken into account. The proof of Theorem~\ref{thm:main} was found on 26 December 2026. On the same day
+a search of the literature, made by one of several independent runs of the system that acted as referees, brought to light the earlier proofs \cite{Hornung,AFTD,Ledger,KN} and the precise results of Hartman; the introduction and the credits were then rewritten. The same run found the proof of Proposition~\ref{prop:elementary}.
+The references \cite{BR}, \cite{Bosuwan}, \cite{Hartman76}, \cite{Khandhawit}, \cite{KN} and \cite{NR} were read in full or in the relevant parts; \cite{AFTD}, \cite{Hornung}, \cite{Ledger}, \cite{Shmalo}, \cite{Hartman79} and \cite{NR11} are quoted from summaries of their web pages and files made by such runs.
+The paper has been examined by these referee runs, but not by a human expert, and it has not been peer reviewed.
 
 \begin{thebibliography}{99}
-% NOTE: the bibliographic details marked "to be verified" were taken from secondary notes and must be
-% checked against the sources before circulation.
-\bibitem{BR} N.~Bosuwan and P.~Ruengrot, ScienceAsia \textbf{43} (2017), 267--274. % title and initials to be verified
-\bibitem{BottTu} R.~Bott and L.~W.~Tu, \emph{Differential forms in algebraic topology}, Graduate Texts in Mathematics 82, Springer, 1982. % section number to be verified
-\bibitem{Khandhawit} T.~Khandhawit, preprint, arXiv:2612.15239 (December 2026). % details to be verified
-\bibitem{NR} N.~Nikolov and R.~Rafailov, preprint, arXiv:1211.2975 (2012). % title and journal reference to be verified
-\bibitem{Shmalo} Y.~Shmalo, preprint, Zenodo, doi:10.5281/zenodo.24787840 (December 2026). % details to be verified
-\bibitem{Szego} G.~Szeg\H{o}, \emph{Orthogonal polynomials}, 4th ed., Amer. Math. Soc. Colloq. Publ. 23, Providence, 1975.
-\bibitem{Zygmund} A.~Zygmund, \emph{Trigonometric series}, 3rd ed., Cambridge University Press, 2002.
+% Sources of the bibliographic data and of the statements quoted (all checked on 2026-12-26 by an AI system; see "How this paper was produced").
+% Read in the original by the run that wrote the paper: [BR] (pp. 267-269: Conjectures 1, 2, Theorem 1, Proposition 1), [Bosuwan] (pp. 1842-1845: Theorem 2.1,
+% Conjecture 2.2, Theorem 2.3, Corollaries 2.4, 2.5), [Hartman76] (pp. 268-272: Theorem 1.1 and the Legendre example), [Khandhawit] (arXiv text), [KN] (whole PDF),
+% [NR] (arXiv version: Conjecture 1, Propositions 1-3). The publication data of [NR11] were seen on the journal's page.
+% Known only through summaries made by other runs of the system (web reader, literature referee): [AFTD] (blog post and Lean files Op3583*.lean, in particular the
+% declarations op3583_newton_nonneg, op3583_newton_cosh, op3583_radial_slope_sign, op3583_trig_test, op3583_planar_comparison, op3583_autocorrelation_nonneg,
+% op3583_paired_angular_criterion), [Hornung], [Ledger], [Shmalo] (Theorems 1.2, 1.3), [Hartman79] (Theorem 3.1, pp. 262-263; page range 257-282 from EuDML),
+% [NR11] (Remark 2.3, p. 161), [DLMF] (equation numbers). An erratum to [Hartman76] exists (same journal, vol. 3, no. 4, p. 725); it was not read.
+% [HartmanWatson] against Project Euclid, [FieldsWimp] against the AMS page, [AskeyGasper] and [Gasper] against bibliographic databases. [AAR] is quoted from memory;
+% the number of Theorem 3.3.3 was confirmed by the literature referee through two citing papers.
+\bibitem{AAR} G.~E.~Andrews, R.~Askey and R.~Roy, \emph{Special functions}, Encyclopedia of Mathematics and its Applications 71, Cambridge University Press, 1999.
+\bibitem{AFTD} AFTD (Auto-Formalizing Theoretical Domains), Constant sums of powered distances on a circle force regular polygons at every order, research note OP-3583 with a Lean~4 development, 15 December 2026,
+\texttt{https://rainwangphy.github.io/aftd-platform/blog/2026-12-15-op-3583-7/}; source files at \texttt{https://github.com/rainwangphy/aftd-platform}.
+\bibitem{AskeyGasper} R.~Askey and G.~Gasper, Positive Jacobi polynomial sums, II, \emph{Amer. J. Math.} \textbf{98} (1976), 709--737.
+\bibitem{Bosuwan} N.~Bosuwan, Constant generalized Riesz potential functions and polarization optimality problems, \emph{Thai J. Math.} \textbf{18} (2020), no.~4, 1841--1855.
+\bibitem{BR} N.~Bosuwan and P.~Ruengrot, Constant Riesz potentials on a circle in a plane with an application to polarization optimality problems, \emph{ScienceAsia} \textbf{43} (2017), 267--274.
+\bibitem{DLMF} F.~W.~J.~Olver et al.\ (eds.), \emph{NIST Digital Library of Mathematical Functions}, \texttt{https://dlmf.nist.gov}.
+\bibitem{FieldsWimp} J.~L.~Fields and J.~Wimp, Expansions of hypergeometric functions in hypergeometric functions, \emph{Math. Comp.} \textbf{15} (1961), 390--395.
+\bibitem{Gasper} G.~Gasper, Positive sums of the classical orthogonal polynomials, \emph{SIAM J. Math. Anal.} \textbf{8} (1977), 423--447.
+\bibitem{Hartman76} P.~Hartman, Completely monotone families of solutions of $n$-th order linear differential equations and infinitely divisible distributions, \emph{Ann. Scuola Norm. Sup. Pisa Cl. Sci. (4)} \textbf{3} (1976), 267--287.
+\bibitem{Hartman79} P.~Hartman, Uniqueness of principal values, complete monotonicity of logarithmic derivatives of principal solutions, and oscillation theorems, \emph{Math. Ann.} \textbf{241} (1979), 257--282.
+\bibitem{HartmanWatson} P.~Hartman and G.~S.~Watson, ``Normal'' distribution functions on spheres and the modified Bessel functions, \emph{Ann. Probab.} \textbf{2} (1974), 593--607.
+\bibitem{Hornung} V.~Hornung, Regular polygons from constant sums of powers of distances: a proof of the Nikolov--Rafailov conjecture for every number of points, preprint with a Lean~4 development, Zenodo, December 2026, doi:10.5281/zenodo.25603672.
+\bibitem{Khandhawit} T.~Khandhawit, Constant sums of powered distances on a circle and the Nikolov--Rafailov conjecture, preprint, arXiv:2612.15239 (2026).
+\bibitem{KN} T.~Khandhawit and N.~Nikolov, Constant sums of powers of distances on a circle, preprint, Zenodo, 17 December 2026, doi:10.5281/zenodo.25335617.
+\bibitem{Ledger} A proof of the Nikolov--Rafailov conjecture by triangularly tapered transforms (no author named), repository \texttt{https://github.com/vinnor/proof-ledger}, 15 December 2026.
+\bibitem{NR11} N.~Nikolov and R.~Rafailov, On the sum of powered distances to certain sets of points on the circle, \emph{Pacific J. Math.} \textbf{253} (2011), 157--168; arXiv:1108.4652.
+\bibitem{NR} N.~Nikolov and R.~Rafailov, On extremums of sums of powered distances to a finite set of points, \emph{Geom. Dedicata} \textbf{167} (2013), 69--89; arXiv:1211.2975.
+\bibitem{Shmalo} Y.~Shmalo, Constant powered-distance sums on a circle: regular polygons with at most eighteen vertices, preprint, Zenodo, 3 December 2026, doi:10.5281/zenodo.24787840.
 \end{thebibliography}
 
 \end{document}

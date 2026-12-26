@@ -1,7 +1,12 @@
 # Proof of the pair criterion PC(n) for every n, hence of the Nikolov–Rafailov conjecture for all n and all H >= 0
 
-Written 2026-12-26. Status: complete written argument by the coordinator, every step re-derived by hand and tested
-(exactly where possible, see "Checks"). NOT YET independently refereed. Until that is done, say "proof found, under verification".
+Written 2026-12-26. This is the original note in which the proof was first written down. It has been examined by eight independent
+AI referee runs (`referee/A1`-`A8`): no mathematical error was found. The literature referee (A7) found that the conjecture had already been
+proved by others in December 2026 (Hornung, AFTD, proof-ledger, Khandhawit-Nikolov); see `README.md` and `notes/STATUS.md`. So this note records
+another proof, not the first one. It is superseded by the paper `paper/main.tex`, which contains the same proof with all details, for real
+exponents as well. Step 3 is only sketched here: the details the referees asked for (A2, A8) are in Section 5 of the paper; in particular
+Whipple's transformation is not applicable as stated for lambda = 1, and the paper treats lambda = 1 separately. Wording corrected after the
+referee reports; no human expert has checked it.
 
 Notation: m = n-1, c_k = 1 - k/n, (a)_s rising factorial, y_1 > y_2 >= 0, D = y_1 - y_2,
 h_k(y) = [e^{ik phi}] (2 cosh y + 2 cos phi)^m > 0, L_k = log h_k(y_1) - log h_k(y_2) (so L_m = 0),
@@ -10,7 +15,9 @@ F_n(theta) = sum_{|k|<=m} c_|k| e^{ik theta} >= 0 (Fejer), V_0 = cosh(mD) + 2 su
 **Theorem.** For all n >= 2, y_1 > y_2 >= 0 and all theta:  V_0 >= F_n(theta) + cosh(mD) - cosh(L_0) > 0.
 So PC(n) holds for every n (in the strict form), and by prop:criterion and thm:transfer of the paper NR(n,H) holds for all n and all H >= 0.
 
-## Step 1. log h_k is a completely monotone function of k^2
+## Step 1. For two fixed values of y, log(h_k(y_1)/h_k(y_2)) has derivatives of alternating sign in nu = k^2 on (0,m^2]
+
+(The statement is about the quotient at two values of y; log h_k itself is not completely monotone in k^2.)
 
 For kappa >= 0, y > 0 put u(y;kappa) = e^{(m-kappa) y} sum_{b=0}^m [(-m)_b (kappa-m)_b / ((kappa+1)_b b!)] e^{-2by}.
 - u(.;k) = h_k / binom(m,k) for k = 0..m.
@@ -19,6 +26,8 @@ For kappa >= 0, y > 0 put u(y;kappa) = e^{(m-kappa) y} sum_{b=0}^m [(-m)_b (kapp
   psi > 0 on (0,oo): after its largest zero psi would be positive, convex and increasing, hence unbounded.
 - Q(y;nu) := -psi'/psi. With W = psi d_nu psi' - psi' d_nu psi we have W' = psi^2, W(oo) = 0 (nu > 0), so
   d_nu Q(y;nu) = int_y^oo (psi(v;nu)/psi(y;nu))^2 dv = int_y^oo exp(-2 int_y^v Q(w;nu) dw) dv > 0.
+  (By the explicit finite sum, for nu in a compact subset of (0,oo) all nu-derivatives of psi and psi' are O((1+y)^i e^{-c y}); so W(oo) = 0,
+  and all differentiations under the integral sign are dominated.)
 - Induction on j: (-1)^{j-1} d_nu^j Q >= 0 for all j >= 1, y > 0, nu > 0. (Differentiate the last formula j times; by Faa di Bruno
   every term of (-1)^j d_nu^j e^g, g = -2 int Q, is a product of the nonnegative quantities (-1)^i d_nu^i g, 1 <= i <= j, and e^g.)
 - b(y;nu) := u'/u = m coth y - Q(y;nu). So (-1)^j d_nu^j b >= 0 for j >= 1; and b(y;m^2) = 0, so b >= 0 on [0,m^2].
@@ -28,13 +37,15 @@ Hence, for y_1 > y_2 > 0, L(nu) := int_{y_2}^{y_1} b(y;nu) dy = log u(y_1;sqrt n
 
 ## Step 2. Newton interpolation at the nodes nu_i = (m-i)^2, i = 0..m
 
-phi(k^2) = sum_{j=0}^m a_j prod_{i<j} ((m-i)^2 - k^2) for k = 0..m, a_j = (-1)^j phi[nu_0,...,nu_j] = (-1)^j phi^{(j)}(xi)/j! >= 0, a_0 = 0,
+phi(k^2) = sum_{j=0}^m a_j prod_{i<j} ((m-i)^2 - k^2) for k = 0..m, a_j = (-1)^j phi[nu_0,...,nu_j] = (-1)^j phi^{(j)}(xi)/j! >= 0, a_0 = 0
+(mean value theorem for divided differences: phi is continuous on [0,m^2] and smooth on the open interval, and xi is an interior point),
 and prod_{i<j}((m-i)^2 - k^2) = j!^2 binom(m-k,j) binom(m+k,j). Therefore
 
   V_0 = [cosh mD - cosh L_0] + F_n(theta) + (1/n) sum_{j=1}^m a_j j!^2 Q_j(theta),
   Q_j(theta) = sum_{|k|<=m-j} (n-|k|) binom(m-|k|,j) binom(m+|k|,j) e^{ik theta}.
 
-L_0 < mD because h_0'/h_0 is an average of the numbers 2b-m <= m, not all equal to m. (y_2 = 0 follows by continuity.)
+L_0 < mD because h_0'/h_0 is an average of the numbers 2b-m <= m, not all equal to m. The decomposition extends to y_2 = 0 by continuity, and
+L_0 < mD holds there by the same averaging argument.
 It remains to show Q_j >= 0.
 
 ## Step 3. Q_j is a sum of squares
@@ -66,8 +77,9 @@ With lambda = j+1, N = m-j:  Q_j = (j+1) T_N, T_N = sum_{|k|<=N} (lambda+1)_{N-|
   For s <= M-2 each of (-M)_s, (2-M)_s, (3/2-M)_s, ((3-lambda)/2-M)_s has sign (-1)^s: all terms of Psi are positive. Since (-1/2)_M < 0 and
   ((lambda-1)/2)_M >= 0, Phi_1 <= 0. Hence kappa_i >= 0 for i <= N-2. QED
 
-## Checks run by the coordinator (scratch scripts, to be cleaned up into code/check_allN.py)
+## Checks run by the coordinator (first version; the maintained program is `code/check_proof.py`)
 - kappa_i formula and the sum-of-squares identity: exact rational arithmetic, 1190 coefficients (10 values of lambda, N <= 14), all equal, all >= 0.
-- Newton coefficients a_j: 1660 values for n up to 60 at 300-400 digits, all positive (at 50 digits rounding noise appears for n = 40).
+- Newton coefficients a_j: floating point is unreliable here (even 300 digits are not enough for n = 60), so the signs are now decided in exact
+  rational arithmetic: `check_proof.py newton`, 3624 values, n up to 100, all positive.
 - Taylor coefficients of L at nu = m^2: 48 triples (m,y_1,y_2), 24 coefficients each, 80 digits, all positive.
 - Final inequality sum c_k (cosh L_k - 1) e^{ik theta} >= 0: 68607 points, n <= 40, 50 digits, no violation; minimum of the ratio to cosh L_0 - 1 is 0.0125.

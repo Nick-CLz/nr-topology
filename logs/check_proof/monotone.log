@@ -3,6 +3,6 @@
   ok  Lemma 6.1: ODE residual, u > 0 (real p and kappa): 60 cases
   ok  Prop. 6.2(i): (-1)^j d^j b/d nu^j > 0: 1560 cases - orders 1..13, real p
   ok  phi = cosh L - 1 satisfies (eq:cm) strictly: 2016 cases
-  ok  Prop. 6.2(iii): 0 < b(y;0) < p: 20 cases
+  ok  Lemma f_0 (neighbouring admissible radii): 245 cases
 [monotone] all checks passed, 11 s
 exit 0

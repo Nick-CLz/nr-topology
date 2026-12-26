@@ -1,3 +1,5 @@
+> **History.** This brief was written before the proof for all n was found. It is kept as a record; the current state is in `notes/STATUS.md`.
+
 # BRIEF — Nikolov–Rafailov conjecture: topological / continuation programme (round brief, v2)
 
 Read this whole file before you start. It is the only shared context. Everything here was either taken from the
