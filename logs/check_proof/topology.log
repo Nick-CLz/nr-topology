@@ -1,0 +1,8 @@
+[topology]
+  ok  (eq:Ek) against Fourier coefficients and (eq:EPhi): 140 cases
+  ok  nondegenerate zeros of index +1 at polygons: 66 cases - smallest determinant 3.4463e-14
+  ok  Prop. 8.2: pair kernels of the limit systems are positive: 2576 cases - smallest value 0.00019608
+  ok  labelled polygons modulo rotation: (n-1)! classes: 6 cases
+  ok  n = 3, H = -3/2: a non-polygonal solution: 1 cases
+[topology] all checks passed, 3 s
+exit 0

@@ -1,0 +1,5 @@
+[negative]
+  ok  Prop. (i): non-regular solutions for H < -1: 30 cases
+  ok  pair kernel at H = -1 with c = min <= 1, n = 2500: 2268 cases - smallest V/(cosh(m tau)-1) = 0.7499 at c=1.0, tau=4.0e-9, theta=3.142
+[negative] all checks passed, 10 s
+exit 0

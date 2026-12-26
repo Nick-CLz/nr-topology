@@ -1,0 +1,21 @@
+[negative]
+  ok  Prop. (i): non-regular solutions for H < -1: 30 cases
+  ok  pair kernel at H = -1 with c = min <= 1, n = 3: 210 cases - smallest V/(cosh(m tau)-1) = 0.8333 at c=0.577, tau=3.33e-6, theta=2.094
+  ok  pair kernel at H = -1 with c = min <= 1, n = 4: 350 cases - smallest V/(cosh(m tau)-1) = 0.6531 at c=1.0, tau=0.5, theta=3.142
+  ok  pair kernel at H = -1 with c = min <= 1, n = 5: 385 cases - smallest V/(cosh(m tau)-1) = 0.6925 at c=1.0, tau=0.2, theta=2.513
+  ok  pair kernel at H = -1 with c = min <= 1, n = 6: 539 cases - smallest V/(cosh(m tau)-1) = 0.7038 at c=1.0, tau=0.167, theta=3.142
+  ok  pair kernel at H = -1 with c = min <= 1, n = 7: 539 cases - smallest V/(cosh(m tau)-1) = 0.7167 at c=1.0, tau=0.143, theta=2.693
+  ok  pair kernel at H = -1 with c = min <= 1, n = 8: 693 cases - smallest V/(cosh(m tau)-1) = 0.723 at c=1.0, tau=0.125, theta=3.142
+  ok  pair kernel at H = -1 with c = min <= 1, n = 9: 693 cases - smallest V/(cosh(m tau)-1) = 0.7284 at c=1.0, tau=0.0333, theta=2.793
+  ok  pair kernel at H = -1 with c = min <= 1, n = 10: 847 cases - smallest V/(cosh(m tau)-1) = 0.7308 at c=1.0, tau=0.03, theta=3.142
+  ok  pair kernel at H = -1 with c = min <= 1, n = 11: 847 cases - smallest V/(cosh(m tau)-1) = 0.7333 at c=1.0, tau=0.0273, theta=2.856
+  ok  pair kernel at H = -1 with c = min <= 1, n = 12: 1092 cases - smallest V/(cosh(m tau)-1) = 0.7349 at c=1.0, tau=0.025, theta=3.142
+  ok  pair kernel at H = -1 with c = min <= 1, n = 13: 1092 cases - smallest V/(cosh(m tau)-1) = 0.7366 at c=1.0, tau=0.0231, theta=2.9
+  ok  pair kernel at H = -1 with c = min <= 1, n = 16: 1428 cases - smallest V/(cosh(m tau)-1) = 0.7396 at c=1.0, tau=0.0187, theta=3.142
+  ok  pair kernel at H = -1 with c = min <= 1, n = 21: 1764 cases - smallest V/(cosh(m tau)-1) = 0.7427 at c=1.0, tau=0.0143, theta=2.992
+  ok  pair kernel at H = -1 with c = min <= 1, n = 32: 2772 cases - smallest V/(cosh(m tau)-1) = 0.7458 at c=1.0, tau=3.12e-7, theta=3.142
+  ok  pair kernel at H = -1 with c = min <= 1, n = 61: 2604 cases - smallest V/(cosh(m tau)-1) = 0.7479 at c=1.0, tau=1.64e-7, theta=2.987
+  ok  pair kernel at H = -1 with c = min <= 1, n = 150: 2268 cases - smallest V/(cosh(m tau)-1) = 0.7492 at c=1.0, tau=6.67e-8, theta=3.142
+  ok  pair kernel at H = -1 with c = min <= 1, n = 607: 2268 cases - smallest V/(cosh(m tau)-1) = 0.7498 at c=1.0, tau=1.65e-8, theta=2.992
+[negative] all checks passed, 4 s
+exit 0
