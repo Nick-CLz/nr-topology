@@ -1,28 +1,26 @@
 #!/usr/bin/env python3
-"""Computer checks for paper/main.tex ("Another proof of the Nikolov-Rafailov conjecture and the topology of its solution set").
+"""Computer checks for paper/main.tex ("Another proof of the Nikolov-Rafailov conjecture and the topology of the solution set").
 
-The proofs of Theorems 1.1, 1.2, 1.3, 1.6 do not use a computer, and neither do the proofs of Theorems 1.4 and 1.5 for
-n <= 8 (Remark 8.8) and n >= 30.  For them this script is a safeguard: it recomputes the displayed identities and
-inequalities, exactly (rational arithmetic or computer algebra) where that is possible and with many digits otherwise.
-Only three parts belong to proofs: `shifts` to that of Theorem 9.1 for 6 <= n <= 29 (Section 9.2; shifts -1 <= H < 0),
-`refined` to that of Proposition 8.5(i) for n = 9 and n = 10, and `degrees` to that of Proposition 8.5(ii).
+The proofs of Theorems 1.1-1.6 do not use a computer.  For them this script is a safeguard: it recomputes the displayed
+identities and inequalities, exactly (rational arithmetic or computer algebra) where that is possible and with many digits
+otherwise.  Only two parts belong to a proof: `refined` to that of Proposition 8.5(i) for n = 9 and n = 10, and `degrees` to
+that of Proposition 8.5(ii).  (Theorems 1.1-1.6 and Proposition 8.5 were also verified with Lean, see the folder lean.)
 
     python3 check_proof.py squares     Sections 4 and 5: Q_j, T, G, R, Clausen, inversion, Whipple, kappa_i     (EXACT)
     python3 check_proof.py elementary  Section 5.4: the elementary proof of Proposition 4.1 and its lower bound   (EXACT / NUMERICAL)
     python3 check_proof.py newton [n ...]  Sections 4, 6, 7: signs of the coefficients a_j, rational e^y         (EXACT)
     python3 check_proof.py monotone    Sections 2 and 6: h_k, u, the ODE, signs of the nu-derivatives, Lemma f_0 (NUMERICAL)
     python3 check_proof.py kernel      Theorems 1.2, 7.1, 7.4: cosine sums, pair kernel, real p >= n-1, H > -1    (NUMERICAL)
-    python3 check_proof.py second      Lemma 7.2 and the second proof of Theorem 7.1 (Remark 7.3)                (NUMERICAL)
+    python3 check_proof.py second      Lemma 7.2 and the proof of Theorem 7.1 in Remark 7.3                     (NUMERICAL)
     python3 check_proof.py topology    Section 8: the family Phi, nondegeneracy, orientation, limit systems      (NUMERICAL)
     python3 check_proof.py large [n ...]     Theorem 7.1 for large n (default 607 1500 4000)                     (NUMERICAL)
     python3 check_proof.py negative [n ...]  Section 9: shifts H < 0, explicit identity                          (NUMERICAL)
-    python3 check_proof.py shifts [n ...]    Section 9.2: T(C) positive definite, 0 < C <= 2 (default n = 3..29)  (EXACT, part of the proof)
-    python3 check_proof.py shiftexact  Sections 9.2-9.5: identities, expansions, rational constants              (EXACT / SYMBOLIC)
-    python3 check_proof.py shiftode    Section 9.3: the even and odd solutions, Lemmas 9.4, 9.5, 9.6             (NUMERICAL)
-    python3 check_proof.py shiftproducts  Section 9.5: Lemmas 9.10-9.13, Proposition 9.9                         (EXACT / NUMERICAL)
-    python3 check_proof.py shiftkernel Sections 9.1, 9.4: Proposition 9.2(ii), Lemmas 9.7, 9.8, Theorem 9.1      (NUMERICAL)
-    python3 check_proof.py shifttopology  Section 9.6: Theorem 1.5 and Lemma 9.15                                (NUMERICAL)
-    python3 check_proof.py limits      Section 8.4: Theorem 1.6 and the remarks after it; n <= 5 in Section 9.2       (EXACT / NUMERICAL)
+    python3 check_proof.py short       Section 7.1: Lemmas 7.5 and 7.6, Remark 7.7                                 (SYMBOLIC / EXACT / NUMERICAL)
+    python3 check_proof.py shiftkappa  Section 9.2: Lemma 9.3, constants of Corollary 9.4                          (SYMBOLIC / EXACT / NUMERICAL)
+    python3 check_proof.py shiftproducts  Section 9.3: Lemmas 9.5, 9.6 and Proposition 9.7                         (SYMBOLIC / EXACT / NUMERICAL)
+    python3 check_proof.py shiftkernel Sections 9.1, 9.2, 9.4: Proposition 9.2(ii), Corollary 9.4, Theorem 9.1     (EXACT / NUMERICAL)
+    python3 check_proof.py shifttopology  Section 9.5: Theorem 1.5 and Lemma 9.9                                 (NUMERICAL)
+    python3 check_proof.py limits      Section 8.4: Theorem 1.6 and the remarks after it; the estimate (43)           (EXACT / NUMERICAL)
     python3 check_proof.py refined     Proposition 8.5(i), Lemmas 8.6 and 8.7: the refined pair test               (EXACT / SYMBOLIC / NUMERICAL)
     python3 check_proof.py degrees     Proposition 8.5(ii): the vectors in degree_examples.json                     (EXACT)
     python3 check_proof.py all
@@ -355,7 +353,7 @@ def kernel():
                     assert Fn > -mp.mpf(10) ** (-35) and V > 0
                     worst = min(worst, S / scale); cnt += 1
     report('Theorem 7.1 (eq:core), real p >= n-1', cnt, f'smallest (left - F_n)/(cosh L_0 - 1) = {mp.nstr(worst, 5)}')
-    # Theorem 7.3: V(r,s,theta) > 0 for admissible r != s, real p >= n-1, H > -1
+    # Theorem 7.4: V(r,s,theta) > 0 for admissible r != s, real p >= n-1, H > -1
     cnt = 0; worst = mp.inf
     for n in (2, 3, 5, 8, 13):
         m = n - 1
@@ -505,7 +503,7 @@ def topology():
         classes = {min(tuple((p[(j)] + r) % n for j in range(n)) for r in range(n)) for p in itertools.permutations(range(n))}
         assert len(classes) == factorial(n - 1)
     report('labelled polygons modulo rotation: (n-1)! classes', 6)
-    # n = 3: the statement is true exactly for H >= -1 (Remark in Section 9)
+    # n = 3: the statement is true exactly for H >= -1 (Remark 8.9)
     H = mp.mpf('-1.5'); R = mp.sqrt(-1 - H); w = mp.expjpi(mp.mpf(2) / 3)
     x = [R, R * w, -R * w ** 2]
     assert max(abs(v) for v in E(x, H, 2)) < mp.mpf(10) ** (-35)
@@ -607,77 +605,6 @@ def negative():
         assert worst[0] > mp.mpf(1) / 2
         report(f'pair kernel at H = -1 with c = min <= 1, n = {n}', cnt, f'smallest V/(cosh(m tau)-1) = {mp.nstr(worst[0], 4)} at {worst[1]}')
 
-def shifts():
-    """Section 9.2 (Theorem 9.1 for n <= 29).  T(C): symmetric Toeplitz matrix of order m = n-1, diagonal 1/m, entries P_k(C) = beta_k(C)/(m^2-k^2) for |i-j| = k >= 1,
-       beta_k = C g_k'(C)/g_k(C) = m C g_k^{(m-1)}(C)/g_k^{(m)}(C), g_k^{(m)}(C) = [w^k](C+w+1/w)^m.  Claim: positive definite for 0 < C <= 2.
-       (0,2] is covered by intervals [a,b] with dyadic end points.  P_k is nondecreasing in C.  With integers lo_k <= S P_k(a), hi_k >= S P_k(b), S = 2^60,
-       mid = lo + hi, rad = hi - lo we have 2S T(C) = Mid + E with |E_ij| <= rad_|i-j| for all C in [a,b], hence |E|_2 <= rho = max row sum of rad;
-       Mid - rho I is shown to be positive definite by fraction-free elimination (integers only)."""
-    S = 2 ** 60
-    coef = lambda m: [[factorial(m) // (factorial(l) * factorial(l + k) * factorial(m - 2 * l - k)) for l in range((m - k) // 2 + 1)] for k in range(m + 1)]
-    def bounds(m, c, c1, A, D, S):                              # floor and ceiling of S P_k(A/D), 1 <= k < m
-        pa = [1]; pd = [1]
-        for _ in range(m): pa.append(pa[-1] * A); pd.append(pd[-1] * D)
-        lo = [None]; hi = [None]
-        for k in range(1, m):
-            N0 = sum(q * pa[m - 2 * l - k] * pd[2 * l] for l, q in enumerate(c[k])); N1 = sum(q * pa[m - 1 - 2 * l - k] * pd[2 * l] for l, q in enumerate(c1[k]))
-            num, den = S * m * A * N1, (m * m - k * k) * N0
-            lo.append(num // den); hi.append(-((-num) // den))
-        return lo, hi
-    def posdef(M):                                              # all leading principal minors positive (Bareiss elimination, upper triangle)
-        prev = 1
-        for k in range(len(M)):
-            p, Mk = M[k][k], M[k]
-            if p <= 0: return False
-            for i in range(k + 1, len(M)):
-                q, Mi = Mk[i], M[i]
-                for j in range(i, len(M)): Mi[j] = (Mi[j] * p - q * Mk[j]) // prev
-            prev = p
-        return True
-    assert posdef([[2, 1], [1, 2]]) and not posdef([[1, 2], [2, 1]]) and not posdef([[1, 1, 0], [1, 2, 3], [0, 3, 1]])
-    out = []
-    for n in ([int(a) for a in sys.argv[2:]] or range(3, 30)):
-        m = n - 1; c, c1 = coef(m), coef(m - 1); D = 2 ** 24; a = 0; h = D // 8; steps = 0
-        lo = [None] + [0 if (m - k) % 2 == 0 else S // (m * m - k * k) for k in range(1, m)]                       # limits for C -> 0: beta_k -> 0 or 1
-        while a < 2 * D:
-            b = min(2 * D, a + h); lb, hb = bounds(m, c, c1, b, D, S)
-            mid = [2 * (S // m)] + [lo[k] + hb[k] for k in range(1, m)]; rad = [2] + [hb[k] - lo[k] for k in range(1, m)]
-            assert min(rad) >= 0
-            rho = max(sum(rad[abs(i - j)] for j in range(m)) for i in range(m))
-            if posdef([[mid[abs(i - j)] - (rho if i == j else 0) for j in range(m)] for i in range(m)]): steps += 1; a, lo = b, lb; h = max(1, 5 * h // 4)
-            else:
-                h //= 2
-                if h == 0: raise AssertionError(f'n = {n}: no certificate near C = {a / D}')
-        lt, ht = bounds(m, c, c1, 2, 1, S); assert all(x <= S / F(2 * m - 1) <= y for x, y in zip(lt[1:], ht[1:]))          # beta_k(2) = (m^2-k^2)/(2m-1)
-        out.append(steps)
-    report('T(C) positive definite for 0 < C <= 2', len(out), f'numbers of intervals {out}')
-    # n = 30: T(0.745) has a negative direction v (integers, found by inverse iteration, checked exactly)
-    m = 29; S2 = 10 ** 60; lo, hi = bounds(m, coef(m), coef(m - 1), 149, 200, S2); P = [1 / m] + [x / S2 for x in lo[1:]]
-    v = [(-1.0) ** i * (1 + i % 3) for i in range(m)]
-    for _ in range(12):
-        M = [[P[abs(i - j)] + (0.0007 if i == j else 0) for j in range(m)] + [v[i]] for i in range(m)]
-        for k in range(m):
-            q = max(range(k, m), key=lambda i: abs(M[i][k])); M[k], M[q] = M[q], M[k]
-            for i in range(m):
-                if i != k: f = M[i][k] / M[k][k]; M[i] = [x - f * z for x, z in zip(M[i], M[k])]
-        v = [M[i][m] / M[i][i] for i in range(m)]; t = max(map(abs, v)); v = [x / t for x in v]
-    w = [round(x * 10 ** 9) for x in v]
-    upper = F(S2, m) * sum(x * x for x in w) + sum(w[i] * w[j] * (hi if w[i] * w[j] > 0 else lo)[abs(i - j)] for i in range(m) for j in range(m) if i != j)
-    assert upper < 0
-    report('n = 30: T(0.745) is not positive semidefinite', 1, f'v^T T v / |v|^2 <= {float(upper / S2 / sum(x * x for x in w)):.3e}')
-    # the expansion of V behind the criterion, and monotonicity of beta_k, numerically
-    import mpmath as mp
-    mp.mp.dps = 40; rnd = random.Random(3); worst = mp.mpf(0)
-    for t in range(150):
-        n = rnd.randint(3, 12); m = n - 1; c1 = mp.mpf(rnd.choice([.05, .4, .9, 1.5, 2, 3])) * mp.mpf(rnd.random()) + mp.mpf('.01'); tau = mp.mpf(rnd.choice([.05, .3, 1, 2])) * mp.mpf(rnd.random()) + mp.mpf('.001')
-        g = lambda X: [mp.fsum(q * X ** (m - 2 * l - k) for l, q in enumerate(cf)) for k, cf in enumerate(coef(m))]
-        L = [mp.log(x / z) for x, z in zip(g(c1 * mp.e ** tau), g(c1))]; th = mp.mpf(rnd.uniform(0, 3.2)); ck = lambda k: 1 - mp.mpf(k) / n
-        V = mp.cosh(m * tau) + 2 * mp.fsum(ck(k) * mp.cosh(L[k]) * mp.cos(k * th) for k in range(1, m + 1)); Fn = 1 + 2 * mp.fsum(ck(k) * mp.cos(k * th) for k in range(1, m + 1))
-        P = [tau / m] + [L[k] / (m * m - k * k) for k in range(1, m)]
-        terms = [((m * m * P[0]) ** (2 * i) + 2 * mp.fsum(ck(k) * ((m * m - k * k) * P[k]) ** (2 * i) * mp.cos(k * th) for k in range(1, m))) / mp.factorial(2 * i) for i in range(1, 60)]
-        assert min(terms) > -mp.mpf(10) ** (-30); worst = max(worst, abs(V - Fn - mp.fsum(terms)) / V); assert worst < mp.mpf(10) ** (-30)
-    report('V = F_n + sum of Schur powers at H = -1, all terms >= 0', 150, f'largest relative error {mp.nstr(worst, 3)}')
-
 def elementary():
     """Proposition 5.4 (second, elementary proof of Q_j >= 0): the two formulas, the chain g_0 >= ... >= g_N > 0, the identity in its proof, and the bound."""
     import sympy as sp
@@ -738,376 +665,231 @@ def elementary():
                 assert Q >= Q0 * c ** ex; cnt += 1
     report('Q_j(theta) >= Q_j(0) cos(theta/2)^(2n(m-j)/j) at rational points (exact)', cnt)
 
-# ---------------------------------------------------------------- Section 9, n >= 30: the even solution and the chain of lemmas
-def _series(mp, m, z, nu, odd=False, order=2):
-    """The series of Lemma 9.4(i) with Taylor coefficients in nu:  g_e (odd=False) or g_o / C (odd=True), 0 <= z = C^2/4 < 1.
-       Returns (g, b): g = [value, d/dnu, (1/2) d^2/dnu^2] of the series, b = the same for b_e = C d/dC log g_e (or for b_o)."""
-    z = mp.mpf(z); nu = mp.mpf(nu); sh = 1 if odd else 0
-    T = [mp.mpf(1)] + [mp.mpf(0)] * order; G0 = list(T); G1 = [mp.mpf(0)] * (order + 1)
-    s = 0; tol = mp.mpf(10) ** (-mp.mp.dps - 6); smin = (m + mp.sqrt(abs(nu))) / 2 + 3
-    while True:
-        f = (m - sh - 2 * s) ** 2 - nu; q = z / ((2 * s + 1 + sh) * (2 * s + 2 + sh))
-        T = [(T[i] * f - (T[i - 1] if i else 0)) * q for i in range(order + 1)]; s += 1
-        for i in range(order + 1): G0[i] += T[i]; G1[i] += s * T[i]
-        if s > smin and max(abs(x) for x in T) * (s + 1) < tol * abs(G0[0]) * (1 - z): break
-        assert s < 400000
-    i0 = 1 / G0[0]; inv = [i0, -G0[1] * i0 * i0 if order else 0, (G0[1] * G0[1] - G0[2] * G0[0]) * i0 ** 3 if order > 1 else 0][:order + 1]
-    b = [2 * sum(G1[j] * inv[i - j] for j in range(i + 1)) for i in range(order + 1)]
-    if odd: b[0] += 1
-    return G0, b
+# ---------------------------------------------------------------- Section 7.1: the shorter proof; Section 9: shifts -1 <= H < 0
+def short():
+    """Section 7.1, the shorter proof of Theorem 7.1: the formula for b_k (SYMBOLIC), the identity at the minimum, b_k >= 0, q >= 0, the equation and the recursion for g_{m,k},
+       membership of beta_{m,.}(C) and of products and quotients in the cone K_m (EXACT), all for small m; the integral formula of Remark 7.7 for real p (NUMERICAL)."""
+    import sympy as sp
+    m, j, k, q = sp.symbols('m j k q', positive=True); D = (m - j) * (m + 2)
+    q1 = (m - j - k) * (m + k + 1) / ((m + 1 - k) * (m - j + k + 1)) * q; q2 = (m - j - k - 1) * (m + k + 2) / ((m - k) * (m - j + k + 2)) * q1
+    R = (j + 1) * (k + 1) * (k + 2) * (2 * k + 1) + (m - j) * (m - k) * (m - j - k)
+    assert sp.cancel((D - j * k) * q - 2 * D * q1 + (D + j * (k + 2)) * q2 - 2 * j * k * R * q / ((m - k) * (m + 1 - k) * (m - j + k + 1) * (m - j + k + 2))) == 0
+    report('Lemma 7.5(iv): the formula for b_k', 1, 'SYMBOLIC'); cnt = 0
+    P = lambda m, j, k: 1 if j == 0 else P(m, j - 1, k) * ((m - j + 1) ** 2 - k * k)
+    for m in range(1, 31):
+        for j in range(m + 1):
+            q = [(m + 1 - k) * P(m, j, k) for k in range(m + 1)] + [0, 0]; D = (m - j) * (m + 2)
+            assert all((v > 0) == (k <= m - j) and v >= 0 for k, v in enumerate(q[:-2])) and all(P(m, j, k) == factorial(j) ** 2 * comb(m - k, j) * comb(m + k, j) for k in range(m + 1))
+            if j == m: continue
+            b = [(D - j * k) * q[k] - 2 * D * q[k + 1] + (D + j * (k + 2)) * q[k + 2] for k in range(m + 1)]; assert min(b) >= 0
+            assert b[m] == (D if j == 0 else 0) and all((m + 1 - k) * (m - j + k + 1) * q[k + 1] == (m - j - k) * (m + k + 1) * q[k] and (m - k) * (m - j + k + 2) * q[k + 2] == (m - j - k - 1) * (m + k + 2) * q[k + 1] for k in range(m))
+            # both sides of the identity as Laurent polynomials in w = e^{i theta}: 1 - cos = 1 - (w + 1/w)/2, sin * q' = -sum_k k q_k (cos (k-1)theta - cos (k+1)theta)
+            co = lambda d, r, c: d.__setitem__(abs(r), d.get(abs(r), 0) + c)                                                       # coefficients of cos(r theta), doubled to stay in the integers
+            lhs = {}; rhs = {}
+            for r in range(m + 1):
+                c = q[r] * (1 if r == 0 else 2); co(lhs, r, 2 * D * c); co(lhs, r + 1, -D * c); co(lhs, r - 1, -D * c)
+                if r: co(lhs, r - 1, -2 * j * r * q[r]); co(lhs, r + 1, 2 * j * r * q[r])
+            for r in range(m + 1): co(rhs, 0, 2 * b[r]); co(rhs, r + 1, -2 * b[r])
+            assert all(lhs.get(r, 0) == rhs.get(r, 0) for r in range(m + 2)); cnt += 1
+    report('Lemma 7.5(iv): the identity at the minimum, b_k >= 0, and P_{m,j} = j!^2 binom(m-k,j) binom(m+k,j), m <= 30', cnt, 'EXACT')
+    def newton(f):                                                                      # Newton coefficients a_0, ..., a_m of f on {0..m} with respect to P_{m,j}
+        m = len(f) - 1; f = list(f); out = []
+        for s in range(m, -1, -1):
+            out.append(f[s]); f = [(f[k] - f[s]) / F(s * s - k * k) for k in range(s)]
+        return out
+    rnd = random.Random(31); cnt = 0
+    for m in range(1, 13):
+        for _ in range(12):
+            mk = lambda: [sum(a * P(m, j, k) for j, a in enumerate(A)) for A in [[F(rnd.randint(0, 5), rnd.randint(1, 9) * factorial(j) ** 2) for j in range(m + 1)]] for k in range(m + 1)]
+            f, g = mk(), mk(); assert min(newton(f)) >= 0 and min(newton(f[:-1])) >= 0 and min(newton([x * y for x, y in zip(f, g)])) >= 0
+            a = max(f) + F(rnd.randint(1, 9), 7); assert min(newton([1 / (a - x) for x in f])) >= 0; cnt += 1
+    report('Lemma 7.5(i)-(iii) for random elements of K_m, m <= 12', cnt, 'EXACT'); cnt = 0
+    for C in (F(2), F(201, 100), F(5, 2), F(7), F(60)):
+        g = [F(1)]; be = [F(0)]
+        for m in range(0, 26):
+            o = g + [F(0), F(0)]; new = [C * o[0] + 2 * o[1]] + [C * o[k] + o[k - 1] + o[k + 1] for k in range(1, m + 2)]
+            nb = [C * (m + 1) * (g[k] if k <= m else 0) / new[k] for k in range(m + 2)]
+            assert nb == [((m + 1) ** 2 - k * k) / (2 * m + 1 - (1 - 4 / C ** 2) * be[k]) for k in range(m + 1)] + [0] and min(newton(nb)) >= 0; g, be = new, nb; cnt += 1
+    assert min(newton([v for v in (lambda C: [C * (4 * C ** 3 + 24 * C) / (C ** 4 + 12 * C * C + 6), C * (12 * C * C + 12) / (4 * C ** 3 + 12 * C), C * 12 * C / (6 * C * C + 4), F(1), F(0)])(F(1, 2))])) < 0
+    report('Lemma 7.6: the recursion, and beta_{m,.}(C) in K_m for C = 2, 2.01, 5/2, 7, 60, m <= 26 (not for C = 1/2, m = 4)', cnt + 1, 'EXACT')
+    # ---- Remark 7.7: b(y;k^2) - b(y;lam^2) as an integral, for real p; b = d/dy log u, u as in (28)
+    import mpmath as mp; mp.mp.dps = 25; worst = mp.mpf(0); cnt = 0
+    u = lambda p, ka, y: mp.e ** ((p - ka) * y) * mp.hyp2f1(-p, ka - p, ka + 1, mp.e ** (-2 * y))
+    b = lambda p, ka, y: mp.diff(lambda t: mp.log(u(p, ka, t)), y)
+    for p, k, lam, y in ((mp.mpf('2.5'), 0, 1, mp.mpf('.7')), (mp.mpf('2.5'), 1, 2, mp.mpf('.3')), (mp.mpf('4.3'), 2, mp.mpf('4.3'), mp.mpf('.5')), (mp.mpf('4.3'), 0, 3, mp.mpf('1.5')), (mp.mpf(3), 1, 3, mp.mpf('.9'))):
+        psi = lambda ka, v: u(p, ka, v) / mp.sinh(v) ** p
+        f = lambda v: (mp.sinh(y) / mp.sinh(v)) ** p * psi(lam, v) / psi(lam, y) * u(p, k, v) / u(p, k, y)
+        rhs = (lam * lam - k * k) * mp.quad(f, [y, y + .5, y + 1, y + 2, y + 4, y + 8, y + 16, y + 40]); lhs = b(p, k, y) - b(p, lam, y)
+        worst = max(worst, abs(lhs / rhs - 1)); cnt += 1
+    assert worst < 1e-12; report('Remark 7.7: the difference b(y;k^2) - b(y;lambda^2) as an integral, real p', cnt, f'largest relative error {mp.nstr(worst, 2)}')
 
-def _sig(mp, m, z, nu):
-    """b = b_e(C;nu), d_nu b, sigma = -(m^2-nu) d_nu log b, d_nu sigma   (z = C^2/4)."""
-    g, b = _series(mp, m, z, nu); v = m * m - mp.mpf(nu); b0, b1, b2 = b[0], b[1], 2 * b[2]
-    return b0, b1, -v * b1 / b0, b1 / b0 - v * (b2 * b0 - b1 * b1) / (b0 * b0)
-
+# ---------------------------------------------------------------- Section 9: the algebraic approximation of beta_k and the pair kernel for C_2 < 2
 def _gpoly(m):
     return [[factorial(m) // (factorial(l) * factorial(l + k) * factorial(m - 2 * l - k)) for l in range((m - k) // 2 + 1)] for k in range(m + 1)]
 
-def shiftexact():
-    """Section 9 (EXACT / SYMBOLIC): the identities and the rational constants in Lemmas 9.3, 9.4, 9.5, 9.6, 9.8, 9.12, 9.13 and in Section 9.2."""
-    import sympy as sp
-    cnt = 0
-    # --- Lemma 9.4: recurrence of the coefficients gamma_{k,l}; g_k(2) and beta_k(2) (Lemma 9.3)
-    for m in range(1, 41):
-        gp = _gpoly(m)
-        for k in range(m + 1):
-            for l in range(1, (m - k) // 2 + 1):
-                j = m - 2 * l - k
-                assert 4 * (j + 1) * (j + 2) * gp[k][l - 1] == ((m - j) ** 2 - k * k) * gp[k][l]; cnt += 1
-            g2 = sum(q * 2 ** (m - 2 * l - k) for l, q in enumerate(gp[k])); d2 = sum(q * (m - 2 * l - k) * 2 ** (m - 2 * l - k) for l, q in enumerate(gp[k]))
-            assert g2 == comb(2 * m, m + k) and F(d2, g2) == F(m * m - k * k, 2 * m - 1); cnt += 1
-    report('Lemma 9.4(ii) recurrence for gamma_{k,l}; g_k(2) = binom(2m,m+k), beta_k(2) = (m^2-k^2)/(2m-1)', cnt)
-    # --- Section 9.2, n <= 4
-    for n, val in ((3, F(2, 3)), (4, F(2, 9))):
-        m = n - 1; assert 1 - 2 * sum(F(n - k, n) * F((m - k) ** 2, m * m) for k in range(1, m)) == val
-    report('Section 9.2: the brackets 2/3 (n = 3) and 2/9 (n = 4)', 2)
-    # --- the differential equation: Liouville form, Riccati equation, Wronskian (Lemma 9.4 and (42))
-    C, nu, m, phi, g0, g1 = sp.symbols('C nu m phi g0 g1')
-    g2 = ((2 * m - 1) * C * g1 - (m * m - nu) * g0) / (C * C - 4)                     # g'' from (41)
-    s, c = sp.sin(phi), sp.cos(phi)
-    Psi2 = s ** (-m) * (4 * s * s * g2 + (4 * m - 2) * c * g1 + m * (m + 1) * g0 * c * c / (s * s) + m * g0)   # second derivative of g(2 cos phi)/sin^m phi (chain rule)
-    assert sp.simplify((Psi2 - (m * (m + 1) / (s * s) - nu) * g0 * s ** (-m)).subs(C, 2 * c)) == 0
-    G = sp.Function('G'); ph = sp.symbols('ph')
-    chain = sp.diff(G(2 * sp.cos(ph)) / sp.sin(ph) ** m, ph, 2)
-    chain = chain.subs({q: sp.Symbol('G%d' % q.expr.derivative_count) for q in chain.atoms(sp.Subs)}).subs(G(2 * sp.cos(ph)), sp.Symbol('G0'))
-    assert not chain.atoms(sp.Subs) and {sp.Symbol('G0'), sp.Symbol('G1'), sp.Symbol('G2')} <= chain.free_symbols
-    mine = sp.sin(ph) ** (-m) * (4 * sp.sin(ph) ** 2 * sp.Symbol('G2') + (4 * m - 2) * sp.cos(ph) * sp.Symbol('G1') + m * (m + 1) * sp.Symbol('G0') * sp.cos(ph) ** 2 / sp.sin(ph) ** 2 + m * sp.Symbol('G0'))
-    assert sp.simplify(chain - mine) == 0
-    b = sp.symbols('b'); rho = 4 / C ** 2 - 1; v = m * m - nu
-    bdot = C * sp.diff(C * g1 / g0, C) + C * (C * g2 / g0 - C * g1 ** 2 / g0 ** 2)                              # C d/dC (C g'/g), with g0' = g1, g1' = g2
-    assert sp.simplify((rho * bdot - (v - rho * b * b - (2 * m - 1 - rho) * b)).subs(g1, b * g0 / C)) == 0
-    W = sp.Function('W')(C)
-    assert sp.simplify(((C * C - 4) * sp.diff((1 - C * C / 4) ** (m - sp.Rational(1, 2)), C) - (2 * m - 1) * C * (1 - C * C / 4) ** (m - sp.Rational(1, 2)))) == 0
-    report('Lemma 9.4(iii),(iv) and (42): Liouville form, Riccati equation, Wronskian (symbolic)', 4)
-    # --- Lemma 9.5 and 9.6: the auxiliary equations and the values at the barriers (symbolic); notation of the paper
-    z, v, m = sp.symbols('z v m', positive=True); rho = (1 - z) / z
-    dot = lambda f: sp.simplify(2 * z * sp.diff(f, z))
-    assert sp.simplify(dot(rho) + 2 * (rho + 1)) == 0
-    b, eta, epsv, E_, vp = sp.symbols('b eta epsv E_ f3', positive=True)
-    rb = v - rho * b ** 2 - (2 * m - 1 - rho) * b                                     # rho * dot b            (42)
-    reta = 1 - (2 * rho * b + 2 * m - 1 - rho) * eta                                  # rho * dot eta          (44)
-    assert sp.simplify(sp.diff(rb, v) + sp.diff(rb, b) * eta - reta) == 0             # (44) is the v-derivative of (42)
-    om = b * sp.sqrt(rho / v); rom = om * (rb / b - (rho + 1))                        # rho * dot varpi
-    assert sp.simplify(rom - (sp.sqrt(rho * v) * (1 - om ** 2) - 2 * m * om)) == 0    # (45)
-    assert sp.simplify(rom - sp.sqrt(rho / v) * (v - rho * b * b - 2 * m * b)) == 0
-    c0 = (2 * m + 1) / sp.Integer(3); U = v / (rho + c0)
-    assert sp.simplify((rho * dot(U) - rb.subs(b, U)) * (rho + c0) ** 2 / v - (rho * (v + 2 * m + 1 - 3 * c0) + c0 * (2 * m - 1 - c0))) == 0      # Step 4
-    assert sp.simplify((rho * dot(U) - rb.subs(b, U)) * (rho + c0) ** 2 / v - (rho * v + c0 * (4 * m - 4) / 3)) == 0
-    eps = b / (v * eta) - 1; reps = (1 + eps) * (rb / b - reta / eta)
-    assert sp.simplify(reps - (1 + eps) * (rho * b - v * eps / b)) == 0               # (47)
-    reps_s = (1 + E_) * (rho * b - v * E_ / b)
-    assert sp.simplify(-reps_s.subs(E_, 1) - 2 * (v - rho * b * b) / b) == 0          # Step 5, at eps = 1
-    Gam = sp.symbols('Gamma', positive=True)
-    assert sp.simplify(-reps_s.subs(E_, Gam) - (1 + Gam) * (v * Gam - rho * b * b) / b) == 0        # Step 6
-    rf2 = 2 * rho * (rho + 1) * b ** 2 - (2 * rho * b + m) * rb                       # rho * dot f_2, f_2 = v - rho b^2 - m b
-    assert sp.simplify(rf2.subs(v, b * (rho * b + m)) - m * b * (2 * rho * b + m - 1 - rho)) == 0  # Step 7
-    assert sp.simplify((rom - reps_s).subs(E_, om) - 2 * sp.sqrt(rho / v) * (v - rho * b * b - m * b)) == 0     # Step 8
-    eta_s = b / (v * (1 + E_)); d_v = lambda e: sp.diff(e, v) + sp.diff(e, b) * eta_s + sp.diff(e, E_) * epsv
-    N = (v / b) * (1 + 2 * E_) - rho * b
-    assert sp.simplify(d_v(reps_s) + N * epsv - (om ** 2 - E_ ** 2) / b) == 0         # (48)
-    rf3 = reps_s / v - (-N * epsv + (om ** 2 - E_ ** 2) / b)
-    assert sp.simplify(rf3.subs(epsv, E_ / v - vp) + N * vp - 2 * E_ ** 2 / b) == 0   # (49)
-    bo = sp.symbols('bo', positive=True); rbo = v - rho * bo ** 2 - (2 * m - 1 - rho) * bo
-    assert sp.simplify(rbo - rb + (bo - b) * (rho * (2 * b + (bo - b)) + 2 * m - 1 - rho)) == 0 and sp.simplify((rbo - rb).subs(bo, b + 1) + (2 * rho * b + 2 * m - 1)) == 0   # Lemma 9.6
-    report('Lemma 9.5 and 9.6: equations (44), (45), (47), (48), (49) and the values at the barriers (symbolic)', 14)
-    # expansions (43) and the leading terms used in the proof
-    def ser_g(odd, K=6):
-        term, tot = sp.Integer(1), sp.Integer(1)
-        for s_ in range(1, K):
-            base = (m - 2 * (s_ - 1)) if not odd else (m - 1 - 2 * (s_ - 1))
-            term = term * (base ** 2 - (m ** 2 - v)); tot += term * z ** s_ / sp.factorial(2 * s_ + (1 if odd else 0))
-        return tot
-    ser = lambda f, k=4: sp.series(f, z, 0, k).removeO()
-    bs = ser(2 * z * sp.diff(sp.log(ser_g(False)), z), 5); bos = ser(1 + 2 * z * sp.diff(sp.log(ser_g(True)), z), 4)
-    es = ser(bs / (v * sp.diff(bs, v)) - 1, 4); f3s = sp.expand(es / v - sp.diff(es, v)); f1s = ser(v * z / (1 - (1 - c0) * z) - bs, 4); ds = sp.expand(bos - bs)
-    assert sp.simplify(bs.coeff(z, 1) - v) == 0 and sp.simplify(bs.coeff(z, 2) + v * (v + 2 * m - 2) / 3) == 0
-    assert sp.simplify(bos.coeff(z, 0) - 1) == 0 and sp.simplify(bos.coeff(z, 1) - ((m - 1) ** 2 - (m * m - v)) / 3) == 0
-    assert sp.simplify(sp.diff(bs, v).coeff(z, 1) - 1) == 0 and sp.simplify(es.coeff(z, 1) - v / 3) == 0
-    assert sp.simplify(f3s.coeff(z, 1)) == 0 and sp.simplify(f3s.coeff(z, 2) - 2 * v / 45) == 0
-    assert sp.simplify(f1s.coeff(z, 1)) == 0 and sp.simplify(f1s.coeff(z, 2) - v ** 2 / 3) == 0
-    assert ds.coeff(z, 0) == 1 and sp.simplify(ds.coeff(z, 1) + (2 * v + 2 * m - 1) / 3) == 0
-    report('expansions (43) and the leading terms of eta, eps, f_1, f_3, b_o - b_e at z = 0 (symbolic)', 9)
-    # --- Lemma 9.8: the two polynomial identities, the bound for Sigma_2, the brackets with the exact sums
-    M_ = sp.symbols('M_', positive=True); n_ = M_ + 1; b0_ = M_ ** 2 / (2 * M_ - 1)
-    assert sp.simplify(M_ * (M_ - b0_) - M_ ** 2 * (2 * M_ + 3) / (6 * n_) - M_ ** 2 * (2 * M_ ** 2 - 4 * M_ - 3) / (6 * n_ * (2 * M_ - 1))) == 0
-    assert sp.simplify((M_ ** 2 - b0_ ** 2) / 2 - M_ ** 2 * (2 * M_ + 3) / (6 * n_) - M_ ** 3 * (M_ ** 2 - 7 * M_ + 1) / (6 * n_ * (2 * M_ - 1) ** 2)) == 0
-    assert sp.simplify(M_ * (M_ - b0_) - M_ ** 2 * (M_ - 1) / (2 * M_ - 1)) == 0 and sp.simplify((M_ ** 2 - b0_ ** 2) / 2 - M_ ** 2 * (3 * M_ - 1) * (M_ - 1) / (2 * (2 * M_ - 1) ** 2)) == 0
-    cnt = 0; first = None
-    for m in range(2, 3001):
-        n = m + 1; b0 = F(m * m, 2 * m - 1)
-        S2 = sum(F(n - k, n) * (m - k) for k in range(1, m) if (m - k) % 2); S1 = sum(F(n - k, n) * F(m * m - k * k, 2 * m - 1) for k in range(1, m) if (m - k) % 2)
-        assert S1 <= S2 <= F(m * m * (2 * m + 3), 12 * n)
-        good = F(m * m - b0 * b0, 2) - 2 * S1 > 0 and m * (m - b0) - 2 * S2 > 0
-        if m >= 7: assert good and m * m - 7 * m + 1 > 0 and 2 * m * m - 4 * m - 3 > 0
-        if good and first is None: first = m
-        if not good: first = None
-        cnt += 1
-    report('Lemma 9.8: identities; Sigma_1 <= Sigma_2 <= m^2(2m+3)/(12n); both brackets positive', cnt, f'm = 2..3000; with the exact sums the brackets are positive from m = {first} on')
-    # --- Lemma 9.12 (symbolic): the identity (56) for J = 2 and generic functions A_1, A_2
-    x, a, s0 = sp.symbols('x a sigma0'); A1, A2 = sp.Function('A1')(x), sp.Function('A2')(x); t = 1 - x * x
-    A = A1 * A2; om_ = (1 - a * x) * A; sg = -t * sp.diff(A1, x) / (2 * x * A1) - t * sp.diff(A2, x) / (2 * x * A2); D = (1 - a * x) / t; U = 2 * a * x - 1 + 2 * x * x * D * sg; mu = s0 + (sg - s0) / x ** 2
-    lhs = sp.diff(-sp.diff(om_, x) - 2 * s0 * x * om_, x); rhs = -(2 * x * A / t) * (a * sg + x * mu * U - 2 * x * D * (sg + t * sp.diff(sg, x) / (2 * x)))
-    assert sp.simplify(sp.expand(sp.simplify(lhs - rhs))) == 0
-    assert sp.simplify(sp.diff(om_, x) + A * (a + 2 * x * D * sg)) == 0 and sp.simplify(sp.diff(x * om_, x) + A * U) == 0
-    report('Lemma 9.12: identity (56), omega\' and (x omega)\' (symbolic, J = 2)', 3)
-    # --- Lemma 9.13: polynomial identities and rational constants
-    x, a = sp.symbols('x a'); t = 1 - x * x; D = (1 - a * x) / t; dl = 1 - a
-    P = 1 - 3 * x + x ** 2 + 4 * x ** 3; R = 1 + 4 * x ** 2 - 4 * x ** 4
-    E_half = a * (1 + 2 * x * x) - x - 2 * x * D * (2 - sp.Rational(1, 2) * (1 + 2 * x * x))
-    assert sp.expand(sp.simplify(t * E_half) - (a - 4 * x + 4 * a * x ** 2 + 3 * x ** 3 - 4 * a * x ** 4)) == 0
-    assert sp.expand(sp.simplify(t * E_half) - ((1 - x) * P - dl * R)) == 0 and sp.expand(R - (2 - (2 * x * x - 1) ** 2)) == 0
-    assert sp.expand(P - sp.Rational(64, 343) - sp.Rational(3, 49) * x - (x - sp.Rational(3, 7)) ** 2 * (4 * x + sp.Rational(31, 7))) == 0
-    sgm, q_, s2 = sp.symbols('sigma q s2'); Uu = 2 * a * x - 1 + 2 * x * x * D * sgm
-    assert sp.simplify(a * sgm + x * sgm * Uu - 2 * x * D * (2 * sgm - s2) - (sgm * (a * (1 + 2 * x * x) - x) - 2 * x * D * (2 * sgm - s2 - x * x * sgm ** 2))) == 0       # case U >= 0
-    assert sp.simplify(a - sp.Rational(3, 2) * x * (1 - 2 * a * x - 2 * x * x * D) - 3 * x * D - (a - sp.Rational(9, 2) * x + 6 * a * x * x)) == 0                         # case U < 0
-    w_, th_ = sp.symbols('w theta_m'); assert sp.simplify(2 - (3 - 2 * w_ * th_) / (1 + w_) - (2 * w_ + 2 * w_ * th_ - 1) / (1 + w_)) == 0
-    Pf = lambda q: 1 - 3 * q + q * q + 4 * q ** 3; Rf = lambda q: 1 + 4 * q * q - 4 * q ** 4
-    assert Pf(F(3, 5)) == F(53, 125) and Pf(F(5, 6)) == F(163, 108) and Rf(F(5, 6)) == F(599, 324) and 12 * F(3, 7) ** 2 + 2 * F(3, 7) - 3 == F(3, 49)
-    assert F(2, 5) * F(64, 343) - F(1, 15) == F(41, 5145) > 0 and F(1, 6) * F(53, 125) - F(1, 15) == F(1, 250) and F(4, 3) * F(163, 108) - F(599, 324) == F(53, 324)
-    assert F(14, 5) * F(29, 30) - 1 == F(128, 75) and 1 + F(22, 5) * F(3, 8) == F(53, 20) and F(128, 75) - F(53, 20) * F(3, 5) == F(7, 60) and F(81, 4) < 24 * F(29, 30) ** 2
-    assert F(8 * 29 + 4, 3 * 29 * 29) == F(236, 2523) < F(1, 10)
-    for m in range(29, 5000):
-        assert F(4 * m + 2, 3 * m * m) > F(4, 3 * (m + 1)) and F(3 * m * m, (m + 1) * (8 * m + 4)) < F(3, 8) and F(8 * m + 4, 3 * m * m) <= F(236, 2523)
-    report('Lemma 9.13: polynomial identities and all rational constants of the proof', 20)
+def _gval(m, C):
+    """g_{m,k}(C), k = 0..m, by the recursion in m (all terms positive); works for floats, mpf and arrays"""
+    g = [C ** 0]
+    for i in range(m):
+        o = g + [0 * C, 0 * C]; g = [C * o[0] + 2 * o[1]] + [C * o[k] + o[k - 1] + o[k + 1] for k in range(1, i + 2)]
+    return g
 
-def _lemma913(m, x, sig):
-    """left-hand side of Lemma 9.13 for rational data (exact)."""
-    a = F(m, m + 1); t = 1 - x * x; D = (1 - a * x) / t; s = sum(sig); U = 2 * a * x - 1 + 2 * x * x * D * s
-    mus = sum(q * (1 + t - q) / (1 - x * x * q) for q in sig); qq = sum(q * (2 - q) for q in sig)
-    return a * s + x * min(s * U, mus * U) - 2 * x * D * qq
+def _beta(m, C):
+    """beta_{m,k}(C) = m C g_{m-1,k}(C) / g_{m,k}(C), k = 0..m"""
+    a, b = _gval(m, C), _gval(m - 1, C)
+    return [m * C * y / x for x, y in zip(a, b)] + [0 * C]
+
+def shiftkappa():
+    """Section 9.2: the differential equation and the recursion (EXACT); the identities for kappa, (47), (48) and those in the proof of Lemma 9.3 (SYMBOLIC); the induction in
+       part (ii) and the constants in the proof of Corollary 9.4 (EXACT); |beta_{m+1,k} - beta_{m,k}| <= 1 and both parts of Lemma 9.3 on a grid (NUMERICAL)."""
+    import sympy as sp, numpy as np
+    cnt = 0
+    for m in range(1, 41):                                            # the equation for the coefficients; the recursion for g_{m+1,k}
+        gp, gq = _gpoly(m), _gpoly(m + 1)
+        for k in range(m + 1):
+            q = [0] * (m + 4)
+            for l, c in enumerate(gp[k]): q[m - 2 * l - k] = c
+            assert all(4 * (j + 1) * (j + 2) * q[j + 2] == ((m - j) ** 2 - k * k) * q[j] for j in range(m - k + 1)) and all(q[j] == 0 for j in range(m - k + 1, m + 4))
+            new = [0] * (m + 5)                                       # (m+1)[(2m+1) C g - (C^2-4) g']
+            for j in range(m - k + 1):
+                new[j + 1] += (m + 1) * (2 * m + 1 - j) * q[j]
+                if j: new[j - 1] += 4 * (m + 1) * j * q[j]
+            old = [0] * (m + 5)
+            for l, c in enumerate(gq[k]): old[m + 1 - 2 * l - k] = ((m + 1) ** 2 - k * k) * c
+            assert new == old; cnt += 1
+    report('equation for g_k and recursion from m to m+1, m <= 40', cnt, 'EXACT')
+    C, m, x, rho, ka, b, bm, De, g, gd, W, z = sp.symbols('C m x rho kappa beta beta_ Delta g gdot W z'); zero = lambda f: sp.simplify(sp.together(f)) == 0
+    assert zero((rho * ((m * m - x * x) / (m + W)) ** 2 + 2 * m * (m * m - x * x) / (m + W) - (m * m - x * x)).subs(x, sp.sqrt(m * m - (W * W - m * m) / rho)))        # (46), with W^2 = m^2 + rho (m^2 - x^2)
+    assert zero((m + rho * (m * m - x * x) / (m + W) - W).subs(x, sp.sqrt(m * m - (W * W - m * m) / rho)))                                                              # W = m + rho kappa
+    gdd = (De * g - (2 * m - 1) * C * gd) / (rho * C * C); be = C * gd / g; assert zero(rho * C * (gd / g + C * gdd / g - C * gd * gd / g ** 2) - (De - rho * be ** 2 - (2 * m - 1 - rho) * be))   # the Riccati equation
+    assert zero(1 - 4 / C ** 2 + (4 / C ** 2 - 1)) and zero(De - rho * ka ** 2 - 2 * m * ka - (De - (2 * m + rho * ka) * ka))
+    k2 = m ** 2 - b * (2 * m - 1 + rho * bm); de = b - bm; bp = ((m + 1) ** 2 - k2) / (2 * m + 1 + rho * b); f = 2 * m + 1 + rho * b; rs = 2 * m + 1 - (2 + rho * de) * b                    # Step 1; k^2 is eliminated with the recursion for m
+    assert zero((bp - b) * f - rs) and zero(f - rs - (2 + rho * (1 + de)) * b) and zero(rs + f - (4 * m + 2 - (2 - rho * (1 - de)) * b))
+    ka2 = m ** 2 - rho * ka ** 2 - 2 * m * ka; assert zero((2 * m + rho * (b + ka)) * (b - ka) - (1 + rho * de) * b - (k2.subs(bm, b - de) - ka2) * -1)                                      # (48): the difference of the two expressions for k^2
+    rz = ((1 - z) / z) ** 2 - 1; assert zero((4 / C ** 2 - 1).subs(C, 2 * z / (1 - z)) - rz) and zero((C / (C + 2)).subs(C, 2 * z / (1 - z)) - z) and zero((2 / (C + 2)).subs(C, 2 * z / (1 - z)) - (1 - z))
+    assert zero(z ** 2 * rz - (1 - 2 * z)) and zero(1 + rz - (1 - z) * rz - (1 - z) / z) and zero(z * (2 * m + rz * z * De) - (2 * z * m + (1 - 2 * z) * De)) and zero(2 * z * m + (1 - 2 * z) * De - De - 2 * z * (m - De))
+    report('Section 9.2: (46), the Riccati equation, the identities in Step 1, (48), and the identities in part (i)', 14, 'SYMBOLIC')
+    xi, cp = sp.symbols('xi c', positive=True); mu = lambda k: {1: F(2), 2: F(3, 2)}.get(k) or 1 + F(1, 2 * k - 3)                                                       # part (ii): the induction from m to m + 1
+    for k in range(1, 2001):                                                                                                  # (a + b xi) <= mu (c + d xi) for 0 <= xi <= k/2: linear, so the end points suffice
+        (a, b1), (c, d1), mm = (2 * k + 2, -F(k + 1, k)), (2 * k + 1, -mu(k)), mu(k + 1); assert all(c + d1 * t > 0 and a + b1 * t <= mm * (c + d1 * t) for t in (F(0), F(k, 2)))
+    assert zero((2 * m - 1) * (2 * m + 2 - (m + 1) / m * xi) - 2 * m * (2 * m + 1 - (2 * m - 2) / (2 * m - 3) * xi) - ((5 * m - 3) / (m * (2 * m - 3)) * xi - 2))
+    assert zero(2 * (4 - 2 * xi) - 3 * (3 - 2 * xi) - (2 * xi - 1)) and zero(3 * (6 - sp.Rational(3, 2) * xi) - 4 * (5 - sp.Rational(3, 2) * xi) - (sp.Rational(3, 2) * xi - 2))
+    assert _gpoly(1)[0] == [1] and zero(1 / (1 + sp.sqrt(4 / cp ** 2)) - cp / (cp + 2)) and all(5 * k - 3 <= 4 * (2 * k - 3) for k in range(3, 2001))
+    report('Lemma 9.3(ii): the start and the last inequality of the induction, 1 <= m <= 2000', 2005, 'EXACT')
+    assert zero(sp.diff(3 * sp.log(cp / 2) - 5 * sp.log((cp + 2) / 4), cp) - (6 - 2 * cp) / (cp * (cp + 2))) and F(4, 2) ** 3 > F(6, 4) ** 5 and all(3 * k <= 2 * (2 * k - 3) for k in range(6, 2001)) and zero(m * cp / (cp + 2) - (m - 2 * m / (cp + 2)))
+    report('Corollary 9.4: the function 3 log(C/2) - 5 log((C+2)/4), m/(2m-3) <= 2/3 for m >= 6, and kappa_0', 4, 'EXACT')
+    cnt = 0; lo = {"1-|beta_{m+1}-beta_m|": 9., '(i): 2/(C+2)-|beta-kappa|': 9., '(ii): beta/kappa-1': 9., '(ii): (2m-2)/(2m-3)-beta/kappa': 9.}
+    def low(key, v): assert np.isfinite(v).all(); lo[key] = min(lo[key], float(np.min(v)))
+    grid1 = np.concatenate([10. ** np.linspace(-6, -2, 40), np.linspace(.01, 2, 800)]); grid2 = np.linspace(2, 4, 400); grid3 = np.geomspace(4, 30, 200)
+    for mm in list(range(1, 41)) + [60, 100, 200]:
+        k = np.arange(mm + 1)[:, None]
+        for part, grid in ((1, grid1), (2, grid2), (3, grid3)):
+            be = np.array(_beta(mm, grid)); low("1-|beta_{m+1}-beta_m|", 1 - abs(np.array(_beta(mm + 1, grid))[:-1] - be) + 1e-12 * mm); cnt += be.size
+            if part == 3: continue
+            kap = grid * (mm * mm - k * k) / (mm * grid + np.sqrt(4 * (mm * mm - k * k) + grid ** 2 * k * k)); assert (kap <= mm * grid / (grid + 2) + 1e-12 * mm).all()
+            if part == 1: low('(i): 2/(C+2)-|beta-kappa|', 2 / (grid + 2) - abs(be - kap) + 1e-12 * mm)
+            elif mm >= 2: q = be[:-1] / kap[:-1]; low('(ii): beta/kappa-1', q - 1 + 1e-12); low('(ii): (2m-2)/(2m-3)-beta/kappa', (2 * mm - 2) / (2 * mm - 3) - q + 1e-12)
+    assert min(lo.values()) >= 0; report('Lemma 9.3 (C <= 4) and Step 1 of its proof (C <= 30) on a grid, m = 1..40, 60, 100, 200', cnt, 'smallest differences: ' + '; '.join(f'{a} {v:.2g}' for a, v in lo.items()))
 
 def shiftproducts():
-    """Section 9.5 (EXACT / NUMERICAL): Lemma 9.13 at rational points; the ranges (58), the formula (57) and G' < 0 for the true functions;
-       positivity of the Fourier transform; M_J >= 0 by direct summation; Lemmas 9.10 and 9.11 on an example."""
-    import mpmath as mp
-    rnd = random.Random(11); cnt = 0; worst = None
-    for m in (29, 30, 31, 37, 50, 100, 1000, 10 ** 5):
-        th = F(8 * m + 4, 3 * m * m)
-        xs = [F(i, 40) for i in range(1, 40)] + [1 - F(1, 10 ** j) for j in range(2, 9)] + [F(1, 10 ** j) for j in range(2, 7)]
-        xs += [x for w in (F(1, 50), F(5, 11), F(1, 2), F(9, 10), F(99, 100), F(101, 100), F(2), F(10)) for x in [F(int((1 - min(w * th, F(99, 100))) ** .5 * 10 ** 9), 10 ** 9)]]     # t near multiples of theta_m
-        for x in xs:
-            if not 0 < x < 1: continue
-            t = 1 - x * x; lo = max(F(1, 2), th / (th + t))
-            for J in (2, 3, 4, 7):
-                cands = [[lo] * J, [F(1)] * J, [lo] + [F(1)] * (J - 1), [lo] * (J - 1) + [F(1)]] + [[lo + (1 - lo) * F(rnd.randint(0, 1000), 1000) for _ in range(J)] for _ in range(4)]
-                for sig in cands:
-                    val = _lemma913(m, x, sig); assert val > 0, (m, x, sig); cnt += 1
-                    r = val / sum(sig)
-                    if worst is None or r < worst[0]: worst = (r, m, float(x), J)
-    report('Lemma 9.13 at rational points, m >= 29 (exact)', cnt, f'smallest value/sigma = {float(worst[0]):.4f} at m = {worst[1]}, x = {worst[2]:.4f}, J = {worst[3]}')
-    assert _lemma913(13, F(12, 25), [F(1, 2), F(1, 2)]) < 0                              # the inequality fails for m = 13
-    small = 0
-    for m in range(14, 29):
-        th = F(8 * m + 4, 3 * m * m)
-        for i in range(1, 400):
-            x = F(i, 400); t = 1 - x * x; lo = max(F(1, 2), th / (th + t))
-            for J in (2, 3, 5):
-                for sig in ([lo] * J, [F(1)] * J, [lo] + [F(1)] * (J - 1), [lo + (1 - lo) * F(rnd.randint(0, 100), 100) for _ in range(J)]):
-                    assert _lemma913(m, x, sig) > 0, (m, x, sig); small += 1
-    report('Lemma 9.13: fails at m = 13 (x = 12/25, sigma_j = 1/2); no failure found for 14 <= m <= 28 (not used in the proof)', small + 1)
-    # --- the true functions
-    mp.mp.dps = 50; cnt = 0; margins = [mp.inf, mp.inf, mp.inf]; worst_rel = mp.mpf(0); configs = []
-    for m in (29, 30, 37):
-        for J, mix in ((2, 0), (2, 1), (3, 0), (3, 2)):
-            zeta = [mp.mpf(rnd.choice([.02, .3, .8, 1.3, 1.7, 1.95, 1.999])) * mp.mpf(rnd.uniform(.5, 1)) for _ in range(J)]
-            for i in range(mix): zeta[i] = mp.mpf(2) if i == 0 and mix == 2 else mp.mpf(2) + mp.mpf(rnd.uniform(.1, 3))
-            if all(q >= 2 for q in zeta): zeta[-1] = mp.mpf('1.2')
-            configs.append((m, zeta))
-    def data(m, zeta, x):
-        """A_j, sigma_j, d_j = t sigma_j'/(2x), and A_j', A_j'' at x."""
-        out = []; t = 1 - x * x; nu = m * m * x * x
-        for q in zeta:
-            if q < 2:
-                g, b = _series(mp, m, q * q / 4, nu); b0, b1, b2 = b[0], b[1], 2 * b[2]; v = m * m * t
-                out.append((b0, -v * b1 / b0, v * (b1 / b0 - v * (b2 * b0 - b1 * b1) / (b0 * b0)), 2 * m * m * x * b1, 2 * m * m * b1 + 4 * m ** 4 * x * x * b2))
-            else: out.append((t, mp.mpf(1), mp.mpf(0), -2 * x, mp.mpf(-2)))
-        return out
-    for m, zeta in configs:
-        a = mp.mpf(m) / (m + 1); th = mp.mpf(8 * m + 4) / (3 * m * m); J = len(zeta)
-        sig0 = [(_sig(mp, m, q * q / 4, 0)[2] if q < 2 else mp.mpf(1)) for q in zeta]; lam = 2 * mp.fsum(sig0); assert J <= lam <= 2 * J
-        for x in [mp.mpf(i) / 24 for i in range(1, 24)] + [mp.mpf('.001'), mp.mpf('.99'), mp.mpf('.999'), mp.mpf('.99999')]:
-            t = 1 - x * x; dat = data(m, zeta, x); A = mp.fprod(d[0] for d in dat); sg = [d[1] for d in dat]; dj = [d[2] for d in dat]
-            lo = max(mp.mpf(1) / 2, th / (th + t)); muj = [s0 + (s - s0) / x ** 2 for s, s0 in zip(sg, sig0)]
-            for s, d, mu_, q in zip(sg, dj, muj, zeta):                               # the ranges (58)
-                assert lo <= s <= 1 and s <= mu_ * (1 + mp.mpf(10) ** (-40)) and mu_ <= s * (1 + t - s) / (1 - x * x * s) * (1 + mp.mpf(10) ** (-40)) and -mp.mpf(10) ** (-40) <= d <= s * (1 - s) + mp.mpf(10) ** (-40)
-                if q < 2: assert lo < s < 1 and d > 0
-            s_ = mp.fsum(sg); D = (1 - a * x) / t; U = 2 * a * x - 1 + 2 * x * x * D * s_; mu = mp.fsum(muj)
-            br = a * s_ + x * mu * U - 2 * x * D * (s_ + mp.fsum(dj)); assert br > 0
-            Ap = A * mp.fsum(d[3] / d[0] for d in dat); App = A * (mp.fsum(d[3] / d[0] for d in dat) ** 2 + mp.fsum(d[4] / d[0] - (d[3] / d[0]) ** 2 for d in dat))
-            om, omp, ompp = (1 - a * x) * A, -a * A + (1 - a * x) * Ap, -2 * a * Ap + (1 - a * x) * App
-            Gp = -ompp - lam * om - lam * x * omp; formula = -(2 * x * A / t) * br                     # (57) against the direct derivative
-            worst_rel = max(worst_rel, abs(Gp - formula) / abs(formula)); assert worst_rel < mp.mpf(10) ** (-25) and Gp < 0
-            margins[0] = min(margins[0], br / s_); cnt += 1
-    report('(58), (57) and G\' < 0 for the functions b_e(zeta_j; m^2 x^2), m = 29, 30, 37', cnt, f'smallest bracket/sigma = {mp.nstr(margins[0], 4)}; (57) against direct differentiation: relative error {mp.nstr(worst_rel, 3)}')
-    # --- Fourier transform of omega (Gauss-Legendre), lower bound of Lemma 9.11, and M_J >= 0 by direct summation
-    mp.mp.dps = 40; nodes = mp.calculus.quadrature.GaussLegendre(mp.mp).calc_nodes(7, mp.mp.prec)            # 192 nodes on [-1,1]
-    cnt = 0; cntM = 0; worstM = mp.inf
-    for m, zeta in configs[::2]:
-        a = mp.mpf(m) / (m + 1); sig0 = [(_sig(mp, m, q * q / 4, 0)[2] if q < 2 else mp.mpf(1)) for q in zeta]; lam = 2 * mp.fsum(sig0)
-        def omega(x):
-            A = mp.mpf(1)
-            for q in zeta: A *= _series(mp, m, q * q / 4, m * m * x * x, order=0)[1][0] if q < 2 else 1 - x * x
-            return (1 - a * x) * A
-        pts = [((u + 1) / 2, w / 2) for u, w in nodes]; vals = [(x, w, omega(x)) for x, w in pts]
-        hat = lambda xi: mp.fsum(w * o * mp.cos(xi * x) for x, w, o in vals)
-        h0 = hat(0); prev = h0; assert h0 > 0
-        for xi in (mp.mpf('.5'), 1, 2, 3, 4, 6, 8, 10, 12):
-            cur = hat(xi) * mp.e ** (xi * xi / (2 * lam)); assert cur >= prev * (1 - mp.mpf(10) ** (-20)) and hat(xi) > 0; prev = cur; cnt += 1
-    report('Lemma 9.11 for the true omega: e^{xi^2/(2 lambda)} omega^(xi) nondecreasing and positive, 0 <= xi <= 12', cnt)
-    for m in (29, 30, 33):
-        gp = _gpoly(m)
-        def beta_t(k, q):                                                               # interpolated exponent
-            if q < 2: return _series(mp, m, q * q / 4, k * k, order=0)[1][0]
-            return q * mp.fsum(c * (m - 2 * l - k) * q ** (m - 2 * l - k - 1) for l, c in enumerate(gp[k])) / mp.fsum(c * q ** (m - 2 * l - k) for l, c in enumerate(gp[k]))
-        for J in (2, 3, 4, 6):
-            for trial in range(3):
-                zeta = [mp.mpf(rnd.choice([.05, .5, 1, 1.5, 1.9, 1.99, 2, 2.3, 4])) * (1 if rnd.random() < .3 else mp.mpf(rnd.uniform(.6, 1))) for _ in range(J)]
-                co = [(1 - mp.mpf(k) / (m + 1)) * mp.fprod(beta_t(k, q) for q in zeta) for k in range(m + 1)]
-                top = co[0] + 2 * mp.fsum(co[1:])
-                for i in range(0, 241):
-                    th = mp.pi * i / 240; val = co[0] + 2 * mp.fsum(co[k] * mp.cos(k * th) for k in range(1, m + 1))
-                    assert val > -mp.mpf(10) ** (-30) * top, (m, zeta, th); worstM = min(worstM, val / top); cntM += 1
-    report('Proposition 9.9: M_J(theta; zeta) >= 0 by direct summation, n = 30, 31, 34, J = 2, 3, 4, 6', cntM, f'smallest M_J(theta)/M_J(0) = {mp.nstr(worstM, 3)}')
-    # --- Lemma 9.10 on the example omega = (1-x)^2, omega^(xi) = 2 (xi - sin xi)/xi^3
-    worst = mp.mpf(0)
+    """Section 9.3: Lemma 9.5 on an example (NUMERICAL), formula (50) for G' (SYMBOLIC), the constants in Steps 3 to 5 (EXACT), the estimates of the proof on grids,
+       G' <= 0 and Proposition 9.7 by direct summation for random factors, Lemma 9.6 for the true omega (NUMERICAL)."""
+    import mpmath as mp, sympy as sp, numpy as np
+    mp.mp.dps = 40; worst = mp.mpf(0)                                                                                           # omega = (1-x)^2, omega^(xi) = 2 (xi - sin xi)/xi^3
     for m in (3, 10, 29):
         for th in (mp.mpf('.1'), mp.mpf(1), mp.mpf(2), mp.pi):
-            left = mp.fsum((1 - mp.mpf(abs(k)) / m) ** 2 * mp.cos(k * th) for k in range(-m, m + 1))
-            term = lambda l: 2 * (m * (th + 2 * mp.pi * l) - mp.sin(m * th)) / (m * (th + 2 * mp.pi * l)) ** 3
-            right = 2 * m * (term(0) + mp.nsum(lambda l: term(l) + term(-l), [1, mp.inf]))
-            worst = max(worst, abs(left - right) / abs(left)); assert worst < mp.mpf(10) ** (-20)
-    report('Lemma 9.10 (Poisson summation) for omega = (1-x)^2', 12, f'largest relative error {mp.nstr(worst, 3)}')
-
-def shiftode():
-    """Section 9.3 (NUMERICAL): Lemma 9.4 (the two solutions, positivity, Wronskian), the Riccati equation, Lemma 9.5 (i)-(iv) with the auxiliary
-       functions of its proof, and Lemma 9.6, on grids of (m, C, nu), also for negative nu."""
-    import mpmath as mp
-    mp.mp.dps = 60; rnd = random.Random(7); cnt = 0; worst = mp.mpf(0)
-    for t in range(60):                                                               # series against the hypergeometric form
-        m = rnd.randint(1, 40); z = mp.mpf(rnd.uniform(.001, .97)); nu = mp.mpf(rnd.uniform(-2, 1)) * m * (m + 1); ka = mp.sqrt(mp.mpc(nu))
-        ge = _series(mp, m, z, nu, order=0)[0][0]; go = _series(mp, m, z, nu, odd=True, order=0)[0][0]
-        he = mp.hyp2f1(-(m - ka) / 2, -(m + ka) / 2, mp.mpf(1) / 2, z); ho = mp.hyp2f1(-(m - 1 - ka) / 2, -(m - 1 + ka) / 2, mp.mpf(3) / 2, z)
-        worst = max(worst, abs(ge - he) / abs(ge), abs(go - ho) / abs(go)); assert worst < mp.mpf(10) ** (-40)
-        if nu < m * (m + 1): assert ge >= (1 - z) ** (mp.mpf(m) / 2) * (1 - mp.mpf(10) ** (-40)) and go > 0             # Lemma 9.4(iii)
+            left = mp.fsum((1 - mp.mpf(abs(k)) / m) ** 2 * mp.cos(k * th) for k in range(-m, m + 1)); term = lambda l: 2 * (m * (th + 2 * mp.pi * l) - mp.sin(m * th)) / (m * (th + 2 * mp.pi * l)) ** 3
+            right = 2 * m * (term(0) + mp.nsum(lambda l: term(l) + term(-l), [1, mp.inf])); worst = max(worst, abs(left - right) / abs(left)); assert worst < mp.mpf(10) ** (-20)
+    report('Lemma 9.5 (Poisson summation) for omega = (1-x)^2', 12, f'largest relative error {mp.nstr(worst, 3)}')
+    x, nu, r = sp.symbols('x nu r', positive=True); t = 1 - x * x; S = sp.sqrt(1 - (1 - r * r) * x * x); A = r * t / (r + S); u = r / S
+    P = lambda f: sp.simplify(f) == 0
+    assert P(sp.diff(A, x) / A + x * (1 + u) / t) and P(sp.diff(u, x) - x * u * (1 - u * u) / t) and P((1 - u * u) / t - (1 - r * r) / S ** 2)
+    sg = 1 + u; lam = 1 + r; assert P(sg - lam * t - (1 + r) * x * x * (S + r) * (1 + S - r) / (S * (1 + S)))                   # (51)
+    Om = x * sg - (nu - 2 * x) * (sg - lam * t) - x * x * (nu - x) * sg * (sg * (1 - u) / t + lam)
+    B = 1 + r + (1 - r * r) / S ** 2; assert P(Om - (x * sg - (nu - 2 * x) * (sg - lam * t) - x * x * (nu - x) * sg * B)) and P(sg - lam * t - x * x * sg * (1 + r) * (1 - r / (1 + S)))
+    for J in (2, 3):                                                                                                           # G' as a rational function of x, nu, u_j, r_j
+        us = sp.symbols(f'u1:{J + 1}'); rs = sp.symbols(f'r1:{J + 1}'); s = sum(1 + a for a in us); L = sum(1 + a for a in rs); H = 1 + (nu - x) * x * (s / t - L)
+        dH = sp.diff(H, x) + sum(sp.diff(H, a) * x * a * (1 - a * a) / t for a in us); left = -t * (dH - x * s / t * H)
+        sig = [1 + a for a in us]; la = [1 + a for a in rs]
+        O = sum(x * a - (nu - 2 * x) * (a - l * t) - x * x * (nu - x) * a * (a * (2 - a) / t + l) for a, l in zip(sig, la))
+        X = sum(x * x * (nu - x) * (sig[i] * (sig[j] / t - la[j]) + sig[j] * (sig[i] / t - la[i])) for i in range(J) for j in range(i)); assert sp.cancel(sp.together(left - O - X)) == 0
+    report("derivatives of A_j, u_j; sigma - lambda t; Omega_j in terms of B_j; the formula for G' with J = 2 and J = 3", 8, 'SYMBOLIC')
+    a, b, y = sp.symbols('a b y'); f = sp.Rational; Z = lambda e: sp.expand(e) == 0                                              # a = 1/t, b = sigma_j in the last identity
+    assert Z((1 + r) * (1 - r / 2) - f(9, 8) + (r - f(1, 2)) ** 2 / 2) and Z((5 - 3 * r) * (2 + r * r) - 9 * (1 - r * r) - (1 - 3 * r) ** 2 - 2 * r * r - 3 * r * r * (1 - r))
+    assert Z(1 - f(9, 8) * y * (f(9, 8) - 2 * y) - f(8, 3) * y * (f(9, 8) - y) - (1 - f(273, 64) * y + f(59, 12) * y * y)) and Z(a + f(3, 2) - b * a + f(3, 2) * b - 3 + (b - 1) * (a - f(3, 2)))
+    assert f(9, 16) ** 2 == f(81, 256) and f(8, 3) * f(81, 256) < 1 and f(273, 64) ** 2 < f(59, 3) and f(4, 3) > f(9, 8) ** 2 and 3 * f(81, 256) == f(243, 256) and f(9, 16) ** 2 < f(1, 3) and 2 + f(1, 4) == f(9, 4) < f(8, 3)
+    report('the identities and constants in Steps 3 to 5', 11, 'EXACT')
+    X = np.linspace(1e-4, 1 - 1e-6, 3001)[None, :]; mg = [9.] * 4
+    for rr in (np.concatenate([np.geomspace(1e-9, 1, 400), np.linspace(1e-3, 1, 400)])[:, None], np.linspace(1, 2, 401)[:, None]):
+        Sn = np.sqrt(1 - (1 - rr * rr) * X * X); un = rr / Sn; sn = 1 + un; tt = 1 - X * X; qn = (1 + rr) * (1 - rr / (1 + Sn)); Bn = (1 - rr * rr) / Sn ** 2 + 1 + rr; lo = X[0] ** 2 <= 1 / 3
+        for ii, v in enumerate((qn, 9 / 8 - qn, 1.5 * sn - (1 + rr), np.where(lo, 8 / 3, 1 / tt + 1.5) - Bn)): mg[ii] = min(mg[ii], float(v.min()))
+    assert min(mg) > -1e-12; report('Step 3: the estimates for sigma - lambda t, lambda and B on a grid', 1201 * 3001, 'smallest margins ' + ', '.join(f'{v:.2g}' for v in mg))
+    rnd = np.random.default_rng(7); cnt = 0; pmin = omin = gmin = 9.; xx = X[0]; hi = xx * xx >= 1 / 3
+    def parts(rs, nu_):
+        tt = 1 - xx * xx; Sn = np.sqrt(1 - (1 - rs[:, None] ** 2) * xx * xx); un = rs[:, None] / Sn; sn = 1 + un; la = 1 + rs[:, None]
+        return xx * sn - (nu_ - 2 * xx) * (sn - la * tt) - xx * xx * (nu_ - xx) * sn * (sn * (1 - un) / tt + la), sn / tt - la, sn, tt
+    for _ in range(1500):
+        J = int(rnd.integers(2, 7)); m = int(rnd.choice([8, 9, 12, 20, 60, 400])); rs = np.where(rnd.random(J) < .4, rnd.choice([1e-6, .05, .2, 1, 2], J), rnd.uniform(1e-3, 2, J)); nu_ = 1 + 1 / m
+        O, D, sn, tt = parts(rs, nu_); w = xx * xx * (nu_ - xx); Xs = [w * (sn[i] * D[j] + sn[j] * D[i]) for i in range(J) for j in range(i)]; assert min(v.min() for v in Xs) > -1e-9
+        gmin = min(gmin, float(((O.sum(0) + sum(Xs)) / xx).min())); omin = min(omin, float((O / (xx * sn))[:, ~hi].min())); pmin = min(pmin, float((((O[0] + Xs[0] / 2)) / (xx * sn[0]))[hi].min()))
         cnt += 1
-    report('Lemma 9.4(i),(iii): series = hypergeometric form; g_e >= (1-C^2/4)^(m/2), g_o > 0 for nu < m(m+1)', cnt, f'largest relative difference {mp.nstr(worst, 3)}')
-    cnt = 0; worst = mp.mpf(0)
-    for m in range(1, 13):                                                            # Lemma 9.4(ii) and (iv)
-        gp = _gpoly(m)
-        for k in range(m + 1):
-            for Cv in (mp.mpf('.3'), mp.mpf('1.1'), mp.mpf('1.9')):
-                z = Cv * Cv / 4; val = mp.fsum(c * Cv ** (m - 2 * l - k) for l, c in enumerate(gp[k]))
-                if (m - k) % 2 == 0: ref = gp[k][(m - k) // 2] * _series(mp, m, z, k * k, order=0)[0][0]
-                else: ref = gp[k][(m - k - 1) // 2] * Cv * _series(mp, m, z, k * k, odd=True, order=0)[0][0]
-                worst = max(worst, abs(val - ref) / val); cnt += 1
-                ge, be = _series(mp, m, z, k * k, order=0); go, bo = _series(mp, m, z, k * k, odd=True, order=0)
-                wr = ge[0] * go[0] * Cv * (bo[0] - be[0]) / Cv                           # g_e g_o' - g_o g_e' = g_e g_o (b_o - b_e)/C, with g_o = C * series
-                worst = max(worst, abs(wr - (1 - z) ** (m - mp.mpf(1) / 2)))
-    assert worst < mp.mpf(10) ** (-45)
-    report('Lemma 9.4(ii),(iv): g_k = multiple of g_e or g_o; Wronskian (1-C^2/4)^(m-1/2)', cnt, f'largest error {mp.nstr(worst, 3)}')
-    cnt = 0; worst = mp.mpf(0)
-    for t in range(40):                                                               # Riccati equation (42) by numerical differentiation
-        m = rnd.randint(1, 30); z = mp.mpf(rnd.uniform(.01, .9)); nu = mp.mpf(rnd.uniform(-1, 1)) * m * m; v = m * m - nu
-        for odd in (False, True):
-            f = lambda lz: _series(mp, m, mp.e ** lz, nu, odd=odd, order=0)[1][0]
-            b = f(mp.log(z)); bd = 2 * mp.diff(f, mp.log(z), h=mp.mpf(10) ** (-12)); rho = (1 - z) / z          # C d/dC = 2 d/dlog z
-            worst = max(worst, abs(rho * bd - (v - rho * b * b - (2 * m - 1 - rho) * b)) / (1 + abs(v))); cnt += 1
-    assert worst < mp.mpf(10) ** (-15)
-    report('Riccati equation (42) for b_e and b_o (numerical differentiation)', cnt, f'largest residual {mp.nstr(worst, 3)}')
-    cnt = 0; ext = {'max sigma': mp.mpf(0), 'min sigma': mp.mpf(1), 'max eps/eps0': mp.mpf(0), 'max b(rho+c0)/v': mp.mpf(0), 'max eps/varpi': mp.mpf(0), 'max v d_nu sigma/(sigma(1-sigma))': mp.mpf(0), 'max b_o-b_e': mp.mpf(0)}
-    for m in (1, 2, 3, 4, 6, 9, 13, 20, 29, 30, 45, 70):
-        for z in (mp.mpf(10) ** (-8), mp.mpf(10) ** (-4), mp.mpf('.01'), mp.mpf('.1'), mp.mpf('.3'), mp.mpf('.5'), mp.mpf('.7'), mp.mpf('.9'), mp.mpf('.97'), mp.mpf('.99')):
-            mp.mp.dps = 60 + int(m * (0.35 - 0.5 * float(mp.log10(1 - z))))
-            for fr in ('-3', '-.5', '0', '.1', '.37', '.6', '.85', '.97', '.999', '.999999'):
-                nu = mp.mpf(fr) * m * m; v = m * m - nu; rho = (1 - z) / z; c0 = mp.mpf(2 * m + 1) / 3
-                b, b1, sg, dsg = _sig(mp, m, z, nu); eps = 1 / sg - 1; vpi = b * mp.sqrt(rho / v)
-                assert 0 < b < v / (rho + c0) and rho * b * b < v                       # (i)
-                assert b1 < 0 and mp.mpf(1) / 2 < sg < 1                                # (ii)
-                assert eps < 3 * v / (8 * m + 4)                                        # (iii)
-                assert 0 < dsg < sg * (1 - sg) / v                                      # (iv)
-                assert eps < vpi < 1 and v - rho * b * b - m * b > 0                    # Steps 3, 7, 8
-                ge0 = _series(mp, m, z, nu, order=0)[0][0]; so, bo = _series(mp, m, z, nu, odd=True, order=0); bo = bo[0]
-                dd = (1 - z) ** (m - mp.mpf(1) / 2) / (ge0 * so[0])                     # b_o - b_e = C W/(g_e g_o); the difference itself may be below the working precision
-                assert ge0 > 0 and so[0] > 0 and 0 < dd < 1 and abs(bo - b - dd) < mp.mpf(10) ** (-35) * (1 + abs(b))          # Lemma 9.6
-                ext['max sigma'] = max(ext['max sigma'], sg); ext['min sigma'] = min(ext['min sigma'], sg); ext['max eps/eps0'] = max(ext['max eps/eps0'], eps * (8 * m + 4) / (3 * v))
-                ext['max b(rho+c0)/v'] = max(ext['max b(rho+c0)/v'], b * (rho + c0) / v); ext['max eps/varpi'] = max(ext['max eps/varpi'], eps / vpi)
-                ext['max v d_nu sigma/(sigma(1-sigma))'] = max(ext['max v d_nu sigma/(sigma(1-sigma))'], v * dsg / (sg * (1 - sg))); ext['max b_o-b_e'] = max(ext['max b_o-b_e'], dd); cnt += 1
-    mp.mp.dps = 60
-    report('Lemma 9.5 (i)-(iv), Steps 3, 7, 8 of its proof, and Lemma 9.6 on a grid, m <= 70, nu from -3 m^2 to m^2 (1 - 10^-6)', cnt, '; '.join(f'{k} = {mp.nstr(val, 6)}' for k, val in ext.items()))
-    cnt = 0                                                                           # the function b_e at nu = m^2 x^2 used in Section 9.5: sigma increasing in nu
-    for m in (5, 29, 40):
-        for z in (mp.mpf('.05'), mp.mpf('.6'), mp.mpf('.95')):
-            prev = None
-            for i in range(0, 40):
-                sg = _sig(mp, m, z, mp.mpf(i) / 40 * m * m)[2]; assert prev is None or sg > prev; prev = sg; cnt += 1
-    report('sigma(C; nu) increasing in nu on [0, m^2)', cnt)
+    assert gmin > 0 and omin > 0 and pmin >= 13 / 256; report("X_ij >= 0, Steps 4 and 5, and -tG'/F > 0 for random r_1, ..., r_J, J = 2..6, m >= 8", cnt, f"smallest -tG'/(xF) {gmin:.3f}; smallest Omega/(x sigma) in Step 4 {omin:.3f}; smallest value in Step 5 {pmin:.3f} (bound 13/256)")
+    cnt = 0; small = 9.
+    for m in (8, 9, 10, 11, 14, 20, 35, 60, 150):
+        k = np.arange(m + 1); th = np.linspace(0, np.pi, 24 * (m + 1) + 1); cos = np.cos(np.outer(th, k)); cos[:, 1:] *= 2
+        for _ in range(60):
+            J = int(rnd.integers(2, 7)); z = np.where(rnd.random(J) < .4, rnd.choice([.001, .05, .3, 2, 4], J), rnd.uniform(.001, 4, J)); co = 1 - k / (m + 1)
+            for q in z: co = co * q * (m * m - k * k) / (m * q + np.sqrt(4 * (m * m - k * k) + q * q * k * k))
+            val = cos @ co; assert val.min() > 0, (m, z); small = min(small, float(val.min() / val.max())); cnt += len(th)
+    report('Proposition 9.7 by direct summation, 8 <= m <= 150, J = 2..6', cnt, f'smallest quotient of minimum and maximum of a sum: {small:.2g}')
+    mp.mp.dps = 25; cnt = 0; gx, gw = np.polynomial.legendre.leggauss(400); gx = (gx + 1) / 2; gw = gw / 2
+    for m, rs in ((8, (.1, .1)), (8, (1e-3, 2.)), (9, (.5, 1.5, .2)), (30, (2., 2.)), (12, (.02, .02, .02, 1.))):
+        rs = np.array(rs); Sn = np.sqrt(1 - (1 - rs[:, None] ** 2) * gx * gx); om = (1 + 1 / m - gx) * np.prod(rs[:, None] * (1 - gx * gx) / (rs[:, None] + Sn), 0); om = om / om.max(); la = (1 + rs).sum(); prev = 0
+        for xi in np.linspace(0, 6, 25): v = 2 * float((gw * om * np.cos(xi * gx)).sum()) * np.exp(xi * xi / (2 * la)); assert v >= prev * (1 - 1e-12); prev = v; cnt += 1
+    report('Lemma 9.6 for the true omega: e^{xi^2/(2 lambda)} omega^(xi) is nondecreasing, 0 <= xi <= 6', cnt)
 
 def shiftkernel():
-    """Section 9.1, 9.4 (NUMERICAL): the reduction in Proposition 9.2, the decomposition of Lemma 9.7, S > 0 (Lemma 9.8), M >= 0 (Proposition 9.9, n >= 30)
-       and V >= F_n + M + S > 0 for random C_1 > C_2 > 0."""
-    import mpmath as mp
+    """Sections 9.1 and 9.4: the reduction in Proposition 9.2(ii) (NUMERICAL); Theorem 9.1: the sums of the c_k and the constants of the case C_1 >= 4 (EXACT);
+       Corollary 9.4, the estimates by convexity, (52), N >= 0, the bounds of the case C_1 >= 4, and calV > 0 for random C_1 > C_2 (NUMERICAL)."""
+    import mpmath as mp, numpy as np
     mp.mp.dps = 50; rnd = random.Random(23); cnt = 0; worst = mp.mpf(0)
     for t in range(200):                                                              # Proposition 9.2(ii)
-        n = rnd.randint(3, 9); m = n - 1; H = mp.mpf(rnd.choice([-1, -1, -.9, -.5, -.01, 0, 2])); r = mp.mpf(rnd.uniform(.05, 3)); s = mp.mpf(rnd.uniform(.05, 3)); th = mp.mpf(rnd.uniform(0, 3.2))
+        n = rnd.randint(3, 12); m = n - 1; H = mp.mpf(rnd.choice([-1, -1, -.9, -.5, -.01, 0, 2])); r = mp.mpf(rnd.uniform(.05, 3)); s = mp.mpf(rnd.uniform(.05, 3)); th = mp.mpf(rnd.uniform(0, 3.2))
         gp = _gpoly(m); fk = lambda k, q: mp.fsum(c * q ** (2 * l + k) * (H + 1 + q * q) ** (m - 2 * l - k) for l, c in enumerate(gp[k])); gk = lambda k, Cv: mp.fsum(c * Cv ** (m - 2 * l - k) for l, c in enumerate(gp[k]))
-        Cr, Cs = (H + 1 + r * r) / r, (H + 1 + s * s) / s; ell = abs(mp.log(r / s)); tau = abs(mp.log(Cr / Cs)); assert tau <= ell * (1 + mp.mpf(10) ** (-40))
-        ck = lambda k: 1 - mp.mpf(k) / n
+        Cr, Cs = (H + 1 + r * r) / r, (H + 1 + s * s) / s; ell = abs(mp.log(r / s)); tau = abs(mp.log(Cr / Cs)); assert tau <= ell * (1 + mp.mpf(10) ** (-40)); ck = lambda k: 1 - mp.mpf(k) / n
         V = mp.cosh(m * ell) + 2 * mp.fsum(ck(k) * mp.cosh(mp.log(fk(k, r) / r ** m / (fk(k, s) / s ** m))) * mp.cos(k * th) for k in range(1, m + 1))
         cal = mp.cosh(m * tau) + 2 * mp.fsum(ck(k) * mp.cosh(mp.log(gk(k, Cr) / gk(k, Cs))) * mp.cos(k * th) for k in range(1, m + 1))
         worst = max(worst, abs(V - (mp.cosh(m * ell) - mp.cosh(m * tau)) - cal) / V); assert worst < mp.mpf(10) ** (-40) and V > 0; cnt += 1
-    report('Proposition 9.2(ii): tau <= ell and V(r,s,theta) = [cosh m ell - cosh m tau] + calV(C(r),C(s),theta), -1 <= H', cnt, f'largest relative error {mp.nstr(worst, 3)}')
-    cnt = 0; smin = mp.inf; mmin = mp.inf; vmin = mp.inf; worst = mp.mpf(0)
-    def ge(m, Cv, k):                                                                 # g_e(C; k^2), 0 < C <= 2
-        return mp.hyp2f1(-mp.mpf(m - k) / 2, -mp.mpf(m + k) / 2, mp.mpf(1) / 2, Cv * Cv / 4)
-    for n in (8, 9, 12, 20, 30, 31, 40):
-        m = n - 1; gp = _gpoly(m); gk = lambda k, Cv: mp.fsum(c * Cv ** (m - 2 * l - k) for l, c in enumerate(gp[k])); ck = lambda k: 1 - mp.mpf(k) / n
-        for trial in range(28):
-            C2 = mp.mpf(rnd.choice([.01, .2, .7, 1.2, 1.7, 1.95, 2, 2.5])) * mp.mpf(rnd.uniform(.5, 1)); tau = mp.mpf(rnd.choice([.001, .05, .3, 1, 2.5])) * mp.mpf(rnd.uniform(.3, 1)); C1 = C2 * mp.e ** tau
-            L = [mp.log(gk(k, C1) / gk(k, C2)) for k in range(m + 1)]
-            Lam = []
-            for k in range(m + 1):
-                if C2 >= 2 or (m - k) % 2 == 0: Lam.append(L[k])
-                else: Lam.append(mp.log(ge(m, min(C1, mp.mpf(2)), k) / ge(m, C2, k)) + (mp.log(gk(k, C1) / gk(k, 2)) if C1 > 2 else 0))
-            assert all(-mp.mpf(10) ** (-40) <= Lam[k] <= L[k] * (1 + mp.mpf(10) ** (-40)) + mp.mpf(10) ** (-40) and L[k] <= (m - k) * tau * (1 + mp.mpf(10) ** (-40)) for k in range(m + 1))        # (51)
-            tau1 = max(mp.mpf(0), min(mp.log(2), mp.log(C1)) - mp.log(C2)); assert all(L[k] - Lam[k] <= tau1 + mp.mpf(10) ** (-40) for k in range(m + 1))
-            odd = [k for k in range(1, m) if (m - k) % 2]
-            S = mp.cosh(m * tau) - mp.cosh(Lam[0]) - 2 * mp.fsum(ck(k) * (mp.cosh(L[k]) - mp.cosh(Lam[k])) for k in odd); assert S > 0; smin = min(smin, S / (mp.cosh(m * tau) - 1))
-            for i in range(0, 61):
-                th = mp.pi * i / 60
-                V = mp.cosh(m * tau) + 2 * mp.fsum(ck(k) * mp.cosh(L[k]) * mp.cos(k * th) for k in range(1, m + 1)); Fn = 1 + 2 * mp.fsum(ck(k) * mp.cos(k * th) for k in range(1, m + 1))
-                Mv = mp.cosh(Lam[0]) - 1 + 2 * mp.fsum(ck(k) * (mp.cosh(Lam[k]) - 1) * mp.cos(k * th) for k in range(1, m + 1))
-                rest = 2 * mp.fsum(ck(k) * (mp.cosh(L[k]) - mp.cosh(Lam[k])) * (1 + mp.cos(k * th)) for k in odd)
-                worst = max(worst, abs(V - Fn - Mv - S - rest) / V); assert worst < mp.mpf(10) ** (-35) and V > 0 and Fn > -mp.mpf(10) ** (-40)
-                if n >= 30: assert Mv > -mp.mpf(10) ** (-30) * mp.cosh(m * tau); mmin = min(mmin, Mv / (mp.cosh(Lam[0]) - 1 + mp.mpf(10) ** (-60)))
-                vmin = min(vmin, V / (mp.cosh(m * tau) - 1)); cnt += 1
-    report('Lemma 9.7 (identity), (51), Lemma 9.8 (S > 0, n >= 8), Proposition 9.9 (M >= 0, n >= 30), calV > 0', cnt,
-           f'identity error {mp.nstr(worst, 3)}; smallest S/(cosh(m tau)-1) = {mp.nstr(smin, 4)}; smallest M/(cosh Lambda_0 - 1) = {mp.nstr(mmin, 3)}; smallest calV/(cosh(m tau)-1) = {mp.nstr(vmin, 4)}')
-
-
+    report('Proposition 9.2(ii): tau <= ell and V(r,s,theta) = [cosh m ell - cosh m tau] + calV(C(r),C(s),theta), H >= -1', cnt, f'largest relative error {mp.nstr(worst, 3)}')
+    for m in range(2, 1001):
+        c = [F(m + 1 - k, m + 1) for k in range(m + 1)]; assert 2 * sum(c[1:m]) == m - F(2, m + 1) and 2 * sum(c[1:]) == m and c[1] + c[2] == F(2 * m - 1, m + 1)
+    rh = F(774, 1000); br = lambda m: F(m, 2 ** (m + 1)) + F(2 * m - 1, m + 1) * rh ** m + F(1, 4)
+    assert F(3, 2) ** 14 < (2 * rh) ** 13 and br(8) < F(481, 1000) < F(1, 2) and all(F((2 * m + 1) * (m + 1), (m + 2) * (2 * m - 1)) <= F(153, 150) for m in range(8, 3001)) and F(153, 150) * rh < 1 and all(br(m + 1) < br(m) for m in range(8, 400))
+    report('the sums of the c_k for m <= 1000; the case C_1 >= 4: the constant 0.774 and the bracket', 1001, f'EXACT; the bracket is {float(br(8)):.4f} for m = 8')
+    rn = np.random.default_rng(11); cnt = 0; lo = dict.fromkeys(('E-|L-K|', 'K_0-K', 'convexity', '(52)', 'N', 'C_1 >= 4', 'V'), 9e9); gx, gw = np.polynomial.legendre.leggauss(60)
+    def low(key, v): assert np.isfinite(v).all(); lo[key] = min(lo[key], float(np.min(v)))
+    def Kint(m, a, b):                                                                # int_a^b kappa_k(C) dC/C (the integrand is analytic)
+        k = np.arange(m + 1)[:, None]; tot = 0; cuts = np.linspace(np.log(a), np.log(b), 5)
+        for p, q in zip(cuts, cuts[1:]): z = np.exp((p + q) / 2 + (q - p) / 2 * gx)[None, :]; tot = tot + ((q - p) / 2 * gw * z * (m * m - k * k) / (m * z + np.sqrt(4 * (m * m - k * k) + z * z * k * k))).sum(1)
+        return tot
+    for m in (8, 9, 10, 12, 20, 40, 100):
+        k = np.arange(m + 1); ck = 1 - k / (m + 1); th = np.linspace(0, np.pi, 16 * (m + 1) + 1); cos = 2 * np.cos(np.outer(th, k)); cos[:, 0] = 1
+        for _ in range(400):
+            C2 = 2 * rn.choice([.001, .1, .5, .9, .99, 1]) * rn.uniform(.5, 1); C1 = C2 * np.exp(rn.choice([1e-3, .03, .3, 1, 2.5]) * rn.uniform(.2, 1)); C1 = min(C1, 40.); tau = np.log(C1 / C2)
+            la, lb = (np.array([np.log(v) for v in _gval(m, z)]) for z in (C1, C2)); L = la - lb; M = m * tau; e2 = lambda v: 2 * np.sinh(v / 2) ** 2                       # cosh v - 1
+            V = e2(M) + cos[:, 1:] @ (ck * e2(L))[1:] + (cos @ ck); low('V', V / e2(M)); assert V.min() > 0; cnt += len(th)
+            if C1 <= 4:
+                K = Kint(m, C2, C1); E = np.log(C1 / C2) - np.log((C1 + 2) / (C2 + 2)); assert abs(K[0] + m * E - M) < 1e-10 * M and K.min() > -1e-12 * M
+                low('E-|L-K|', (E - abs(L - K)) / E + 1e-8); low('K_0-K', (K[0] - K) / M + 1e-12); dif = abs(e2(L) - e2(K)); mid = e2(K + E) - e2(K); rs = (e2(M) - e2(K[0])) / m; eps = 1e-9 * e2(M)
+                low('convexity', np.concatenate([mid - dif, e2(K[0] + E) - e2(K[0]) - mid, [rs - (e2(K[0] + E) - e2(K[0]))]]) / rs + 1e-8)
+                low('(52)', 1 - 2 * (ck * dif)[1:-1].sum() / (m * rs)); N = cos @ (ck * e2(K)) + cos @ ck; low('N', N / e2(K[0]) + 1e-9 / e2(K[0]))
+            else:
+                q = np.exp(L - M); assert (q[1:] <= .5 ** k[1:] * (1 + 1e-12)).all() and (q[1:3] <= .774 ** m).all()
+                low('C_1 >= 4', float(br(m)) - 2 * (ck[1:] * np.cosh(L[1:])).sum() / np.exp(M))
+    assert min(lo.values()) >= 0; report('Theorem 9.1 for random C_1 > C_2 > 0, C_2 < 2, 8 <= m <= 100: Corollary 9.4, the estimates by convexity, (52), N >= 0, the case C_1 >= 4, calV > 0', cnt, 'smallest normalized differences: ' + '; '.join(f'{a} {v:.3g}' for a, v in lo.items()))
 
 def shifttopology():
-    """Theorem 1.5 and Lemma 9.15: the chart (beta, s), nondegeneracy and index on the square, the two new families of
+    """Theorem 1.5 and Lemma 9.9: the chart (beta, s), nondegeneracy and index on the square, the two new families of
     limit systems, the further zeros for H < -1, and a numerical search for zeros of the limit systems."""
     import mpmath as mp
     mp.mp.dps = 60
@@ -1149,7 +931,7 @@ def shifttopology():
             radial = max(radial, abs(dr[k]) / sc, abs(di[k]) / sc)   # derivative along x and ix, relative to the same scale
         return mp.det(J), radial
 
-    # (60), the bijection, and the relation to the chart (36)
+    # (54), the bijection, and the relation to the chart (40)
     cnt = 0
     for n in range(3, 9):
         m = n - 1
@@ -1174,9 +956,9 @@ def shifttopology():
         for be in ('0', '0.3', '1'):
             a = unit(n); p0 = Psi(a, mp.mpf(be), mp.mpf(0), m); q0 = Phi(a, mp.mpf(0), mp.mpf(be), m)
             assert max(abs(u - v) for u, v in zip(p0, q0)) < tol; cnt += 1
-    report('(60): E_k = |x|^k D^(m-k) (1+c)^(l_k) Psi_k, the inverse of the chart, c = alpha beta (1-beta), Psi(.;beta,0) = Phi(.;0,beta)', cnt)
+    report('(54): E_k = |x|^k D^(m-k) (1+c)^(l_k) Psi_k, the inverse of the chart, c = alpha beta (1-beta), Psi(.;beta,0) = Phi(.;0,beta)', cnt)
 
-    # Lemma 9.15: regular n-gons are zeros, kernel C a*, index +1, on the closed square
+    # Lemma 9.9: regular n-gons are zeros, kernel C a*, index +1, on the closed square
     cnt = 0; mn = mp.inf; grid = [mp.mpf(v) for v in ('0', '0.25', '0.5', '0.75', '1')]
     for n in range(3, 8):
         m = n - 1; w = mp.expjpi(mp.mpf(2) / n)
@@ -1187,7 +969,7 @@ def shifttopology():
                 assert max(abs(v) for v in Psi(a, be, s, m)) < mp.mpf(10) ** (-35)
                 det, radial = intrinsic(lambda b: Psi(b, be, s, m), a, perm, n)
                 assert det > mp.mpf(10) ** (-12) and radial < mp.mpf(10) ** (-30), (n, be, s, det, radial); mn = min(mn, det); cnt += 1
-    report('Lemma 9.15: on the square [0,1]^2 the regular n-gons are zeros of Psi with kernel C a* and index +1, n = 3..7', cnt, f'smallest determinant after scaling the rows to size 1: {mp.nstr(mn, 5)}')
+    report('Lemma 9.9: on the square [0,1]^2 the regular n-gons are zeros of Psi with kernel C a* and index +1, n = 3..7', cnt, f'smallest determinant after scaling the rows to size 1: {mp.nstr(mn, 5)}')
 
     # Theorem 1.5(i): index +1 for the systems E(.;H) with -1 <= H < 0
     cnt = 0; mn = mp.inf
@@ -1203,7 +985,7 @@ def shifttopology():
                 assert det > mp.mpf(10) ** (-12) and radial < mp.mpf(10) ** (-30), (n, H, rho, det, radial); mn = min(mn, det); cnt += 1
     report('Theorem 1.5(i): the zeros of the section for -1 <= H < 0 are nondegenerate of index +1, n = 3..7', cnt, f'smallest determinant after scaling the rows to size 1: {mp.nstr(mn, 5)}')
 
-    # Lemma 9.15, case beta = 1: the pair kernel of the limit system is calV
+    # Lemma 9.9, case beta = 1: the pair kernel of the limit system is calV
     def gpol(m, k, C): return mp.fsum(gam(m, k, l) * C ** (m - 2 * l - k) for l in range((m - k) // 2 + 1))
     cnt = 0; mnV = mp.inf
     for n in (3, 4, 5, 8, 13):
@@ -1223,9 +1005,9 @@ def shifttopology():
                     V = (r ** m / r2 ** m + r2 ** m / r ** m) / 2 + 2 * mp.fsum((1 - mp.mpf(k) / n) * mp.cosh(Lf[k - 1]) * mp.cos(k * th) for k in range(1, m + 1))
                     cV = mp.cosh(m * tau) + 2 * mp.fsum((1 - mp.mpf(k) / n) * mp.cosh(Lg[k - 1]) * mp.cos(k * th) for k in range(1, m + 1))
                     assert abs(V - cV) < tol * (1 + abs(V)) and V > 0, (n, c, r, r2, i); mnV = min(mnV, V / (mp.cosh(m * tau) - 1)); cnt += 1
-    report('Lemma 9.15, beta = 1: the pair kernel (10) of the limit system equals calV(C_1,C_2,theta), C = 1/(sqrt(c) r), and is positive', cnt, f'smallest V/(cosh(m tau)-1) = {mp.nstr(mnV, 5)}')
+    report('Lemma 9.9, beta = 1: the pair kernel (10) of the limit system equals calV(C_1,C_2,theta), C = 1/(sqrt(c) r), and is positive', cnt, f'smallest V/(cosh(m tau)-1) = {mp.nstr(mnV, 5)}')
 
-    # Lemma 9.15, case s = 1: V >= (m^2-m)(cosh ell - 1)
+    # Lemma 9.9, case s = 1: V >= (m^2-m)(cosh ell - 1)
     cnt = 0; mnq = mp.inf
     for n in (3, 4, 5, 9, 20, 30):
         m = n - 1
@@ -1243,7 +1025,7 @@ def shifttopology():
                     th = mp.pi * i / (2 * n)
                     V = (r ** m / r2 ** m + r2 ** m / r ** m) / 2 + 2 * mp.fsum((1 - mp.mpf(k) / n) * mp.cosh(Lf[k - 1]) * mp.cos(k * th) for k in range(1, m + 1))
                     assert V > 0 and V >= low * (1 - mp.mpf(10) ** (-20)), (n, be, r, r2, i, V, low); mnq = min(mnq, V / low); cnt += 1
-    report('Lemma 9.15, s = 1: tau <= ell and V >= (m^2-m)(cosh ell - 1) > 0', cnt, f'smallest V/bound = {mp.nstr(mnq, 5)}')
+    report('Lemma 9.9, s = 1: tau <= ell and V >= (m^2-m)(cosh ell - 1) > 0', cnt, f'smallest V/bound = {mp.nstr(mnq, 5)}')
 
     # Theorem 1.5(ii): further zeros for H < -1 on the sphere of radius sqrt(n(-1-H))
     cnt = 0
@@ -1321,7 +1103,7 @@ def shifttopology():
 
 
 def limits():
-    """Theorem 1.6 (Section 8.4), the remarks after its proof, and the estimate for n <= 5 in Section 9.2"""
+    """Theorem 1.6 (Section 8.4), the remarks after its proof, and the estimate (43) for n <= 5"""
     import mpmath as mp
     import numpy as np
     rnd = random.Random(16); nrnd = np.random.default_rng(16)
@@ -1477,7 +1259,7 @@ def limits():
         for k in range(1, n): v = v + 2 * (1 - k / n) * np.cosh(np.minimum(1, nrnd.choice([0, 1, 2], N) * nrnd.random(N)) * (m - k) * t) * np.cos(k * th)
         lo = min(lo, float((v / (np.cosh(m * t) - 1)).min()))
     assert lo > 0
-    report('Section 9.2, n <= 5: the coefficients of the estimate (EXACT) and random kernels with |L_k| <= (m-k) tau', 4 * N, f'smallest V/(cosh(m tau) - 1): {lo:.3f}')
+    report('Section 8.4, (43), n <= 5: the coefficients of the estimate (EXACT) and random kernels with |L_k| <= (m-k) tau', 4 * N, f'smallest V/(cosh(m tau) - 1): {lo:.3f}')
     # n = 6: polynomials with nonnegative coefficients and deg g_k <= 5-k whose kernel with weight r^5 is negative at theta = pi
     g6 = {1: lambda u: 1, 2: lambda u: 1 + u ** 3, 3: lambda u: 1, 4: lambda u: 1 + u, 5: lambda u: 1}; q = F(3, 2); ch = lambda z: (z + 1 / z) / 2
     V = ch(q ** 5) + sum(2 * (1 - F(k, 6)) * ch(q ** (k - 5) * F(g6[k](F(3, 2))) / g6[k](F(2, 3))) * (-1) ** k for k in range(1, 6))   # r^2 = 3/2, s^2 = 2/3, r/s = 3/2
@@ -1736,7 +1518,7 @@ def refined():
 
 
 if __name__ == '__main__':
-    parts = {'squares': squares, 'elementary': elementary, 'newton': newton, 'monotone': monotone, 'kernel': kernel, 'second': second, 'topology': topology, 'large': large, 'negative': negative, 'shifts': shifts, 'shiftexact': shiftexact, 'shiftode': shiftode, 'shiftproducts': shiftproducts, 'shiftkernel': shiftkernel, 'shifttopology': shifttopology, 'limits': limits, 'degrees': degrees, 'refined': refined}
+    parts = {'squares': squares, 'elementary': elementary, 'newton': newton, 'monotone': monotone, 'kernel': kernel, 'second': second, 'topology': topology, 'large': large, 'negative': negative, 'short': short, 'shiftkappa': shiftkappa, 'shiftproducts': shiftproducts, 'shiftkernel': shiftkernel, 'shifttopology': shifttopology, 'limits': limits, 'degrees': degrees, 'refined': refined}
     want = sys.argv[1:2] or ['all']
     if want == ['all']: want = list(parts)
     for w in want:

@@ -1,0 +1,8 @@
+[short]
+  ok  Lemma 7.5(iv): the formula for b_k: 1 cases - SYMBOLIC
+  ok  Lemma 7.5(iv): the identity at the minimum, b_k >= 0, and P_{m,j} = j!^2 binom(m-k,j) binom(m+k,j), m <= 30: 465 cases - EXACT
+  ok  Lemma 7.5(i)-(iii) for random elements of K_m, m <= 12: 144 cases - EXACT
+  ok  Lemma 7.6: the recursion, and beta_{m,.}(C) in K_m for C = 2, 2.01, 5/2, 7, 60, m <= 26 (not for C = 1/2, m = 4): 131 cases - EXACT
+  ok  Remark 7.7: the difference b(y;k^2) - b(y;lambda^2) as an integral, real p: 5 cases - largest relative error 1.1e-18
+[short] all checks passed, 1 s
+exit 0

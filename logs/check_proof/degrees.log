@@ -3,5 +3,5 @@
   ok  Proposition 8.5(ii): admissible vectors of order N-1: 15 cases - EXACT; N = 45..59, smallest normalized margin 2.8e-05
   ok  every n from 45 on is covered: n = d N + r with d = 2^i, 1 <= r <= d (tested up to n = 20000): 19956 cases - EXACT
   ok  direct evaluation of the systems with 60 digits, n = 45, 59, 60, 61, 119, 200, 240: 7 cases - relative residual <= 3.4e-45
-[degrees] all checks passed, 35 s
+[degrees] all checks passed, 28 s
 exit 0

@@ -2,5 +2,5 @@
   ok  a_j > 0 for 1 <= j <= m, L_k > 0, L_0 < m(y_1-y_2), n in [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 16, 25, 40, 60, 100]: 3624 cases - 12 rational pairs
   ok  control (1 - 1/cosh L): wrong signs are detected: 1 cases - 49 of 144 coefficients negative
   ok  control (one value changed by 1e-6): wrong signs are detected: 1 cases - 19 of 144 coefficients negative
-[newton] all checks passed, 28 s
+[newton] all checks passed, 20 s
 exit 0

@@ -1,0 +1,8 @@
+[shiftkappa]
+  ok  equation for g_k and recursion from m to m+1, m <= 40: 860 cases - EXACT
+  ok  Section 9.2: (46), the Riccati equation, the identities in Step 1, (48), and the identities in part (i): 14 cases - SYMBOLIC
+  ok  Lemma 9.3(ii): the start and the last inequality of the induction, 1 <= m <= 2000: 2005 cases - EXACT
+  ok  Corollary 9.4: the function 3 log(C/2) - 5 log((C+2)/4), m/(2m-3) <= 2/3 for m >= 6, and kappa_0: 4 cases - EXACT
+  ok  Lemma 9.3 (C <= 4) and Step 1 of its proof (C <= 30) on a grid, m = 1..40, 60, 100, 200: 1761120 cases - smallest differences: 1-|beta_{m+1}-beta_m| 1e-12; (i): 2/(C+2)-|beta-kappa| 1e-12; (ii): beta/kappa-1 0.00063; (ii): (2m-2)/(2m-3)-beta/kappa 9.4e-06
+[shiftkappa] all checks passed, 2 s
+exit 0

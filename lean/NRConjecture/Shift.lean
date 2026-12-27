@@ -10,7 +10,7 @@ public import Mathlib.Order.Interval.Set.Infinite
 
 * For every `n ≥ 3` and `H < -1` there are solutions of norm `ρ = √(n(-1-H))` which are not regular `n`-gons, for even `n`
   infinitely many modulo rotation (Theorem 1.5(ii)); so the statements of Theorems 1.4 and 1.5 fail for `H < -1`.
-* For `n ≤ 10` they hold for `H ≥ -1` (from `Degree.lean`).
+* For `n ≤ 10` they hold for `H ≥ -1` (from `Degree.lean`).  For every `n` this is proved in `ShiftAll.lean`.
 -/
 
 @[expose] public section

@@ -1,4 +1,4 @@
 [large]
-  ok  Theorem 7.1, n = 9000: 176 cases - smallest S/(cosh L_0 - 1) = 5.556e-5 at y2=0.0, D=1.11e-10, theta=3.142; 8 s
-[large] all checks passed, 8 s
+  ok  Theorem 7.1, n = 9000: 176 cases - smallest S/(cosh L_0 - 1) = 5.556e-5 at y2=0.0, D=1.11e-10, theta=3.142; 6 s
+[large] all checks passed, 6 s
 exit 0

@@ -3,5 +3,5 @@
   ok  Theorem 7.4: V > 0 for admissible radii, H > -1: 17688 cases - smallest V/(cosh(p log r/s) - 1) = 0.46139
   ok  Theorem 1.2 for (m^2-nu)^j, 1/(nu+a), m-sqrt(nu), log, exp: 11921 cases
   ok  controls: an increasing phi fails; for p < n-1 some L_k is negative: 2 cases - -21.74, -0.9804
-[kernel] all checks passed, 11 s
+[kernel] all checks passed, 7 s
 exit 0

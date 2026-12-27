@@ -6,7 +6,7 @@ this holds and an answer to the question how much topology alone can prove, writ
 
 > **Read this first: the main theorem is not new.** The conjecture was proved by other people in December 2026, before this
 > project: by V. Hornung (public since 9 December, H = 0, with a Lean development), in notes in the repository
-> `FlareZ123/sniper` (dated 12 December, all shifts H ≥ 0; one of the notes allows repeated points, another one shows that
+> `FlareZ123/sniper` (dated 11 and 12 December, all shifts H ≥ 0; one of the notes allows repeated points, another one shows that
 > nonintegral exponents cannot occur; by their own account these two have not been reviewed independently), by the AFTD
 > project (15 December, H = 0, Lean), in an unsigned text in the repository `vinnor/proof-ledger` (15 December, H = 0,
 > distinct points), and, for all shifts H ≥ 0 and all real exponents, by T. Khandhawit and N. Nikolov (Zenodo, 17 December).
@@ -14,7 +14,8 @@ this holds and an answer to the question how much topology alone can prove, writ
 > preprints, and it learned of the complete proofs afterwards, from literature checks made by its own AI referees (of most
 > of them later the same day, of the sniper notes on 27 December). **No priority is claimed.** What the paper offers is
 > another proof (its main steps are different from those of Khandhawit and Nikolov, but close to those in the AFTD Lean
-> files, which this project did not know when it found the proof) and some further results, listed below. Sources are in
+> files, which this project did not know when it found this proof; a shorter proof, which is even closer to the AFTD files,
+> was found on 27 and 28 December, when these texts were known) and some further results, listed below. Sources are in
 > `notes/STATUS.md`, section 3.
 
 **Theorem** (Khandhawit and Nikolov; see also the sniper notes; the first statement for H = 0 also Hornung and AFTD, for
@@ -28,7 +29,7 @@ the sum is never constant. (H = 0 is the conjecture of Nikolov and Rafailov, 201
   order n−1 on (0, (n−1)²). For the powers φ(ν) = ((n−1)² − ν)^i this is a lemma of Khandhawit and Nikolov (for i ≥ 2 also
   in the sniper notes and in proof-ledger), and a discrete form of the statement follows from two lemmas in the AFTD Lean
   files. Only the formulation with finitely many derivatives was not found elsewhere.
-- Theorem 5.1 and Proposition 5.4: the polynomials to which everything reduces are written as sums of squares of Gegenbauer
+- Theorem 5.1 and Proposition 5.4: the polynomials to which Theorem 1.2 reduces are written as sums of squares of Gegenbauer
   polynomials; the additions are an explicit formula for the coefficients (a terminating sum of positive terms, for all real
   parameters λ > 1) and an explicit lower bound for these polynomials, also for λ > 1. (For the integer parameters the
   conjecture needs, the nonnegativity of the polynomials is already in the AFTD Lean files and, as far as we can tell, it is
@@ -44,11 +45,11 @@ the sum is never constant. (H = 0 is the conjecture of Nikolov and Rafailov, 201
   only these coefficients, and the hypotheses of one of these notes admit such shifts, although negative shifts are not
   mentioned there. Only the case of real exponents was not found.)
 - Theorem 1.4: for n ≥ 3 the statement of the conjecture, with the shift H, holds **if and only if H ≥ −1**. For H < −1
-  there are explicit counterexamples. For −1 ≤ H < 0 there is a proof by hand if n ≤ 8 (Remark 8.8); for 9 ≤ n ≤ 29 the proof
-  uses positive definite Toeplitz matrices and a computation in exact integer arithmetic. For n ≥ 30 it is a written proof
-  without computer (Sections 9.3–9.5): Poisson summation and an integrating factor, following the proof of Lemma 3 of
-  Khandhawit and Nikolov, applied to products of interpolated logarithmic derivatives, plus differential inequalities in the
-  spectral parameter and one elementary inequality.
+  there are explicit counterexamples. For −1 ≤ H < 0 and n ≤ 8 it is enough that the radial functions are polynomials with
+  nonnegative coefficients and bounded degrees (Remark 8.8). For n ≥ 9 the logarithmic derivatives of the radial functions are
+  compared with a simple algebraic function, and the positivity of the kernel is deduced from this by Poisson summation and an
+  integrating factor, the method by which Khandhawit and Nikolov prove their Lemma 3 (Sections 9.1–9.4). No computation by
+  machine is needed.
 - Theorem 1.5: the topological form for the full range, for n ≥ 3. For every H ≥ −1 the section has exactly (n−1)! zeros,
   the labelled regular n-gons, each nondegenerate of index +1, and the stability estimate holds with a constant that depends
   only on n. For H < −1 there are radii at which the section has further zeros. So "number of zeros = Euler number at every
@@ -64,6 +65,7 @@ the sum is never constant. (H = 0 is the conjecture of Nikolov and Rafailov, 201
   For n ≤ 10 there are no further solutions (by a refinement of the paired Fejér test, Lemma 8.6; by hand for n ≤ 8, with a
   short exact computation for n = 9 and 10); for every n ≥ 45 there are systems with further solutions (a reduction by hand
   to finitely many explicit vectors, which are verified in exact integer arithmetic). For 11 ≤ n ≤ 44 we do not know.
+  (The comparison of chords used in the proof, Lemma 8.7, is a case of Schur's comparison theorem.)
 
 **What "topological form" does and does not mean.** The proof for every n is analytic: it shows that a certain kernel is
 positive. The topological statements are derived from it. The conjecture can also be *stated* topologically: it holds on a
@@ -71,23 +73,28 @@ sphere ‖x‖ = ρ if all zeros of the section there are nondegenerate of index
 *proved* by topology alone, not even together with the monotonicity of the radial functions: the section is not holomorphic,
 so topology does not exclude extra zeros whose indices cancel, and by Theorem 1.6 there are, for every n ≥ 5, systems with
 the same symmetry, the same bundle and increasing radial functions that have extra zeros. For n ≤ 4 the monotonicity is
-enough, and for n = 3 there is also a short proof by the theorem of Poincaré and Hopf (Remark 8.9). Together with the bound
-n−1−k for the degree of g_k these properties are enough for n ≤ 10 (by a refined version of the paired test) and still not
-enough for n ≥ 45; for 11 ≤ n ≤ 44 we do not know (Proposition 8.5). What remains OPEN: a proof for all n that uses topology and more
-special properties of the radial functions, but not the positivity of the kernel.
+enough, and for n = 3 there is also a short proof by the theorem of Poincaré and Hopf (Remark 8.9). Together with the facts that
+the g_k are polynomials with nonnegative coefficients and that deg g_k ≤ n−1−k, these properties are enough for n ≤ 10 (by a
+refined version of the paired test) and still not enough for n ≥ 45; for 11 ≤ n ≤ 44 we do not know (Proposition 8.5). What
+remains OPEN: a proof for all n that uses topology and more special properties of the radial functions, but not the positivity of
+the kernel.
 
-**Status.** Complete written argument in `paper/main.tex`. The proofs of Theorems 1.1–1.3 and 1.6 do not use a computer, and
-neither do those of Theorems 1.4 and 1.5 for n ≤ 8 and n ≥ 30; for 9 ≤ n ≤ 29 these use a computation in exact arithmetic,
-and so does Proposition 8.5 for n = 9, n = 10 and n ≥ 45. The proofs were found, written and checked by an AI system (Claude).
+**Status.** Complete written argument in `paper/main.tex`. The proofs of Theorems 1.1–1.6 do not use a computer; Proposition 8.5
+uses a computation in exact arithmetic for n = 9, n = 10 and n ≥ 45 (the theorems need it for n ≤ 8 only). The proofs were found,
+written and checked by an AI system (Claude).
 
-**Checked with Lean.** The main theorem (for every n ≥ 2 and every H ≥ 0), Theorems 1.2, 1.3 and 1.6, Proposition 8.5, and
-Theorem 1.4 for n ≤ 10 are proved in the proof assistant Lean 4 (folder `lean/`; every step is checked mechanically, without gaps
-and without additional axioms). Not covered: Theorem 1.4 for n ≥ 11 and −1 ≤ H < 0, exponents that are not integers, and the
-vector bundle as an object. The exact list is in `lean/README.md`.
+**Checked with Lean.** All theorems of the introduction (1.1–1.6), for every n, real exponents included, and Proposition 8.5 are
+proved in the proof assistant Lean 4 (folder `lean/`; every step is checked mechanically, without gaps and without additional
+axioms, and a second, independent checker accepts the proofs). The file `lean/NRConjecture/Literal.lean` states these results with
+the notions of Lean's library Mathlib only, so that one can compare them with the paper without reading any definition of this
+project. Not covered: the vector bundle and its Euler number as objects (their consequences are covered: the zeros, their number
+(n−1)!, nondegeneracy, sign), Section 5, Section 6 (a discrete form is covered), three auxiliary lemmas, the hypergeometric series
+in Lemma 2.1 and most of the remarks. The exact list is in `lean/README.md`.
 
 Independent AI runs examined the text (details and honest labels in `notes/STATUS.md`): eight on the first write-up, six on the
-argument for negative shifts, referee rounds on the paper itself, and checkers of Theorem 1.6 and Proposition 8.5; two of them (A7
-and R13) found the earlier proofs listed above. **No human expert has checked anything here**, neither the paper nor the
+argument for negative shifts, referee rounds on the paper itself, checkers of Theorem 1.6 and Proposition 8.5, and thirteen on
+the shorter proofs, the whole paper, the Lean statements, the notes and the last changes; two of
+them (A7 and R13) found the earlier proofs listed above. **No human expert has checked anything here**, neither the paper nor the
 statements in the Lean files; the LaTeX file has never been compiled with TeX, and nothing has been submitted or published. Treat
 it as an unrefereed manuscript.
 
@@ -104,11 +111,16 @@ it as an unrefereed manuscript.
    e^{ikθ}, m = n−1 (the same reduction is in the AFTD Lean files).
 5. Those polynomials are nonnegative: they are sums of squares of Gegenbauer polynomials with explicit nonnegative
    coefficients (Clausen, Whipple; as far as we can tell, the AFTD Lean files use the same squares), and there is also a
-   half-page elementary proof by an integrating factor.
+   short elementary proof by an integrating factor, an idea taken from the proof of Lemma 3 of Khandhawit and Nikolov.
 
 For −1 ≤ H < 0 step 3 breaks down (the radial functions belong to two different families of solutions of the differential
-equation), and Section 9 of the paper replaces it by the arguments described under Theorem 1.4 above; of step 4 it still
-uses the case φ(ν) = ((n−1)² − ν)^i.
+equation). For n ≤ 8 a refined paired test is used instead, which needs only that the radial functions are polynomials with
+nonnegative coefficients and bounded degrees (Remark 8.8). For n ≥ 9 Section 9 of the paper replaces steps 3–5 by the comparison
+and the Fourier-analytic argument described under Theorem 1.4 above.
+
+Section 7.1 of the paper contains a shorter version of steps 3–5, found while the proof was prepared for Lean: divided differences
+instead of derivatives (as in the AFTD Lean files), for the exponent n − 1 a recursion in the exponent instead of the differential
+equation, and a look at the minimum of the polynomials of step 5.
 
 ## Layout
 
@@ -117,13 +129,13 @@ uses the case φ(ν) = ((n−1)² − ν)^i.
 | `paper/main.tex` | the paper (LaTeX, amsart) — reference version |
 | `paper/main.pdf`, `paper/main.html` | reading copy, typeset without TeX by `code/make_pdf.sh` |
 | `paper/superseded/` | the earlier draft with partial results (before the proof was found); the draft of Theorem 1.6 that round L checked |
-| `lean/` | proofs of the results in Lean 4; start with `lean/README.md` |
+| `lean/` | proofs of most of the results in Lean 4; start with `lean/README.md` |
 | `code/check_proof.py`, `code/run_all_checks.sh` | checks of the displayed identities (directly or through their consequences) and of the main inequalities of the paper; logs in `logs/check_proof/` |
 | `code/degree_examples.json` | the vectors for Proposition 8.5(ii); `code/attempts/degree-bound/` contains the search for them |
 | `code/check_latex.py`, `code/render_paper.js`, `code/check_layout.py` | static LaTeX checks; strict parsing of all formulas; search for over-wide formulas and stretched lines in the reading copy |
 | `code/discovery/` | scripts from the search for the proof |
 | `code/referee/`, `referee/` | scripts and reports of the independent AI referees and verifiers (which round is which: `notes/STATUS.md`, section 6) |
-| `notes/NEGATIVE-SHIFTS-handoff.md`, `notes/negative-shifts-wip/` | working notes for Section 9 (superseded by the paper) |
+| `notes/NEGATIVE-SHIFTS-handoff.md`, `notes/negative-shifts-wip/` | working notes for the first proof of Theorem 1.4 (superseded by the paper) |
 | `notes/STATUS.md` | current state with honest labels, prior work with sources; `notes/PROOF-all-n.md` is the first write-up of the proof |
 | other files in `code/` (also `code/attempts/`) and `logs/`, `workflows/`, `notes/BRIEF.md` | history of the project (partly superseded) |
 | `reference/` | documents of the earlier project (background data) |
@@ -143,8 +155,8 @@ The other checks: Python 3.12 with mpmath, sympy, numpy and scipy. All parts at 
 sh code/run_all_checks.sh
 ```
 
-Single parts take about a minute or less (`shiftode`: about two minutes). The parts from `shifts` to `shifttopology` belong
-to Section 9 (negative shifts and the topological form), `limits` belongs to Theorem 1.6 and the remarks in Section 8.4,
+Single parts take about a minute or less. `short` belongs to Section 7.1, `negative` and the parts from `shiftkappa` to
+`shifttopology` to Section 9 (negative shifts and the topological form), `limits` to Theorem 1.6 and the remarks in Section 8.4,
 `refined` and `degrees` to the two parts of Proposition 8.5.
 
 ```bash
@@ -184,15 +196,11 @@ python3 code/check_proof.py negative
 ```
 
 ```bash
-python3 code/check_proof.py shifts
+python3 code/check_proof.py short
 ```
 
 ```bash
-python3 code/check_proof.py shiftexact
-```
-
-```bash
-python3 code/check_proof.py shiftode
+python3 code/check_proof.py shiftkappa
 ```
 
 ```bash

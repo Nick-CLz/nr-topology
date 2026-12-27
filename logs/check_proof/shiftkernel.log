@@ -1,5 +1,6 @@
 [shiftkernel]
-  ok  Proposition 9.2(ii): tau <= ell and V(r,s,theta) = [cosh m ell - cosh m tau] + calV(C(r),C(s),theta), -1 <= H: 200 cases - largest relative error 1.66e-50
-  ok  Lemma 9.7 (identity), (51), Lemma 9.8 (S > 0, n >= 8), Proposition 9.9 (M >= 0, n >= 30), calV > 0: 11956 cases - identity error 1.4e-45; smallest S/(cosh(m tau)-1) = 0.6547; smallest M/(cosh Lambda_0 - 1) = 0.0125; smallest calV/(cosh(m tau)-1) = 0.6815
-[shiftkernel] all checks passed, 17 s
+  ok  Proposition 9.2(ii): tau <= ell and V(r,s,theta) = [cosh m ell - cosh m tau] + calV(C(r),C(s),theta), H >= -1: 200 cases - largest relative error 1.94e-50
+  ok  the sums of the c_k for m <= 1000; the case C_1 >= 4: the constant 0.774 and the bracket: 1001 cases - EXACT; the bracket is 0.4803 for m = 8
+  ok  Theorem 9.1 for random C_1 > C_2 > 0, C_2 < 2, 8 <= m <= 100: Corollary 9.4, the estimates by convexity, (52), N >= 0, the case C_1 >= 4, calV > 0: 1321200 cases - smallest normalized differences: E-|L-K| 0.00146; K_0-K 1e-12; convexity 1e-08; (52) 0.759; N 0.00495; C_1 >= 4 0.25; V 0.735
+[shiftkernel] all checks passed, 2 s
 exit 0

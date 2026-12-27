@@ -160,8 +160,8 @@ function blocks(s) {
       out += `<div class="proof"><span class="phead">${opt ? inline(opt) : 'Proof'}.</span> ${blocks(inner).replace(/<\/div>$/, ' <span class="qed">□</span></div>')}</div>`
     } else if (env === 'enumerate') {
       const items = inner.split(/\\item(?![a-z])/).slice(1); const save = target
-      const rom = /roman/.test(opt || ''), up = /textup/.test(opt || '')
-      out += '<ol class="enum">' + items.map((t, k) => { const n = rom ? `(${roman(k + 1)})` : /\(\\arabic/.test(opt || '') ? `(${k + 1})` : `${k + 1}.`; target = { text: n.replace(/\.$/, ''), id: (save ? save.id : 'x') + '-i' + k }; return `<li><span class="lab">${n}</span>${blocks(t)}</li>` }).join('') + '</ol>'
+      const rom = /roman/.test(opt || ''), alph = /\(\\alph/.test(opt || '')
+      out += '<ol class="enum">' + items.map((t, k) => { const n = rom ? `(${roman(k + 1)})` : alph ? `(${'abcdefghijklmnopqrstuvwxyz'[k]})` : /\(\\arabic/.test(opt || '') ? `(${k + 1})` : `${k + 1}.`; target = { text: n.replace(/\.$/, ''), id: (save ? save.id : 'x') + '-i' + k }; return `<li><span class="lab">${n}</span>${blocks(t)}</li>` }).join('') + '</ol>'
       target = save
     } else if (env === 'abstract') out += `<div class="abstract"><span class="ahead">Abstract.</span> ${blocks(inner)}</div>`
     else if (env === 'thebibliography') {
@@ -196,11 +196,12 @@ h2 { font-size: 11.6pt; text-align: center; margin: 1.7em 0 .7em; font-weight: b
 .par { margin: 0 0 .55em; orphans: 2; widows: 2 } .thm { margin: .95em 0 } .thm.it { font-style: italic; word-spacing: .09em } .thm.it .up, .thm.it .head { font-style: normal } .head { font-weight: bold } .opt { font-weight: normal }
 .proof { margin: .8em 0; position: relative } .phead { font-style: italic } .phead + .par { display: inline } .qed { float: right }
 .proof > .par:first-of-type { display: inline } .proof > .par + .par { margin-top: .55em }
-.abstract { margin: 0 10mm 1.6em; font-size: 9.7pt } .ahead { font-weight: bold } .ahead + .par { display: inline }
+.abstract { margin: 0 10mm 1.6em; font-size: 9.7pt } .ahead { font-weight: bold } .ahead + .par { display: inline } .ahead + .par + .par { margin-top: .6em }
 ol { list-style: none; padding: 0; margin: .4em 0 .6em } .thm > ol { break-before: avoid } ol.enum > li { position: relative; padding-left: 2.6em; margin: .3em 0 } ol.enum .lab { position: absolute; left: .5em; font-style: normal }
 ol.bib > li { position: relative; padding-left: 2.4em; margin: .14em 0; font-size: 9.6pt; line-height: 1.32; text-align: left } ol.bib .lab { position: absolute; left: 0 } a { color: #1a4a8a; text-decoration: none }
 </style></head><body><h1 role="none">${inline(title)}</h1>${author.trim() ? `<div class="author">${inline(author)}</div>` : ''}${date ? `<div class="author">${inline(date)}</div>` : ''}
 ${html}</body></html>`
 fs.writeFileSync(outFile, page)
+if (process.env.LABELS) fs.writeFileSync(process.env.LABELS, Object.keys(labels).map(l => l + ' ' + labels[l].text).join('\n') + '\n')   // optional list of the numbers
 console.log(`${formulas} formulas parsed, ${failures} problems; ${secNo} sections, ${eqNo} numbered equations, ${Object.keys(labels).length} labels, ${bibKeys.length} references -> ${outFile}`)
 process.exit(failures ? 1 : 0)

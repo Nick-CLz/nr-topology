@@ -13,5 +13,5 @@
   ok  W(tau, theta) > 0 for n = 10, all tau > 0 and all theta: intervals for cos(theta), shortest length 2^-9: 29 cases - EXACT, part of the proof
   ok  for n = 10 and v_k = m-k the bound W is negative: W < -6.358 at theta = pi, tau^2 = 17/50: 1 cases - EXACT
   ok  V* > 0 for random systems with deg g_k <= n-1-k, n = 6..10: 72150 cases - smallest value of V*/tau^2: 2.36
-[refined] all checks passed, 31 s
+[refined] all checks passed, 23 s
 exit 0
