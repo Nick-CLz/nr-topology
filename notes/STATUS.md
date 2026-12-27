@@ -44,11 +44,11 @@ Readings adopted by the coordinator (judgement calls, not confirmed by the owner
 | 10 | Only the Fourier coefficients 1, …, n−1 are needed; real p ≥ n−1; H > −1 if all summands are ≥ 0 on the circle | Theorem 7.4 | PROVED | Not found (for H ≥ 0 probably obtainable by the method of Khandhawit–Nikolov) |
 | 11 | For n ≥ 3 and H < −1 the statement is false | Proposition 9.2(i) | PROVED (explicit examples) | Not found |
 | 12 | For n ≥ 3 and every H ≥ −1 the statement is true (so the exact range is H ≥ −1) | Theorem 1.4 = Proposition 9.2(ii) + Theorem 9.1 | n ≤ 4: PROVED by hand. 5 ≤ n ≤ 29: PROVED, computer-assisted (exact integer arithmetic, part `shifts`). n ≥ 30: PROVED by a written argument without computer (Sections 9.3–9.5); its verification is described in section 6 (rounds N and R) | Not found. The Fourier-analytic method (Poisson summation, integrating factor) is that of Khandhawit–Nikolov, Lemma 3 |
-| 13 | Topological form for the full range: for H ≥ −1 exactly (n−1)! zeros, all nondegenerate of index +1; stability with a constant depending only on n; for H < −1 further zeros at some radii | Theorem 1.5, Section 9.6 (Lemma 9.15) | see section 6 (round R): written proof by the coordinator on 27 Dec, computer checks pass (`shifttopology`); depends on item 12 | Not found |
+| 13 | Topological form for the full range: for H ≥ −1 exactly (n−1)! zeros, all nondegenerate of index +1; stability with a constant depending only on n; for H < −1 further zeros at some radii | Theorem 1.5, Section 9.6 (Lemma 9.15) | PROVED (written proof of 27 Dec, no error found by the one independent referee who examined it, R08; computer checks pass, part `shifttopology`); depends on item 12. The independent counterexample hunter for it (R09) has not finished | Not found |
 | 14 | A proof of the conjecture by topology alone | — | **OPEN** (not found). The section is not holomorphic, so the Euler number does not exclude further zeros with cancelling indices; what excludes them is the positivity of the pair kernel, which is analysis | — |
 
 "Not found" means: not in the texts of section 3 and not in the searches described in `referee/A7-literature.md`, section 2.5
-(and, for items 11–13, in the credit check of round R, if it has run; see section 6). It is not a claim of novelty.
+(for items 11–13 no separate search has been made: the credit check R13 did not finish). It is not a claim of novelty.
 
 PROVED here always means: complete written argument, checked by AI runs and computer tests only. No human has read it.
 
@@ -151,10 +151,22 @@ Round N (all six completed; they read the working note, not the LaTeX text):
 | N5-falsify | counterexample hunter | none: 𝒱 > 0 on 1,410,555 pairs (m = 14…100); M ≥ 0, S > 0 on 23,509 pairs. Note: for H < −1 the solution set is much larger than the explicit family (761 non-polygonal solutions from 1088 starts at H = −1.2), in agreement with the paper, which claims existence only |
 | N6-logic | dependency graph, ranges, circularity | no circularity, every hypothesis provided; one defect of a statement **in the note** (the integrating-factor lemma lacked ω(1) = 0; the paper's Lemmas 9.10, 9.11 have it), since corrected in the note |
 
-Round R (final round on `paper/main.tex`, thirteen referees: R01-monotone, R02-stieltjes, R03-toeplitz, R04-ode, R05-decomp,
-R06-products, R07-elementary, R08-topneg, R09-topneg-falsify, R10-new-claims, R11-sceptic, R12-cold-reader, R13-credit;
-script `workflows/referee-final-round.js`): **running at the time of this commit.** Until its results are recorded here,
-item 13 of the table in section 2 has been checked only by its author and by the computer tests of section 5.
+Round R (final round on `paper/main.tex` as of commit `657b00b`; script `workflows/referee-final-round.js`): **7 of 13 referees
+finished, 6 did not** (they were cut off by a usage limit). None of the seven reported a gap or a fatal issue.
+
+| Referee | Task | Verdict |
+|---|---|---|
+| R01-monotone | Section 6, real p ≥ 1 | correct, one wording fix; signs of orders 1–14 exact at 1200 points, 3289 further points at high precision |
+| R02-stieltjes | Lemma 7.2, Remark 7.3, Theorem 7.4, Lemma 9.3 | correct, minor fixes (definitions for complex κ, Tonelli spelled out) |
+| R03-toeplitz | Sections 9.1, 9.2; own re-implementation of the certificate for 3 ≤ n ≤ 29 | correct, minor fixes. **Useful finding:** the paper described the computed criterion inexactly (the program tests T(a)+T(b)−ϱI, which is sound; the text said T(a)−ϱI). Text corrected |
+| R04-ode | Section 9.3 (Lemmas 9.4–9.6) | **not finished** (only scripts). The same statements were examined by N1 in the working note |
+| R05-decomp | Section 9.4 (Lemmas 9.7, 9.8) | correct, minor fixes (missing pointers) |
+| R06-products | Section 9.5 (Lemmas 9.10–9.12, Proposition 9.9) | correct, minor fixes (uniform convergence on bounded sets; a wrong "so" in Remark 9.14) |
+| R07-elementary | Lemma 9.13 | correct; the lemma fails for every m with 4 ≤ m ≤ 13, now stated in Remark 9.14 |
+| R08-topneg | Theorem 1.5, Section 9.6 | correct, minor fixes (one missing justification, wording) |
+| R09-topneg-falsify, R10-new-claims, R11-sceptic, R12-cold-reader, R13-credit | counterexample hunt; claims beyond the conjecture; end-to-end logic; readability; credit to other work | **not finished**, no report |
+
+All fixes of the seven reports are in `paper/main.tex`. The rebuilt pages have not been proofread by eye since those fixes.
 
 ## 7. Ideas that failed
 
@@ -177,6 +189,8 @@ item 13 of the table in section 2 has been checked only by its author and by the
 
 ## 8. What is left to do
 
+0. Run the six unfinished referees of round R again (R04, R09, R10, R11, R12, R13; prompts in `workflows/referee-final-round.js`), act on their
+   findings, and look at the rebuilt pages.
 1. A human expert should read the paper (Sections 3–7 are the proof of the conjecture: about seven pages; Section 9 is the longest
    and newest part), and should compare it with the Khandhawit–Nikolov preprint and the AFTD files to judge what, if anything,
    is worth publishing.

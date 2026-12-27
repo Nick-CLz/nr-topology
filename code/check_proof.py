@@ -602,7 +602,7 @@ def negative():
         report(f'pair kernel at H = -1 with c = min <= 1, n = {n}', cnt, f'smallest V/(cosh(m tau)-1) = {mp.nstr(worst[0], 4)} at {worst[1]}')
 
 def shifts():
-    """Proposition 9.3(ii).  T(C): symmetric Toeplitz matrix of order m = n-1, diagonal 1/m, entries P_k(C) = beta_k(C)/(m^2-k^2) for |i-j| = k >= 1,
+    """Section 9.2 (Theorem 9.1 for n <= 29).  T(C): symmetric Toeplitz matrix of order m = n-1, diagonal 1/m, entries P_k(C) = beta_k(C)/(m^2-k^2) for |i-j| = k >= 1,
        beta_k = C g_k'(C)/g_k(C) = m C g_k^{(m-1)}(C)/g_k^{(m)}(C), g_k^{(m)}(C) = [w^k](C+w+1/w)^m.  Claim: positive definite for 0 < C <= 2.
        (0,2] is covered by intervals [a,b] with dyadic end points.  P_k is nondecreasing in C.  With integers lo_k <= S P_k(a), hi_k >= S P_k(b), S = 2^60,
        mid = lo + hi, rad = hi - lo we have 2S T(C) = Mid + E with |E_ij| <= rad_|i-j| for all C in [a,b], hence |E|_2 <= rho = max row sum of rad;

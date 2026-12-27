@@ -67,7 +67,7 @@ Finally Khandhawit and Nikolov~\cite{KN} gave a short analytic proof of the foll
 Their proof shows in particular that the kernel in question is positive for every $n$. As far as we know, none of these texts has been peer reviewed yet.
 
 So the conjecture, in the form of Theorem~\ref{thm:main} below, is a theorem of Khandhawit and Nikolov. The proof given here was found on 26 December 2026 by an AI system (see the note at the end of the paper) that knew of the preprints \cite{Shmalo} and \cite{Khandhawit} only; the works \cite{Hornung,AFTD,Ledger,KN} came to our attention afterwards, through a search of the literature.
-We claim no priority for Theorem~\ref{thm:main}. We present the proof because its main steps are different from those of~\cite{KN}, and because it leads to further results: Theorem~\ref{thm:cosine}, Theorem~\ref{thm:topology} and Theorem~\ref{thm:negshift}. Its relation to the earlier proofs is described in Section~\ref{sec:relation}.
+We claim no priority for Theorem~\ref{thm:main}. We present the proof because its main steps are different from those of~\cite{KN}, and because it leads to further results: Theorem~\ref{thm:cosine}, Theorem~\ref{thm:topology}, Theorem~\ref{thm:negshift} and Theorem~\ref{thm:topneg}. Its relation to the earlier proofs is described in Section~\ref{sec:relation}.
 
 \subsection{Results}
 After a similarity we may assume that the circle is the unit circle $\TT$. We write \emph{regular $n$-gon} for the set of
@@ -604,7 +604,7 @@ Let $\kappa\ge0$.
   \alpha_l\bigl[(\rho_l-p)^2-\kappa^2\bigr]-\alpha_{l-1}\bigl[(\rho_{l-1}+p)^2-\kappa^2\bigr]
   =4\bigl[l(l+\kappa)\alpha_l-(p-l+1)(p-\kappa-l+1)\alpha_{l-1}\bigr]
 \]
-(with $\alpha_{-1}=0$), and this vanishes because $\alpha_l/\alpha_{l-1}=\frac{(-p+l-1)(\kappa-p+l-1)}{(\kappa+l)\,l}$ by \eqref{eq:u}.
+(with $\alpha_{-1}=0$), and this vanishes because $l(l+\kappa)\,\alpha_l=(p-l+1)(p-\kappa-l+1)\,\alpha_{l-1}$ by \eqref{eq:u}.
 
 (ii) The differential equation follows from (i) by a direct computation. Moreover
 \begin{equation}\label{eq:psiinf}
@@ -680,7 +680,7 @@ $\cosh^{(i)}(L)$, $i\ge1$, and $(-1)^iL^{(i)}$, $i\ge1$; so $\varphi$ satisfies 
 The monotonicity of Section~\ref{sec:monotone} can also be expressed by an integral representation. It is used in Remark~\ref{rem:second} below and in Section~\ref{sec:negative}.
 
 \begin{lemma}\label{lem:stieltjes}
-Let $p\ge1$ be real and $y>0$. Then $\psi(y;i\sqrt s)\ne0$ for all $s>0$, and for all $\nu\ge0$
+Let $p\ge1$ be real and $y>0$, and let $u(y;\kappa)$ and $\psi(y;\kappa)=u(y;\kappa)/\sinh^py$ be defined by \eqref{eq:u} for all complex $\kappa$ with $\re\kappa>-1$. Then $\psi(y;i\sqrt s)\ne0$ for all $s>0$, and for all $\nu\ge0$
 \[
   b(y;\nu)=(p^2-\nu)\int_0^\infty\frac{\varrho_y(s)}{s+\nu}\,ds,\qquad\varrho_y(s)=\frac{4^p\sqrt s}{\pi\,(s+p^2)\,|\psi(y;i\sqrt s)|^2}>0 .
 \]
@@ -728,11 +728,11 @@ the integral converges absolutely, since $0<\operatorname{Im}X(i\sqrt s)\le c\,\
 
 \begin{remark}[A second proof of Theorem~\ref{thm:kernel}]\label{rem:second}
 Lemma~\ref{lem:stieltjes} gives another way to deduce \eqref{eq:toshow}, which avoids the induction in Section~\ref{sec:monotone} and the formula of Fa\`a di Bruno, and which needs Theorem~\ref{thm:cosine} only for the polynomials $(p^2-\nu)^{2i}$, $i\ge1$. (The identity in part (a) of the proof shows that $\chi(y;\cdot)$ maps the upper half-plane into itself;
-the formula in part (c) is its Herglotz representation.) Let $y_1>y_2>0$. Integrating the representation of Lemma~\ref{lem:stieltjes} over $y\in[y_2,y_1]$ we get $L(\nu)=(p^2-\nu)\,\mathcal G(\nu)$ for $0\le\nu\le m^2$, with
+the formula in part (c) is its Herglotz representation.) Let $y_1>y_2>0$. Integrating the representation of Lemma~\ref{lem:stieltjes} over $y\in[y_2,y_1]$ we get, by Tonelli's theorem, $L(\nu)=(p^2-\nu)\,\mathcal G(\nu)$ for $0\le\nu\le m^2$, with
 \[
   \mathcal G(\nu)=\int_0^\infty\frac{\varrho(s)}{s+\nu}\,ds,\qquad\varrho(s)=\int_{y_2}^{y_1}\varrho_y(s)\,dy>0 .
 \]
-The numbers $1/(s+k^2)$, $k\in\ZZ$, are the Fourier coefficients of the positive function $\frac{\pi\cosh(\sqrt s(\pi-\theta))}{\sqrt s\,\sinh(\pi\sqrt s)}$, $0\le\theta\le2\pi$. Hence $\mathcal G(k^2)$, $k\in\ZZ$, are the Fourier coefficients of a nonnegative integrable function $g$, and
+The numbers $1/(s+k^2)$, $k\in\ZZ$, are the Fourier coefficients of the positive function $\frac{\pi\cosh(\sqrt s(\pi-\theta))}{\sqrt s\,\sinh(\pi\sqrt s)}$, $0\le\theta\le2\pi$. Since $\int_0^\infty\varrho(s)\,ds/s=\mathcal G(0)=L(0)/p^2<\infty$, we may integrate these functions against $\varrho(s)\,ds$ by the theorems of Tonelli and Fubini, and $\mathcal G(k^2)$, $k\in\ZZ$, are the Fourier coefficients of a positive integrable function $g$, and
 \[
   \sum_{|k|\le m}c_{|k|}\bigl(\cosh L_{|k|}-1\bigr)e^{ik\theta}=\sum_{i\ge1}\frac1{(2i)!}\,\bigl(S_{2i}*g*\dots*g\bigr)(\theta),\qquad S_i(\theta)=\sum_{|k|\le m}c_{|k|}(p^2-k^2)^{i}e^{ik\theta},
 \]
@@ -899,7 +899,7 @@ Theorem~\ref{thm:negshift} follows from Proposition~\ref{prop:negative} and Theo
 
 \begin{proof}
 (i) Let $R=\sqrt{-1-H}$. If $|x|=R$ and $|z|=1$, then $H+|z-x|^2=-2\re(z\bar x)$. If $n$ is even, then $n-1$ is odd, and the sum vanishes identically whenever the points form $n/2$ pairs $\pm x$ on the circle of radius $R$; as $n\ge4$, we may take all pairs equal. If $n$ is odd, then $n-1$ is even, and the sum
-does not change if we replace a vertex $x_1$ of a regular $n$-gon of radius $R$ by $-x_1$.
+does not change if we replace a vertex $x_1$ of a regular $n$-gon of radius $R$ by $-x_1$. The new points do not form a regular $n$-gon: a regular $n$-gon is determined by one of its vertices, so it would be the old one, which does not contain $-x_1$ because $n$ is odd.
 
 (ii) As was noted in Section~\ref{sec:topology}, the function $\vartheta\mapsto\sum_j(H+|e^{i\vartheta}-x_j|^2)^m$ is a real trigonometric polynomial of degree at most $m$, and for $1\le k\le m$ its coefficient of $e^{-ik\vartheta}$ is $(-1)^k\sum_jf_k(r_j)e^{ik\theta_j}$, where $x_j=r_je^{i\theta_j}$ and
 $f_k(r)=\sum_l\gamma_{k,l}\,r^{2l+k}(H+1+r^2)^{m-2l-k}$. If $x$ is a regular $n$-gon, the function is invariant under $\vartheta\mapsto\vartheta+2\pi/n$; as its degree is smaller than $n$, it is constant. Conversely, let it be constant, so that $\sum_jf_k(r_j)e^{ik\theta_j}=0$ for $1\le k\le m$.
@@ -927,7 +927,7 @@ Moreover $\beta_k(2)=(m^2-k^2)/(2m-1)$ for $0\le k\le m$.
 
 \begin{proof}
 Let $C=2\cosh y$, $y>0$. Since $g_k(2\cosh y)=h_k(y)$ and $u(\cdot\,;k)$ is a positive multiple of $h_k$, we have $\beta_k(C)=\coth(y)\,b(y;k^2)$ with the function $b$ of Section~\ref{sec:monotone} for $p=m$. By Lemma~\ref{lem:stieltjes}, $b(y;\nu)=(m^2-\nu)\int_0^\infty\varrho_y(s)\,ds/(s+\nu)$ for $\nu\ge0$, with $\varrho_y>0$
-and $\int_0^\infty\varrho_y(s)\,ds/s<\infty$. For $0\le\theta\le2\pi$ let
+and $\int_0^\infty\varrho_y(s)\,ds/s<\infty$. For $0<\theta<2\pi$ let
 \[
   \mathcal K_C(\theta)=\coth(y)\int_0^\infty\varrho_y(s)\,\frac{\pi\cosh(\sqrt s(\pi-\theta))}{\sqrt s\,\sinh(\pi\sqrt s)}\,ds .
 \]
@@ -939,7 +939,7 @@ and $\beta_k(2)=2m\binom{2m-2}{m-1+k}\big/\binom{2m}{m+k}=(m^2-k^2)/(2m-1)$.
 \subsection{Proof of Theorem~\ref{thm:kernelneg} for $n\le29$}\label{sec:toeplitz}
 By \eqref{eq:fejer} and $L_m=0$ we have $\mathcal V=F_n(\theta)+(\cosh m\tau-1)+2\sum_{k=1}^{m-1}c_k(\cosh L_k-1)\cos k\theta$.
 
-\emph{The case $n\le4$.} We have $0\le L_k\le(m-k)\tau$. As $(\cosh a\tau-1)/a^2$ is a nondecreasing function of $a>0$,
+\emph{The case $n\le4$.} We have $0\le L_k\le(m-k)\tau$. As $(\cosh x\tau-1)/x^2$ is a nondecreasing function of $x>0$,
 \[
   \mathcal V(C_1,C_2,\theta)\ge F_n(\theta)+(\cosh m\tau-1)-2\sum_{k=1}^{m-1}c_k(\cosh L_k-1)\ge F_n(\theta)+(\cosh m\tau-1)\Bigl(1-2\sum_{k=1}^{m-1}c_k\frac{(m-k)^2}{m^2}\Bigr).
 \]
@@ -956,8 +956,9 @@ the inner sum above is $\sum_{j,l}\alpha_j\bar\alpha_l\,P_{|j-l|}^{2i}$. This is
 \emph{The matrix $T(C)$ for $C\ge2$.} By Lemma~\ref{lem:KC}, for $C>2$ the numbers $\beta_k(C)/(m^2-k^2)$, $0\le k<m$, are Fourier coefficients of a positive function; so the Toeplitz matrix formed with them is positive definite. As $\beta_0(C)/m^2\le\frac1m$, the matrix $T(C)$ is positive definite, too.
 For $C=2$ we have $\beta_k(2)/(m^2-k^2)=\frac1{2m-1}<\frac1m$, with the same conclusion.
 
-\emph{The matrix $T(C)$ for $0<C\le2$.} If $a_0\le C\le b_0$, then the entries of $T(C)-T(a_0)$ lie between $0$ and those of $T(b_0)-T(a_0)$, because the $\beta_k$ are nondecreasing. So the norm of $T(C)-T(a_0)$ is at most the largest row sum $\varrho_0$ of $T(b_0)-T(a_0)$, and $T(C)$ is positive definite if $T(a_0)-\varrho_0I$ is. For $a_0=0$ we take the limits of $\beta_k(C)$ as $C\to0$, which are $0$ if $m-k$ is even and $1$ if $m-k$ is odd.
-For every $n$ with $3\le n\le29$ we have covered $(0,2]$ by finitely many intervals (between $8$ and $373$) on which a criterion of this kind was verified in exact integer arithmetic; see Remark~\ref{rem:computer}. This proves Theorem~\ref{thm:kernelneg} for $n\le29$.
+\emph{The matrix $T(C)$ for $0<C\le2$.} If $a_0\le C\le b_0$, then the entries of $T(C)$ lie between those of $T(a_0)$ and those of $T(b_0)$, because the $\beta_k$ are nondecreasing. So the entries of $2T(C)-T(a_0)-T(b_0)$ are bounded in absolute value by those of $T(b_0)-T(a_0)$, the norm of this symmetric matrix is at most
+the largest row sum $\varrho_0$ of $T(b_0)-T(a_0)$, and $T(C)$ is positive definite if $T(a_0)+T(b_0)-\varrho_0I$ is. For $a_0=0$ we take the limits of $\beta_k(C)$ as $C\to0$, which are $0$ if $m-k$ is even and $1$ if $m-k$ is odd.
+For every $n$ with $3\le n\le29$ we have covered $(0,2]$ by finitely many intervals (at most $373$) on which this criterion was verified in exact integer arithmetic, with the entries of $T(a_0)$ rounded down and those of $T(b_0)$ rounded up to multiples of $2^{-60}$; see Remark~\ref{rem:computer}. This proves Theorem~\ref{thm:kernelneg} for $n\le29$.
 
 For $n=30$ the matrix $T(C)$ is no longer positive semidefinite for all $C$ (for instance at $C=0.745$), so that this argument does not extend.
 
@@ -1109,7 +1110,7 @@ For integers $0\le k\le m$ we define the \emph{interpolated exponents}
 \[
   \tilde\beta_k(C)=b_{\mathrm e}(C;k^2)\quad(0<C<2),\qquad\tilde\beta_k(C)=\beta_k(C)\quad(C\ge2).
 \]
-By Lemma~\ref{lem:exponent}(i) and Lemma~\ref{lem:bobe},
+By Lemma~\ref{lem:even}(ii), Lemma~\ref{lem:exponent}(i), Lemma~\ref{lem:bobe}, $b_{\mathrm e}(\cdot\,;m^2)=0$ and $0\le\beta_k\le m-k$,
 \begin{equation}\label{eq:tildebeta}
   \tilde\beta_k=\beta_k\quad\text{if $m-k$ is even},\qquad0<\beta_k-\tilde\beta_k<1\ \text{ on }(0,2)\quad\text{if $m-k$ is odd},\qquad0\le\tilde\beta_k\le\beta_k\le m-k .
 \end{equation}
@@ -1203,12 +1204,12 @@ Let $\omega\in C^2[0,1]$ be real with $\omega(1)=0$, and let $\widehat\omega(\xi
 \begin{equation}\label{eq:poisson}
   \sum_{|k|\le m}\omega\Bigl(\frac{|k|}m\Bigr)e^{ik\theta}=2m\sum_{l\in\ZZ}\widehat\omega\bigl(m(\theta+2\pi l)\bigr)\qquad(\theta\in\RR),
 \end{equation}
-where the series on the right converges absolutely and uniformly.
+where the series on the right converges absolutely, and uniformly on bounded sets of $\theta$.
 \end{lemma}
 
 \begin{proof}
 Two integrations by parts give $\xi^2\,\widehat\omega(\xi)=\omega'(1)\cos\xi-\omega'(0)-\int_0^1\omega''(x)\cos(\xi x)\,dx$, which is bounded. Let $\Omega(x)=\omega(|x|)$ for $|x|\le1$ and $\Omega(x)=0$ for $|x|>1$. Since $\omega(1)=0$, the function $\Omega$ is continuous with compact support, and its Fourier transform
-$\int_\RR\Omega(x)e^{-i\xi x}\,dx=2\,\widehat\omega(\xi)$ is integrable. By the bound just proved, the series $R(\theta)=2\sum_{l\in\ZZ}\widehat\omega(m(\theta+2\pi l))$ converges absolutely and uniformly to a continuous $2\pi$-periodic function, whose $k$-th Fourier coefficient is
+$\int_\RR\Omega(x)e^{-i\xi x}\,dx=2\,\widehat\omega(\xi)$ is integrable. By the bound just proved, the series $R(\theta)=2\sum_{l\in\ZZ}\widehat\omega(m(\theta+2\pi l))$ converges absolutely, and uniformly on bounded sets, to a continuous $2\pi$-periodic function, whose $k$-th Fourier coefficient is
 \[
   \frac1{2\pi}\int_0^{2\pi}R(\theta)\,e^{-ik\theta}\,d\theta=\frac1{2\pi}\int_\RR2\,\widehat\omega(m\vartheta)\,e^{-ik\vartheta}\,d\vartheta=\frac1m\,\Omega\Bigl(-\frac km\Bigr)=\frac1m\,\Omega\Bigl(\frac km\Bigr)
 \]
@@ -1354,8 +1355,8 @@ since $\widehat\omega(0)=\int_0^1\omega>0$. By Lemma~\ref{lem:poisson}, $\Pi_\ze
 \end{proof}
 
 \begin{remark}\label{rem:threshold}
-The number $30$ comes from Lemma~\ref{lem:elementary} alone, in which we have not tried to optimise the constants; Lemma~\ref{lem:slack} holds for $n\ge8$, and the other steps for all $n$. The inequality of Lemma~\ref{lem:elementary} is false for $m=13$ (take $J=2$, $\sigma_1=\sigma_2=\frac12$ and $x=\frac{12}{25}$), and in our experiments it held for $14\le m\le28$; so the method does not reach small $n$, and some other argument, such as that of
-Section~\ref{sec:toeplitz}, is needed there. The proof shows more than Proposition~\ref{prop:products} states: if at least one $\zeta_j$ is smaller than $2$, then $M_J(\cdot\,;\zeta)>0$, and $\Pi_\zeta(\theta)\ge2m\,\widehat\omega(0)\sum_{l\in\ZZ}\exp\bigl(-m^2(\theta+2\pi l)^2/(2\lambda)\bigr)$ with $J\le\lambda\le2J$.
+The number $30$ comes from Lemma~\ref{lem:elementary} alone, in which we have not tried to optimise the constants; Lemma~\ref{lem:slack} holds for $n\ge8$, and the other steps for all $n$. The inequality of Lemma~\ref{lem:elementary} is false for $4\le m\le13$: for $J=2$, $\sigma_1=\sigma_2=\frac12$ and $x=\frac12$ its left-hand side is $\frac{m-13}{6(m+1)}\le0$. In our experiments it held for $14\le m\le28$. So this lemma, which uses only the bounds \eqref{eq:ranges}, does not reach small $n$, and for $n\le29$ we use the argument of
+Section~\ref{sec:toeplitz}. The proof shows more than Proposition~\ref{prop:products} states: if at least one $\zeta_j$ is smaller than $2$, then $M_J(\cdot\,;\zeta)>0$, and $\Pi_\zeta(\theta)\ge2m\,\widehat\omega(0)\sum_{l\in\ZZ}\exp\bigl(-m^2(\theta+2\pi l)^2/(2\lambda)\bigr)$ with $J\le\lambda\le2J$.
 The strict inequality in Theorem~\ref{thm:kernelneg} comes from $S>0$ alone.
 \end{remark}
 
@@ -1373,12 +1374,11 @@ For $x\ne0$ and $H\ge-1$ put
   a=\frac x{\|x\|}\in S,\qquad D=1+H+\|x\|^2,\qquad\beta=\frac{1+H}D\in[0,1),\qquad c=\frac{\|x\|^2}{D^2}\in(0,\infty),\qquad s=\frac c{1+c}\in(0,1).
 \]
 The map $(x,H)\mapsto(a,\beta,s)$ is a bijection of $(\CC^n\setminus\{0\})\times[-1,\infty)$ onto $S\times[0,1)\times(0,1)$; its inverse is given by $D=(1-\beta)/c$, $\|x\|^2=(1-\beta)^2/c$ and $1+H=\beta(1-\beta)/c$, where $c=s/(1-s)$.
-Inserting $H+1+|x_j|^2=D\,(\beta+(1-\beta)|a_j|^2)$ and $c^l=(1+c)^{l_k}s^l(1-s)^{l_k-l}$ into the formula for $E_k$ at the beginning of Section~\ref{sec:topology} we find
+Inserting $H+1+|x_j|^2=D\,(\beta+(1-\beta)|a_j|^2)$ and $c^l=(1+c)^{l_k}s^l(1-s)^{l_k-l}$ into the formula for $E_k$ that precedes \eqref{eq:Phi} we find
 \begin{equation}\label{eq:EPsi}
   E_k(x;H)=\|x\|^k\,D^{m-k}\,(1+c)^{l_k}\,\Psi_k(a;\beta,s).
 \end{equation}
-For $H>-1$ we have $c=\alpha\beta(1-\beta)$ in the notation of \eqref{eq:chart}. The points of the square $[0,1]^2$ with $0<s<1$ and $\beta<1$ correspond to the systems with $H\ge-1$, those with $\beta=0$ to $H=-1$. The other points are limit systems: $s=0$ gives those of Section~\ref{sec:topology}, while the points with $\beta=1$ or $s=1$ belong to
-the limit $H\to-1$, $\|x\|\to0$.
+For $H>-1$ we have $c=\alpha\beta(1-\beta)$ in the notation of \eqref{eq:chart}. The points of the square $[0,1]^2$ with $0<s<1$ and $\beta<1$ correspond to the systems with $H\ge-1$, those with $\beta=0$ to $H=-1$. The other points are limit systems: $s=0$ gives those of Section~\ref{sec:topology}, while the points with $s=1$, and those with $\beta=1$ and $s>0$, belong to the limit $H\to-1$, $\|x\|\to0$.
 
 \begin{lemma}\label{lem:square2}
 Let $n\ge3$. For every $(\beta,s)\in[0,1]^2$ the zeros of $\Psi(\cdot\,;\beta,s)$ on $S$ are exactly the regular $n$-gons in $S$, and $\ker d_a\Psi(a^*;\beta,s)=\CC a^*$ for every regular $n$-gon $a^*\in S$.
@@ -1411,10 +1411,10 @@ For $H\ge0$ it is positive: by \eqref{eq:EPhi} the section $\sigma_{H,\rho}$ is 
 Thus $\sigma_{H,\rho}$ has exactly $(n-1)!$ zeros, each of them nondegenerate of index $+1$; this is part (i) of Theorem~\ref{thm:topology} for $H\ge-1$.
 
 Now the estimate. The proof of Lemma~\ref{lem:local} uses only that $\Phi$ is a $C^1$ function of all variables which vanishes on $(\CC\setminus\{0\})a^*$ and satisfies \eqref{eq:kernel}. By Lemma~\ref{lem:square2} it applies to $\Psi$: every point $(a^*,\beta^*,s^*)$, where $a^*\in S$ is a regular $n$-gon and $(\beta^*,s^*)\in[0,1]^2$, has a neighbourhood in $S\times[0,1]^2$ in which
-$|\Psi(a;\beta,s)|\ge c\,\dist(a,\mathcal R_n\cap S)$ with some $c>0$. As in the proof of Theorem~\ref{thm:topology}(ii), the compactness of $S\times[0,1]^2$ and Lemma~\ref{lem:square2} give a constant $C_n'$ such that $\dist(a,\mathcal R_n\cap S)\le C_n'\,|\Psi(a;\beta,s)|$ for all $a\in S$ and $(\beta,s)\in[0,1]^2$.
+$|\Psi(a;\beta,s)|\ge\varepsilon\,\dist(a,\mathcal R_n\cap S)$ with some $\varepsilon>0$. As in the proof of Theorem~\ref{thm:topology}(ii), the compactness of $S\times[0,1]^2$ and Lemma~\ref{lem:square2} give a constant $C_n'$ such that $\dist(a,\mathcal R_n\cap S)\le C_n'\,|\Psi(a;\beta,s)|$ for all $a\in S$ and $(\beta,s)\in[0,1]^2$.
 Let $x\ne0$ and $H\ge-1$. By \eqref{eq:EPsi}, $|\Psi_k(a;\beta,s)|\le|E_k(x;H)|\,\|x\|^{-k}D^{k-m}$, and $\dist(x,\mathcal R_n)\le\|x\|\dist(a,\mathcal R_n\cap S)$. This is the estimate of Theorem~\ref{thm:topology}(ii) with $C_n'$ in place of $C_n$.
 
-(ii) The points constructed in the proof of Proposition~\ref{prop:negative}(i) lie on the circle of radius $\sqrt{-1-H}$, so they have norm $\rho$, and they are zeros which are not regular $n$-gons. For even $n$ they form a family which depends on the arguments of the $n/2$ pairs. As the $(n-1)!$ classes of regular $n$-gons of norm $\rho$ are zeros as well, the last statement of the theorem follows from (i) and (ii).
+(ii) The points constructed in the proof of Proposition~\ref{prop:negative}(i) lie on the circle of radius $\sqrt{-1-H}$, so they have norm $\rho$, and they are zeros which are not regular $n$-gons. For even $n$ they form a family which depends on the arguments of the $n/2\ge2$ pairs; the quotient of a point of the first pair by a point of the second is invariant under rotation and can be any number of modulus $1$, so there are infinitely many of them modulo rotation. As the $(n-1)!$ classes of regular $n$-gons of norm $\rho$ are zeros as well, the last statement of the theorem follows from (i) and (ii).
 \end{proof}
 
 By \eqref{eq:EPsi} the proof gives slightly more than the estimate of Theorem~\ref{thm:topology}(ii): for $H\ge-1$ the $k$-th term of the sum may be divided by $(1+c)^{2l_k}$, where $c=\|x\|^2/(1+H+\|x\|^2)^2$.
@@ -1442,7 +1442,7 @@ The left-hand side is nonnegative, and it vanishes only if $x$ is a regular $n$-
 \end{remark}
 
 \begin{remark}[Computer checks]\label{rem:computer}
-A computer is used only in the proof of Theorem~\ref{thm:kernelneg} for $5\le n\le29$ (Section~\ref{sec:toeplitz}). There the numbers $\beta_k(C)/(m^2-k^2)$ at dyadic rational points $C$ are enclosed between consecutive multiples of $2^{-60}$, and positive definiteness of the resulting integer matrices is decided by fraction-free elimination.
+A computer is used only in the proof of Theorem~\ref{thm:kernelneg} for $5\le n\le29$ (Section~\ref{sec:toeplitz}). There the numbers $\beta_k(C)/(m^2-k^2)$ at dyadic rational points $C$ are enclosed between consecutive multiples of $2^{-60}$, and positive definiteness of the integer matrices that correspond to $2^{60}\bigl(T(a_0)+T(b_0)-\varrho_0I\bigr)$, formed with the lower bounds at $a_0$, the upper bounds at $b_0$ and a bound for $\varrho_0$ which includes the rounding, is decided by fraction-free elimination.
 The following tests of the other results were made as a safeguard. All programs accompany the paper. Theorem~\ref{thm:squares} with the coefficients \eqref{eq:kappa2}, \eqref{eq:second} was confirmed in exact rational arithmetic for $1\le N\le11$ and twelve rational values of $\lambda\ge1$.
 The two formulas for $g_k$ and $g_k-g_{k+1}$ in the proof of Proposition~\ref{prop:elementary} were confirmed symbolically, the chain $g_0\ge\dots\ge g_N>0$ in exact arithmetic for $N\le12$ and seven rational values of $\lambda$, and the bound itself numerically.
 For $p=n-1$ and $\varphi=\cosh L-1$ the numbers $a_j$ in \eqref{eq:decomp} are rational if $e^{y_1}$ and $e^{y_2}$ are; exact arithmetic confirmed that $a_1,\dots,a_m>0$ for twelve such pairs and sixteen values of $n\le100$.
@@ -1458,7 +1458,7 @@ The proofs in this paper were found, written and checked by Claude, an AI system
 a search of the literature, made by one of several independent runs of the system that acted as referees, brought to light the earlier proofs \cite{Hornung,AFTD,Ledger,KN} and the precise results of Hartman; the introduction and the credits were then rewritten. The same run found the proof of Proposition~\ref{prop:elementary}.
 The proof of Theorem~\ref{thm:negshift} for $n\ge30$ (Sections~\ref{sec:evensol}--\ref{sec:products}) was found afterwards, on the same day, with knowledge of~\cite{KN}: its Fourier-analytic part follows the proof of Lemma~3 there. The differential inequalities of Lemma~\ref{lem:exponent}, the elementary inequality of Lemma~\ref{lem:elementary},
 the estimate of Lemma~\ref{lem:slack} and the assembly were worked out by several parallel runs of the system and then derived again by the run that wrote the paper. Six further runs, which were instructed to look for errors, then examined the links of the argument as they were set down in a working note; they found no error in the argument, and the omissions
-and the misprint which they found in the note do not occur in Section~\ref{sec:negative}. Theorem~\ref{thm:topneg} was added on 27 December by the run that wrote the paper.
+and the misprint which they found in the note do not occur in Section~\ref{sec:negative}. Theorem~\ref{thm:topneg} was added on 27 December by the run that wrote the paper, and was then examined by a further run.
 The references \cite{BR}, \cite{Bosuwan}, \cite{Hartman76}, \cite{Khandhawit}, \cite{KN} and \cite{NR} were read in full or in the relevant parts; \cite{AFTD}, \cite{Hornung}, \cite{Ledger}, \cite{Shmalo}, \cite{Hartman79} and \cite{NR11} are quoted from summaries of their web pages and files made by such runs.
 The paper has been examined by these referee runs, but not by a human expert, and it has not been peer reviewed.
 
