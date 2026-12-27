@@ -6,3 +6,6 @@ __pycache__/
 *.out
 *.synctex.gz
 code/attempts/degree-bound/pool/
+lean/.lake/
+lean/.toolchain/
+lean/scratch/

@@ -78,12 +78,18 @@ special properties of the radial functions, but not the positivity of the kernel
 
 **Status.** Complete written argument in `paper/main.tex`. The proofs of Theorems 1.1–1.3 and 1.6 do not use a computer, and
 neither do those of Theorems 1.4 and 1.5 for n ≤ 8 and n ≥ 30; for 9 ≤ n ≤ 29 these use a computation in exact arithmetic,
-and so does Proposition 8.5 for n = 9, n = 10 and n ≥ 45. The proofs were found, written and checked by an AI system (Claude). Independent AI
-runs examined them (details and honest labels in `notes/STATUS.md`): eight on the first write-up, six on the argument for
-negative shifts, referee rounds on the paper itself, and checkers of Theorem 1.6 and Proposition 8.5; two of them (A7 and
-R13) found the earlier proofs listed above. The newest part, Proposition 8.5(i) for n ≤ 10 with Lemmas 8.6 and 8.7, has NOT been checked
-independently as a whole: that round was interrupted (`notes/STATUS.md`, section 6, round Q). **No human expert has checked anything here**, the LaTeX file has never been
-compiled with TeX, and nothing has been submitted or published. Treat it as an unrefereed manuscript.
+and so does Proposition 8.5 for n = 9, n = 10 and n ≥ 45. The proofs were found, written and checked by an AI system (Claude).
+
+**Checked with Lean.** The main theorem (for every n ≥ 2 and every H ≥ 0), Theorems 1.2, 1.3 and 1.6, Proposition 8.5, and
+Theorem 1.4 for n ≤ 10 are proved in the proof assistant Lean 4 (folder `lean/`; every step is checked mechanically, without gaps
+and without additional axioms). Not covered: Theorem 1.4 for n ≥ 11 and −1 ≤ H < 0, exponents that are not integers, and the
+vector bundle as an object. The exact list is in `lean/README.md`.
+
+Independent AI runs examined the text (details and honest labels in `notes/STATUS.md`): eight on the first write-up, six on the
+argument for negative shifts, referee rounds on the paper itself, and checkers of Theorem 1.6 and Proposition 8.5; two of them (A7
+and R13) found the earlier proofs listed above. **No human expert has checked anything here**, neither the paper nor the
+statements in the Lean files; the LaTeX file has never been compiled with TeX, and nothing has been submitted or published. Treat
+it as an unrefereed manuscript.
 
 ## The proof in five lines
 
@@ -111,6 +117,7 @@ uses the case φ(ν) = ((n−1)² − ν)^i.
 | `paper/main.tex` | the paper (LaTeX, amsart) — reference version |
 | `paper/main.pdf`, `paper/main.html` | reading copy, typeset without TeX by `code/make_pdf.sh` |
 | `paper/superseded/` | the earlier draft with partial results (before the proof was found); the draft of Theorem 1.6 that round L checked |
+| `lean/` | proofs of the results in Lean 4; start with `lean/README.md` |
 | `code/check_proof.py`, `code/run_all_checks.sh` | checks of the displayed identities (directly or through their consequences) and of the main inequalities of the paper; logs in `logs/check_proof/` |
 | `code/degree_examples.json` | the vectors for Proposition 8.5(ii); `code/attempts/degree-bound/` contains the search for them |
 | `code/check_latex.py`, `code/render_paper.js`, `code/check_layout.py` | static LaTeX checks; strict parsing of all formulas; search for over-wide formulas and stretched lines in the reading copy |
@@ -123,7 +130,13 @@ uses the case φ(ν) = ((n−1)² − ν)^i.
 
 ## Reproducing the checks
 
-Python 3.12 with mpmath, sympy, numpy and scipy. All parts at once (about two minutes, up to seven processes, logs in
+The Lean proofs (see `lean/README.md` for the installation):
+
+```bash
+cd lean && lake build
+```
+
+The other checks: Python 3.12 with mpmath, sympy, numpy and scipy. All parts at once (about two minutes, up to seven processes, logs in
 `logs/check_proof/`):
 
 ```bash

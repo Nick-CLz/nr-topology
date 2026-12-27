@@ -1,4 +1,4 @@
-# STATUS (last updated 2026-12-27)
+# STATUS (last updated 2026-12-28)
 
 Single source of truth for "where are we". Earlier versions of this file are in the git history (up to commit `c2ef802` they
 still said that the conjecture was open for large n; that was wrong, see section 3).
@@ -8,7 +8,7 @@ still said that the conjecture was open for large n; that was wrong, see section
 The owner attached the archive of an earlier project on the Nikolov–Rafailov conjecture (documents in
 `reference/nr-conjecture/`) and asked, in their own words: *"Create another to appoach the proof for the Topology from 100x
 try using all cost to solve the equation and turn it to Paper"*; later: *"push to Cloud environment"*; and on 27 December:
-*"I would like to proof at the n and topology form."*
+*"I would like to proof at the n and topology form."*; then *"Using Lean to check"* (section 5a).
 
 Readings adopted by the coordinator (judgement calls, not confirmed by the owner):
 
@@ -34,8 +34,10 @@ Readings adopted by the coordinator (judgement calls, not confirmed by the owner
    form was extended to that range (Theorem 1.5), and the question how much topology and the monotonicity of the radial
    functions can prove was answered (Theorem 1.6). If the degrees are bounded as in the conjecture, it is answered for
    n ≤ 10 and for n ≥ 45 (Proposition 8.5) and OPEN for 11 ≤ n ≤ 44.
-4. Everything here is unrefereed by humans: checked by independent runs of an AI system and by computer tests (sections 5,
-   6).
+4. On 27 and 28 December most of the results were proved in Lean 4 (section 5a): the main theorem for every n and every H ≥ 0,
+   Theorems 1.2, 1.3 and 1.6, Proposition 8.5, and Theorem 1.4 for n ≤ 10. Not covered: Theorem 1.4 for n ≥ 11 and −1 ≤ H < 0.
+5. Everything here is unrefereed by humans: checked by independent runs of an AI system, by computer tests and in part by Lean
+   (sections 5, 5a, 6).
 
 | # | Statement | Where | Label | Known before? |
 |---|-----------|-------|-------|---------------|
@@ -64,10 +66,10 @@ positivity of the pair kernel, is not known to us: **OPEN**.
 "Not found" means: not in the texts of section 3 and not in the searches described in `referee/A7-literature.md`,
 section 2.5 and in the later credit checks `referee/R13-credit.md`, `referee/L6-sceptic.md` and `referee/M3-sources.md`. It
 is not a claim of novelty. Proposition 8.5 (items 16a and 16b) was stated after these searches; L6 had searched for the more
-general systems of Theorem 1.6. For the case of bounded degrees (Proposition 8.5(i), Lemmas 8.6 and 8.7) a literature search was started in round Q and interrupted before it reported. Lemma 8.7 looks like a case of the comparison theorem of Schur (and Schwarz) for chords of curves, in the hyperbolic plane; this still has to be checked and credited.
+general systems of Theorem 1.6. For the case of bounded degrees a literature search on 28 December found that Lemma 8.7 is a case of Schur's comparison theorem for curves in the hyperbolic plane (M. Ghomi, arXiv:2308.15454, Theorem 3.1; Y. Wang, arXiv:1809.09818, Theorem A; for the lower bound J. L. Fernández and A. Granados, Algebra i Analiz 9:3 (1997), Theorem 3), applied twice. The paper still has to give this credit.
 
 PROVED here always means: complete written argument (where it says "computer-assisted", together with an exact computation), checked by AI
-runs and computer tests only. No human has read it.
+runs and computer tests; which of the statements have in addition been verified in Lean is listed in section 5a. No human has read it.
 
 Superseded: the partial results of the first draft (`paper/superseded/partial-results.tex`).
 
@@ -146,6 +148,25 @@ digits.
 | `limits` | Section 8.4, Theorem 1.6: the identities of the construction (EXACT); the signs of the partial sums for n = 5..40; polynomials g_k and their irregular zero for n = 5..12 (80 digits); part (i) with 6 million random directions and with random systems; the remarks on two moduli and on n = 3; random systems with bounded degrees for n = 5; the negative kernel value for n = 6 (EXACT); the coefficients of the estimate for n ≤ 5 in Section 9.2 (EXACT) | EXACT / NUMERICAL |
 | `refined` | Proposition 8.5(i): the identity in the proof of Lemma 8.6 (36 cases, EXACT); the vectors in the proof of Lemma 8.7, their products and derivatives, and the algebra of the comparison (SYMBOLIC); the two bounds of Lemma 8.7 for 400 random sums (30 digits); the numbers in the proof for n ≤ 8 (EXACT); W > 0 for 3 ≤ n ≤ 10 (EXACT: Bernstein coefficients and Sturm's theorem) — **part of the proof** for n = 9 and n = 10; the refined kernel for random systems, n = 6..10 | EXACT / SYMBOLIC / NUMERICAL |
 | `degrees` | Proposition 8.5(ii): all vectors in `code/degree_examples.json` satisfy the sign conditions; every n ≥ 45 is covered (tested up to 20,000) — **part of the proof**; in addition the systems for some n between 45 and 240 are written out with explicit polynomials and evaluated with 60 digits | EXACT (the last test NUMERICAL) |
+
+## 5a. Verification in Lean 4 (27 and 28 December 2026)
+
+Folder `lean/`, table of all statements in `lean/README.md`. Lean 4.37.1 with Mathlib v4.37.1, 37 files, about 13,000 lines, no
+`sorry`, no additional axioms, no `native_decide`.
+
+- Covered: items 1 (for integer exponents), 2, 3, 4, 8 and 9 in the discrete form that the main theorem needs, 10 (integer
+  exponents), 11, 12 and 13 for n ≤ 10 (without the stability estimate for H < 0), 14, 15, 16a, 16b.
+- Not covered: item 12 for n ≥ 11 and −1 ≤ H < 0, and with it item 13 for these n; exponents that are not integers; items 6 and 7
+  (the second proof); the vector bundle as an object; some remarks.
+- The proof of the main theorem in Lean is shorter than the one in the paper: a recursion in the exponent instead of the
+  differential equation, and a minimum principle for cosine polynomials instead of the squares of Gegenbauer polynomials.
+- Checks of the check: complete build from scratch without warnings; the axioms of all 34 main theorems are the three standard ones;
+  a second checker (`nanoda`) accepts the exported proofs of all 34 theorems (50,707 declarations); three deliberately false inputs
+  (a false axiom, a proof with a gap, an altered proof) are rejected; an AI run compared 30 of the statements with the paper and found
+  them equal or stronger.
+- Lean found no error in the paper. Points of wording that came up: Section 1, "φ(ν) = e^{−tν}" should say t ≥ 0; in the proof of
+  Theorem 1.3(ii) the step "zeros near a regular n-gon are regular n-gons" uses that the set of these n-gons is closed, which is
+  true and should be said.
 
 ## 6. Independent AI referees and verifiers
 
@@ -251,7 +272,9 @@ new since round P has NOT been examined independently as a whole. What exists in
 - for n = 10, for Lemma 8.7 with v > d and for Remark 8.8 there is no check by anyone but the coordinator.
 
 The files `code/referee/Q*.py` are unfinished work of these runs; what they show was not reported and has not been evaluated.
-**To do:** repeat this round (`workflows/verify-refined-test.js`; its input files must be made again from the paper) and adopt its findings.
+**What replaced this round (28 December):** Lemmas 8.6 and 8.7 (with v ≥ d) and Proposition 8.5(i) for all n ≤ 10, including the computation
+for n = 9 and 10, are verified in Lean (section 5a), and the literature search was repeated (end of section 2). A critical reading of
+these passages by another AI run found no error and no gap.
 
 ## 7. Ideas that failed
 
@@ -283,8 +306,8 @@ The files `code/referee/Q*.py` are unfinished work of these runs; what they show
 
 ## 8. What is left to do
 
-1. A human expert should read the paper (Sections 2–7 are the proof of the conjecture: about twelve pages; Section 9 is the
-   longest part, Section 8.4 with Proposition 8.5 the newest), and should compare it with the Khandhawit–Nikolov preprint
+1. A human expert should compare the statements in `lean/` with the paper and read the paper (Sections 2–7 are the proof of the
+   conjecture: about twelve pages; Section 9 is the longest part and, for n ≥ 11, the only one that Lean has not verified), and should compare it with the Khandhawit–Nikolov preprint
    and the AFTD files to judge what, if anything, is worth publishing.
 2. The author block is empty. The source comment in the bibliography says which references were read in the original and
    which are quoted from summaries; the latter need a look at the originals.
