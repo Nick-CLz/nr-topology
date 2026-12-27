@@ -1,0 +1,17 @@
+[refined]
+  ok  identity in the proof of Lemma 8.6 with rational data, n <= 9: 36 cases - EXACT
+  ok  Lemma 8.7: products of X, T, N, the equations X' = vT, T' = vX - kN, N' = kT, and the algebra of the comparison: 17 cases - SYMBOLIC
+  ok  Lemma 8.7: both bounds, and the bounds for the curvature, for random exponential sums and random v >= d: 400 cases - smallest relative margins -1.8e-30, -4.3e-31; -1.2e-31, -1.6e-31
+  ok  the numbers in the proof of Proposition 8.5(i) for n <= 8: 65 cases - EXACT
+  ok  W(tau, theta) > 0 for n = 3, all tau > 0 and all theta: intervals for cos(theta), shortest length 2^-0: 2 cases - EXACT
+  ok  W(tau, theta) > 0 for n = 4, all tau > 0 and all theta: intervals for cos(theta), shortest length 2^-0: 2 cases - EXACT
+  ok  W(tau, theta) > 0 for n = 5, all tau > 0 and all theta: intervals for cos(theta), shortest length 2^-0: 2 cases - EXACT
+  ok  W(tau, theta) > 0 for n = 6, all tau > 0 and all theta: intervals for cos(theta), shortest length 2^-0: 2 cases - EXACT
+  ok  W(tau, theta) > 0 for n = 7, all tau > 0 and all theta: intervals for cos(theta), shortest length 2^-0: 2 cases - EXACT
+  ok  W(tau, theta) > 0 for n = 8, all tau > 0 and all theta: intervals for cos(theta), shortest length 2^-2: 4 cases - EXACT
+  ok  W(tau, theta) > 0 for n = 9, all tau > 0 and all theta: intervals for cos(theta), shortest length 2^-5: 7 cases - EXACT, part of the proof
+  ok  W(tau, theta) > 0 for n = 10, all tau > 0 and all theta: intervals for cos(theta), shortest length 2^-9: 29 cases - EXACT, part of the proof
+  ok  for n = 10 and v_k = m-k the bound W is negative: W < -6.358 at theta = pi, tau^2 = 17/50: 1 cases - EXACT
+  ok  V* > 0 for random systems with deg g_k <= n-1-k, n = 6..10: 72150 cases - smallest value of V*/tau^2: 2.36
+[refined] all checks passed, 31 s
+exit 0

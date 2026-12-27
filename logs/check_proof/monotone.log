@@ -4,5 +4,5 @@
   ok  Prop. 6.2(i): (-1)^j d^j b/d nu^j > 0: 1560 cases - orders 1..13, real p
   ok  phi = cosh L - 1 satisfies (eq:cm) strictly: 2016 cases
   ok  Lemma f_0 (neighbouring admissible radii): 245 cases
-[monotone] all checks passed, 17 s
+[monotone] all checks passed, 24 s
 exit 0

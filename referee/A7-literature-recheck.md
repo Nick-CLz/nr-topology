@@ -21,14 +21,14 @@ citations. The complete replacement text is in Section 5. I applied it to a copy
 
 **Corrections to the referee.**
 
-1. His list of what is different here begins with "squares of Gegenbauer polynomials". That is wrong. AFTD uses exactly the same squares, without
-   the name Gegenbauer (Section 2.2, PROVED and EXACT). If his suggested wording were used, the paper would contain a new false claim of novelty.
-2. The same list contains "complete monotonicity in the square of the frequency". By his own issue 3 this is Hartman's.
+1. The list of A7 of what is different here begins with "squares of Gegenbauer polynomials". That is wrong. AFTD uses exactly the same squares, without
+   the name Gegenbauer (Section 2.2, PROVED and EXACT). If that suggested wording were used, the paper would contain a new false claim of novelty.
+2. The same list contains "complete monotonicity in the square of the frequency". By A7's own issue 3 this is Hartman's.
 3. The Newton step is not in the text of the AFTD post. It is in the Lean files of the same date, so the files must be cited.
 4. Theorem `thm:fourier` for real `p > n-1` is not stated elsewhere, but the method of Khandhawit–Nikolov gives it with one extra line
    (Section 2.5, PROVED). It should be presented as a small extension.
 5. Hornung's record carries the date 10 December but was created on 25 December. The step from the circle to the equations was added to
-   his Lean files on 24 December. That step had been known since 2017, so this does not change the conclusion.
+   their Lean files on 24 December. That step had been known since 2017, so this does not change the conclusion.
 6. **Missed by the referee as an issue:** the system `E_1 = ... = E_{n-1} = 0` of `lem:fourier` is also not new. It is Theorem 1 of Bosuwan–Ruengrot
    (2017) for `H = 0` and Theorem 2.3 of Bosuwan (2020) for `H >= 0` (Section 2.4, PROVED and EXACT).
 
@@ -140,7 +140,7 @@ What remains is the statement with only `m` derivatives on a finite interval.
 | `lem:lipschitz` | Khandhawit–Nikolov, same computation [D] |
 | `thm:kernel` for `p = n-1` | asked in Khandhawit, Section 6 [D]; proved by AFTD and proof-ledger (15 Dec) and, with the shift, by Khandhawit–Nikolov (17 Dec) |
 
-*The Fourier system (PROVED).* In Bosuwan's (2.2) the square root is `sqrt((r^2+1+H)^2-4r^2) = 2r sinh Y`, so the bracket `r^2+1+H+sqrt(...)` is `2r e^Y`, his coefficient is
+*The Fourier system (PROVED).* In Bosuwan's (2.2) the square root is `sqrt((r^2+1+H)^2-4r^2) = 2r sinh Y`, so the bracket `r^2+1+H+sqrt(...)` is `2r e^Y`, their coefficient is
 `B_k = (2r)^{m-k} h_k(Y)`, and `B_k |x|^k = 2^{m-k} f_k(r)`. Script 7 confirms this and the case `H = 0` exactly (2106 cases, `n <= 13`, no failure), together with a direct
 expansion of `(H+1+r^2-2r cos t)^m`.
 
@@ -158,7 +158,7 @@ factor `(p-k)/p < 1`. Now apply Lemma 3 **with the integer `m` in place of `p`**
 I searched the full text of seven sources (Shmalo, Khandhawit, Khandhawit–Nikolov, both Nikolov–Rafailov papers, Bosuwan, Bosuwan–Ruengrot) for Gegenbauer, complete monotonicity, nondegeneracy,
 Jacobian, isolated, topology, Euler number, bundle, homotopy, perturbation, negative shift and similar words. Nothing relevant was found on: `thm:cosine` in its form with finitely many derivatives; the values
 of the `kappa_i` and their signs for all real `lambda >= 1`; `thm:fourier` for real `p`; the topology of the solution set; stability for every `n` uniformly in `H`; negative `H`. The only
-earlier stability estimate is Shmalo, Theorem 1.3 (explicit constants, for `n <= 18` or under his condition on the norms). *Not found is not the same as new.*
+earlier stability estimate is Shmalo, Theorem 1.3 (explicit constants, for `n <= 18` or under their condition on the norms). *Not found is not the same as new.*
 
 ---
 
@@ -263,7 +263,7 @@ configurations, among them points of equal norm; Bosuwan \cite[Theorem~2.3]{Bosu
 following preprints and formal proofs appeared. To our knowledge none of them had been peer reviewed when this was written.
 \begin{enumerate}[label=\textup{(\roman*)}]
 \item Shmalo \cite{Shmalo} (3 December) proved the shifted conjecture for $n\le18$, with computer assistance, and for every $n$ if
-$|x_j|\,b\le1+H$ for all points with $|x_j|<b$, where $b=\max_i|x_i|$. In these cases he also gave a stability estimate.
+$|x_j|\,b\le1+H$ for all points with $|x_j|<b$, where $b=\max_i|x_i|$. In these cases they also gave a stability estimate.
 \item Khandhawit \cite{Khandhawit} (9 December) proved the case $H=0$ for $n\le606$, with computer assistance, and for every $n$ if
 all points lie in the closed unit disc.
 \item Proofs for every $n$ and $H=0$ were given by Hornung \cite{Hornung} (posted in parts from 8 December on) and by AFTD
@@ -316,7 +316,7 @@ the sum of its Taylor series at $m^2$, by Bernstein's theorem on absolutely mono
 
 ```latex
 A stability estimate with explicit constants, in terms
-of the oscillation of the sum, was given earlier by Shmalo \cite[Theorem~1.3]{Shmalo} for $n\le18$ and under his condition on the norms.
+of the oscillation of the sum, was given earlier by Shmalo \cite[Theorem~1.3]{Shmalo} for $n\le18$ and under their condition on the norms.
 ```
 
 **Block 8 — outline, radial functions: replace l. 135–136 (from “and $k^2$ enters the equation as spectral parameter. From th…” to “…$L\geq0$ whose derivatives alternate in sign.”).**

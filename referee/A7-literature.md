@@ -70,7 +70,7 @@ angles, rational norms), and Conjecture 3 on polarization.
 
 | date (2026) | source | result | shift | how checked |
 |---|---|---|---|---|
-| 3 Dec | Y. Shmalo, Zenodo, [doi:10.5281/zenodo.24787840](https://doi.org/10.5281/zenodo.24787840) [D] | `n <= 18`; **every `n`** if all non-outermost points satisfy `abs(x_j) * max abs(x_i) <= R^2+H` (Theorem 1.2); **stability with explicit constants** in the same cases (Theorem 1.3); his one-sided test fails for every `n >= 19` (Prop. 1.4) | `H >= 0` | proof, plus exact rational programs for `n <= 18` |
+| 3 Dec | Y. Shmalo, Zenodo, [doi:10.5281/zenodo.24787840](https://doi.org/10.5281/zenodo.24787840) [D] | `n <= 18`; **every `n`** if all non-outermost points satisfy `abs(x_j) * max abs(x_i) <= R^2+H` (Theorem 1.2); **stability with explicit constants** in the same cases (Theorem 1.3); their one-sided test fails for every `n >= 19` (Prop. 1.4) | `H >= 0` | proof, plus exact rational programs for `n <= 18` |
 | 9 Dec | T. Khandhawit, [arXiv:2612.15239](https://arxiv.org/abs/2612.15239) [W] | `3 <= n <= 606` (Theorem 1.1); **every `n`** if all points lie in the closed disc (Theorem 1.2); paired identity and scalar criterion (Props. 3.3, 3.4); matrix criteria first fail at 607 (Theorem 6.1) | `H = 0` | proof, plus certificates (doi:10.5281/zenodo.25012929) |
 | 10 Dec | V. Hornung, Zenodo, [doi:10.5281/zenodo.25603672](https://doi.org/10.5281/zenodo.25603672); [code](https://github.com/muhuuh/nikolov-rafailov-lean) [W] | **all `n >= 3`** | `H = 0` | Lean 4 (system of equations 10 Dec, step from the circle to the equations 24 Dec); the author says that no mathematician has reviewed it |
 | 15 Dec | AFTD, [blog OP-3583](https://rainwangphy.github.io/aftd-platform/blog/2026-12-15-op-3583-7/); [code](https://github.com/rainwangphy/aftd-platform) [W] | **all integer exponents `p >= 2`**, repeated points allowed: at least `p+1` points off the centre, equality only for regular `(p+1)`-gons | `H = 0` | Lean 4 |
@@ -142,7 +142,7 @@ With the mean value theorem for divided differences these lemmas give Theorem `t
 - Theorem `thm:fourier`: for real `p >= n-1` only the Fourier coefficients of orders `1..n-1` are used. Khandhawit and Nikolov use full constancy (for integer
   `p`: the coefficients of orders `1..p`). Their Lemmas 3 and 4 seem to extend, because `p^2-k^2 = (p^2-m^2) + (m^2-k^2)`; I only sketched this.
 - Theorem `thm:topology`: the Euler number `(n-1)!` and nondegeneracy, stability for **all** `n` uniformly in `H` (Shmalo has explicit constants, but only for
-  `n <= 18` or under his condition on the norms), slightly negative `H`, and Proposition `prop:negative`.
+  `n <= 18` or under their condition on the norms), slightly negative `H`, and Proposition `prop:negative`.
 
 ### 2.5 How I searched
 
@@ -183,7 +183,7 @@ with `i = n, n-2, ...` (EXACT, `alpha` in {1, 2, 5/2, 3, 22/7}, `n <= 8`).
   then `-dr/dlambda` exists and is completely monotone in `lambda`. **Corollary 3.1, (3.15) (p. 264):** `(-1)^m d^m/dlambda^m log[x(tau)/x(t)] >= 0`
   for `m >= 1`, `t <= tau`.
 - **P. Hartman, *Completely monotone families of solutions of n-th order linear differential equations and infinitely divisible distributions*, Ann. Scuola Norm.
-  Sup. Pisa Cl. Sci. (4) 3 (1976), no. 2, 267–287**, <http://www.numdam.org/item/ASNSP_1976_4_3_2_267_0/>. [D] Theorem 1.1(b) (p. 270). On **p. 272** he
+  Sup. Pisa Cl. Sci. (4) 3 (1976), no. 2, 267–287**, <http://www.numdam.org/item/ASNSP_1976_4_3_2_267_0/>. [D] Theorem 1.1(b) (p. 270). On **p. 272** they
   applies it to the Legendre equation `[(t^2-1)x']' - [nu(nu+1) + mu^2/(t^2-1)]x = 0` and gets complete monotonicity in `mu^2` of the principal
   solution `P_nu^{-mu}(t)`.
 
@@ -310,14 +310,14 @@ Corollary 3.1 of Hartman (1979); the Legendre case is in Hartman (1976), p. 272.
 **Issue 5 — minor. Lines 35–36.** "This was conjectured by Nikolov and Rafailov in 2012." It was already conjectured in print in 2011 (Pacific J. Math. 253). *Fix:* "in 2011" with both references.
 
 **Issue 6 — minor. Lines 43–44 and 113–118 (`thm:topology`(ii)).** "This gives a stability estimate that is uniform in $H\ge0$". Shmalo's Theorem 1.3 is an earlier stability estimate, with
-explicit constants, for `n <= 18` or under his condition on the norms. *Fix:* mention it and compare. The history should also mention `n = 3`.
+explicit constants, for `n <= 18` or under their condition on the norms. *Fix:* mention it and compare. The history should also mention `n = 3`.
 
 **Issue 7 — minor. Missing references** at l. 283 (mean value theorem), 344 (quadratic transformation), 381 (Clausen), 547–550 (Weyl and Bernstein functions), 706 (Fejér 1915). At l. 400 and 431
 add the DLMF numbers. At l. 145 add Gasper 1975, where the method starts. All data are in Section 3.1.
 
 **Issue 8 — typo level. Lines 752–762.** Entries marked "to be verified": `BR`, `Khandhawit`, `Shmalo` have no titles, `NR` has no journal. *Fix:* Section 6.
 
-**Checked and in order:** the statement of the conjecture (l. 53–57); the ranges `n <= 18`, all `H >= 0` and `n <= 606`, `H = 0` (l. 62–63); the credit for the test to Shmalo (directed form: his
+**Checked and in order:** the statement of the conjecture (l. 53–57); the ranges `n <= 18`, all `H >= 0` and `n <= 606`, `H = 0` (l. 62–63); the credit for the test to Shmalo (directed form: their
 Definition 3.1 and Proposition 3.2) and Khandhawit (paired form: Propositions 3.3, 3.4) in l. 128 and 226; the page numbers of `AskeyGasper`, `FieldsWimp`, `Gasper`; Theorem 3.3.3 of `AAR`.
 
 ---

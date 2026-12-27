@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """R10-new-claims: common routines for the least-squares searches (parts 4, 5, 6).
 
-The system for integer exponent p = m = n-1 and real shift H (paper, Section 8.2 and 9.7):
+The system for integer exponent p = m = n-1 and real shift H (paper, Sections 8.2 and 9.6):
     E_k(x;H) = sum_j x_j^k G_k(|x_j|^2),   G_k(t) = sum_l gamma_{k,l} t^l (H+1+t)^(m-2l-k),   1 <= k <= m,
     gamma_{k,l} = m!/(l! (l+k)! (m-2l-k)!),   0 <= l <= l_k = floor((m-k)/2).
 (-1)^k E_k is the coefficient of e^{-ik theta} of sum_j (H+|e^{i theta}-x_j|^2)^m.

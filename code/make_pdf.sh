@@ -8,7 +8,7 @@ mkdir -p "$OUT"; OUT=$(cd "$OUT" && pwd); TMPP=$(mktemp -d)
 node "$HERE/render_paper.js" "$KATEX" "$TEX" "$OUT/$NAME.html"
 rm -f "$OUT/$NAME.pdf"
 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --disable-gpu --no-first-run --user-data-dir="$TMPP/profile" \
-  --no-pdf-header-footer --print-to-pdf="$OUT/$NAME.pdf" "file://$OUT/$NAME.html" > "$TMPP/log" 2>&1 || { echo "browser exit code $?"; tail -5 "$TMPP/log"; }
+  --no-pdf-header-footer --generate-pdf-document-outline --print-to-pdf="$OUT/$NAME.pdf" "file://$OUT/$NAME.html" > "$TMPP/log" 2>&1 || { echo "browser exit code $?"; tail -5 "$TMPP/log"; }
 [ -s "$OUT/$NAME.pdf" ] || { echo "no PDF was written"; exit 1; }
 rm -rf "$TMPP" 2>/dev/null || echo "note: temporary folder $TMPP could not be removed completely"
 ls -la "$OUT/$NAME.pdf"

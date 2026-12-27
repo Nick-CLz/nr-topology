@@ -212,7 +212,7 @@ uniform O(1) bound, so I do not propose to replace the sentence by a quantitativ
   at hand, with the signs as written, and (b) the bibliographic data of [Hartman79] (EuDML record
   https://eudml.org/doc/163265: Math. Ann. 241 (1979), 257–282) and of [Hartman76] (Numdam record
   https://www.numdam.org/item/ASNSP_1976_4_3_2_267_0: vol. 3 (1976), no. 2, 267–287) by a web lookup.
-  The hypotheses under which Hartman states his theorems were not read.
+  The hypotheses under which Hartman states the theorems were not read.
 * Proposition `prop:Q` (Section 5), on which Theorem `thm:cosine` rests; Lemma `lem:stieltjes`,
   Remark `rem:second`, Lemma `lem:f0` and the rest of Section 7 beyond the first proof of `thm:kernel`
   (not part of this task; only the lines citing Section 6 were checked).

@@ -27,6 +27,7 @@ const tm = src.match(/\\title(\[[^\]]*\])?(?=\{)/)
 const title = braceArg(src, tm.index + tm[0].length)[0]
 const am = src.match(/\\author(?=\{)/)
 const author = braceArg(src, am.index + am[0].length)[0]
+const dm = src.match(/\\date\{([^}]*)\}/), date = dm && !dm[1].includes('\\today') ? dm[1] : ''
 let body = src.slice(src.indexOf('\\begin{document}') + 16, src.indexOf('\\end{document}')).replace('\\maketitle', '')
 
 // ---------------------------------------------------------------- helpers
@@ -53,8 +54,10 @@ function inline(s) {                           // text without paragraph breaks 
     if (c === '$') {
       let j = i + 1; while (s[j] !== '$' || s[j - 1] === '\\') { j++; if (j > s.length) throw new Error('unclosed $: ' + rest.slice(0, 80)) }
       let html = math(s.slice(i + 1, j), false); i = j + 1
-      const p = s.slice(i).match(/^[.,;:)!?'\u2019-]+(?![-])/)     // keep punctuation with the formula
-      if (p) { html = '<span class="nb">' + html + esc(p[0]) + '</span>'; i += p[0].length }
+      const p = s.slice(i).match(/^[.,;:)\]!?'\u2019-]+(?![-])/)   // punctuation stays with the last box of the formula, an opening bracket with the first one
+      if (p && html.endsWith('</span></span></span>')) { html = html.slice(0, -21) + esc(p[0].replace(/'/g, '\u2019')) + '</span></span></span>'; i += p[0].length }
+      const o = out.match(/[(\[\u201c]$/)
+      if (o && html.includes('<span class="base">')) { out = out.slice(0, -1); html = html.replace('<span class="base">', '<span class="base">' + o[0]) }
       out += html; continue
     }
     if (c === '\\') {
@@ -62,6 +65,8 @@ function inline(s) {                           // text without paragraph breaks 
         const [a, j] = cmdArg(i + m[0].length); const tag = { emph: 'em', textit: 'em', textbf: 'strong', textup: 'span class="up"', textrm: 'span class="up"', texttt: 'code' }[m[1]]
         out += `<${tag}>${inline(a)}</${tag.split(' ')[0]}>`; i = j; continue
       }
+      if ((m = rest.match(/^\\url\{([^}]+)\}/))) { out += `<a href="${m[1]}"><code>${esc(m[1]).replace(/([/.])(?=\w)/g, '$1<wbr>')}</code></a>`; i += m[0].length; continue }
+      if (/^\\texorpdfstring\{/.test(rest)) { const [a, j] = cmdArg(i + 15), [, k] = cmdArg(j); out += inline(a); i = k; continue }
       if ((m = rest.match(/^\\(eqref|ref)\{([^}]+)\}/))) { out += `\u0001${m[1]}|${m[2]}\u0002`; i += m[0].length; continue }
       if ((m = rest.match(/^\\cite(?:\[([^\]]*)\])?\{([^}]+)\}/))) {
         const ks = m[2].split(',').map(k => { const n = bibKeys.indexOf(k.trim()) + 1; if (!n) throw new Error('citation ' + k); return `<a href="#bib${n}">${n}</a>` })
@@ -122,6 +127,8 @@ function findEnd(s, i, env) {                  // i just after \begin{env}; retu
   throw new Error('no end of ' + env)
 }
 
+// headings: KaTeX hides its formulas from the accessibility tree, from which the browser makes the bookmarks of the PDF
+const heading = a => inline(a).replace(/ aria-hidden="true"/g, '')
 const BLOCK = /\\begin\{([a-z]+\*?)\}|\\\[|\\(sub)?section(\*)?(?=\{)|\n[ \t]*\n/g
 function blocks(s) {
   let out = '', buf = '', i = 0
@@ -135,9 +142,9 @@ function blocks(s) {
     if (m[0] === '\\[') { const j = s.indexOf('\\]', i); buf += display('[', s.slice(i, j)); i = j + 2; continue }
     if (m[0].includes('section')) {
       flushText(); const [a, j] = braceArg(s, i); i = j
-      if (m[2] && m[3]) out += `<h3>${inline(a)}</h3>`
-      else if (m[2]) { subNo++; target = { text: `${secNo}.${subNo}`, id: 'sub' + secNo + '-' + subNo }; out += `<h3 id="${target.id}">${secNo}.${subNo}. ${inline(a)}</h3>` }
-      else { secNo++; subNo = 0; thmNo = 0; target = { text: String(secNo), id: 'sec' + secNo }; out += `<h2 id="${target.id}">${secNo}. ${inline(a)}</h2>` }
+      if (m[2] && m[3]) out += `<h3>${heading(a)}</h3>`
+      else if (m[2]) { subNo++; target = { text: `${secNo}.${subNo}`, id: 'sub' + secNo + '-' + subNo }; out += `<h3 id="${target.id}">${secNo}.${subNo}. ${heading(a)}</h3>` }
+      else { secNo++; subNo = 0; thmNo = 0; target = { text: String(secNo), id: 'sec' + secNo }; out += `<h2 id="${target.id}">${secNo}. ${heading(a)}</h2>` }
       continue
     }
     const env = m[1], end = findEnd(s, i, env); let inner = s.slice(i, end); i = end + `\\end{${env}}`.length
@@ -181,18 +188,18 @@ const page = `<!DOCTYPE html>
 @page { size: A4; margin: 21mm 19mm 20mm 19mm }
 html { background: #fff; color: #111 }
 body { font: 10.6pt/1.42 KaTeX_Main, "Times New Roman", Times, serif; max-width: 172mm; margin: 0 auto; padding: 8mm 4mm; hyphens: auto; text-align: justify; font-variant-ligatures: common-ligatures }
-@media print { body { padding: 0; max-width: none } a { color: inherit; text-decoration: none } }
-.katex { font-size: 1em; text-indent: 0 } .nb { white-space: nowrap }
-.display { margin: .55em 0; text-align: center; break-inside: avoid } .display .katex-display { margin: 0 }
+@media print { body { padding: 0 .6mm; max-width: none } a { color: inherit; text-decoration: none } }
+.katex { font-size: 1em; text-indent: 0 } code { hyphens: none } .nb { white-space: nowrap }
+.display { margin: .28em 0; padding: .27em 0; text-align: center; break-inside: avoid; break-before: avoid } .display .katex-display { margin: 0 } .par:has(+ .display) { margin-bottom: .28em; break-after: avoid } /* the padding keeps tall formulas inside their box, so that nothing is printed below a page break */
 h1 { font-size: 15pt; text-align: center; line-height: 1.3; margin: 0 0 1.2em; font-weight: bold } .author { text-align: center; margin: 0 0 1.2em }
 h2 { font-size: 11.6pt; text-align: center; margin: 1.7em 0 .7em; font-weight: bold; break-after: avoid } h3 { font-size: 10.6pt; margin: 1.2em 0 .4em; font-weight: bold; break-after: avoid }
 .par { margin: 0 0 .55em; orphans: 2; widows: 2 } .thm { margin: .95em 0 } .thm.it { font-style: italic; word-spacing: .09em } .thm.it .up, .thm.it .head { font-style: normal } .head { font-weight: bold } .opt { font-weight: normal }
 .proof { margin: .8em 0; position: relative } .phead { font-style: italic } .phead + .par { display: inline } .qed { float: right }
 .proof > .par:first-of-type { display: inline } .proof > .par + .par { margin-top: .55em }
 .abstract { margin: 0 10mm 1.6em; font-size: 9.7pt } .ahead { font-weight: bold } .ahead + .par { display: inline }
-ol { list-style: none; padding: 0; margin: .4em 0 .6em } ol.enum > li { position: relative; padding-left: 2.6em; margin: .3em 0 } ol.enum .lab { position: absolute; left: .5em; font-style: normal }
-ol.bib > li { position: relative; padding-left: 2.4em; margin: .25em 0; font-size: 9.7pt } ol.bib .lab { position: absolute; left: 0 } a { color: #1a4a8a; text-decoration: none }
-</style></head><body><h1>${inline(title)}</h1>${author.trim() ? `<div class="author">${inline(author)}</div>` : ''}
+ol { list-style: none; padding: 0; margin: .4em 0 .6em } .thm > ol { break-before: avoid } ol.enum > li { position: relative; padding-left: 2.6em; margin: .3em 0 } ol.enum .lab { position: absolute; left: .5em; font-style: normal }
+ol.bib > li { position: relative; padding-left: 2.4em; margin: .14em 0; font-size: 9.6pt; line-height: 1.32; text-align: left } ol.bib .lab { position: absolute; left: 0 } a { color: #1a4a8a; text-decoration: none }
+</style></head><body><h1 role="none">${inline(title)}</h1>${author.trim() ? `<div class="author">${inline(author)}</div>` : ''}${date ? `<div class="author">${inline(date)}</div>` : ''}
 ${html}</body></html>`
 fs.writeFileSync(outFile, page)
 console.log(`${formulas} formulas parsed, ${failures} problems; ${secNo} sections, ${eqNo} numbered equations, ${Object.keys(labels).length} labels, ${bibKeys.length} references -> ${outFile}`)

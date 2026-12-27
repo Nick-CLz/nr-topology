@@ -2,5 +2,5 @@
   ok  L(nu) = (p^2 - nu) G(nu): 15 cases - largest error 2.51e-17
   ok  Fourier coefficients of 1/(s+k^2): 15 cases
   ok  S_i >= 0 for i = 2, 4, 6, 10: 4416 cases
-[second] all checks passed, 2 s
+[second] all checks passed, 4 s
 exit 0

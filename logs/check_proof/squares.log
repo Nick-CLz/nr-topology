@@ -8,5 +8,5 @@
   ok  Lemma 5.3 (inversion), random alpha and gamma: 400 cases
   ok  Whipple's transformation as quoted, random parameters: 400 cases
   ok  control: T_6^{9/10} takes negative values: 1 cases - minimum on a grid -0.1311
-[squares] all checks passed, 2 s
+[squares] all checks passed, 3 s
 exit 0

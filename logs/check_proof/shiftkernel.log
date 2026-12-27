@@ -1,5 +1,5 @@
 [shiftkernel]
   ok  Proposition 9.2(ii): tau <= ell and V(r,s,theta) = [cosh m ell - cosh m tau] + calV(C(r),C(s),theta), -1 <= H: 200 cases - largest relative error 1.66e-50
-  ok  Lemma 9.7 (identity), (50), Lemma 9.8 (S > 0, n >= 8), Proposition 9.9 (M >= 0, n >= 30), calV > 0: 11956 cases - identity error 1.4e-45; smallest S/(cosh(m tau)-1) = 0.6547; smallest M/(cosh Lambda_0 - 1) = 0.0125; smallest calV/(cosh(m tau)-1) = 0.6815
-[shiftkernel] all checks passed, 16 s
+  ok  Lemma 9.7 (identity), (51), Lemma 9.8 (S > 0, n >= 8), Proposition 9.9 (M >= 0, n >= 30), calV > 0: 11956 cases - identity error 1.4e-45; smallest S/(cosh(m tau)-1) = 0.6547; smallest M/(cosh Lambda_0 - 1) = 0.0125; smallest calV/(cosh(m tau)-1) = 0.6815
+[shiftkernel] all checks passed, 17 s
 exit 0

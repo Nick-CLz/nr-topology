@@ -1,0 +1,14 @@
+[limits]
+  ok  identities for Q (odd n) and for the partial sums T_l(k), as Laurent polynomials: 79 cases - EXACT
+  ok  part (ii): for the sets of the proof every k = 1..n-1 has a positive and a negative partial sum, n = 5..40: 36 cases - smallest margin 0.000115
+  ok  part (ii): polynomial systems with an irregular zero, n = 5..12 (80 digits): 8 cases - relative residual <= 3.6e-64; n=5: a=20, 3 moduli; n=6: a=50, 4 moduli; n=7: a=20, 4 moduli; n=8: a=50, 5 moduli; n=9: a=20, 5 moduli; n=10: a=20, 6 moduli; n=11: a=20, 6 moduli; n=12: a=50, 7 moduli
+  ok  part (ii): the explicit example for n = 5, all four equations with positive rational coefficients: 4 cases - EXACT
+  ok  part (ii): the sets close to the regular hexagon, eps = 1/20, 10^-2, 10^-3, 10^-5: both signs for k = 1..5: 20 cases - smallest margins 0.0023, 1.8e-5, 1.8e-8, 1.8e-14
+  ok  part (i): random directions near and far from the regular n-gons, n = 3, 4: never ordered positive weights for all k: 6000000 cases - for all k < n-1 alone they exist in 385916 and 55559 cases
+  ok  numerical search for zeros of random systems: n = 3, 4 with polynomials of degree <= 11, n = 5 with degrees <= 4-k: 6000 cases - 541 + 1179 + 1460 zeros found, all regular n-gons (deviation <= 8e-12)
+  ok  remark on two moduli: tr M_Z^2 >= n^2 |Z|, tr(M_Z M_Z') >= 0 for random families: 4000 cases - smallest quotients 1.000000, 6.3e-12
+  ok  Section 9.2, n <= 5: the coefficients of the estimate (EXACT) and random kernels with |L_k| <= (m-k) tau: 1600000 cases - smallest V/(cosh(m tau) - 1): 0.252
+  ok  after Proposition 8.5(i): for n = 6 the kernel with weight r^5 can be negative: 1 cases - EXACT, V = -1043/5184 for r^2 = 3/2, s^2 = 2/3, theta = pi
+  ok  remark on n = 3: irregular solutions for H < -1 exactly in the stated range of norms: 24 cases - 21 solutions, largest Fourier coefficient of order 1, 2: 1.7e-39
+[limits] all checks passed, 15 s
+exit 0

@@ -167,6 +167,7 @@ def sigma_fun(m, zeta, nu):
 def G4():
     ok_ranges = ok_G = ok_gauss = ok_poisson = True
     worstG = -mp.inf
+    err_poisson = mp.mpf(0)
     cases = [(29, [0.5, 1.5]), (29, [0.05, 0.05]), (29, [1.99, 1.0, 2.0]), (30, [1.2, 3.0]), (29, [1.9, 1.9, 1.9, 0.3]),
              (36, [0.7, 2.0, 5.0, 1.1])]
     for m, zetas in cases:
@@ -207,15 +208,23 @@ def G4():
             if not what(xi) >= w0 * mp.e ** (-xi * xi / (2 * lam)):
                 ok_gauss = False
         if m == 29 and len(zetas) == 2:
+            # omega^(xi) = -omega'(0)/xi^2 + O(xi^-3), because omega'(1) = 0 for J >= 2; the tail |l| > L of the sum is therefore
+            # -omega'(0)/(2 pi m)^2 (zeta(2,L+1+u) + zeta(2,L+1-u)) + O(L^-3), u = theta/(2 pi), and omega'(0) = -a A(0).
+            # (An earlier version of this test cut the sum off at |l| <= 3 without the tail and failed for that reason only.)
+            L = 3
             for theta in (mp.mpf("0.3"), mp.mpf("2.0")):
+                u = theta / (2 * mp.pi)
                 lhs = sum(om(mp.mpf(abs(k)) / m) * mp.cos(k * theta) for k in range(-m, m + 1))
-                rhs = 2 * m * sum(what(m * (theta + 2 * mp.pi * l)) for l in range(-3, 4))
+                rhs = 2 * m * sum(what(m * (theta + 2 * mp.pi * l)) for l in range(-L, L + 1))
+                rhs += 2 * m * a * A(mp.mpf(0)) / (2 * mp.pi * m) ** 2 * (mp.zeta(2, L + 1 + u) + mp.zeta(2, L + 1 - u))
+                err_poisson = max(err_poisson, abs(lhs - rhs) / abs(lhs))
                 if abs(lhs - rhs) > mp.mpf(10) ** -4 * abs(lhs):
                     ok_poisson = False
     report("G4a eq:ranges for sigma_j, mu_j, d_j (numerical, 6 choices of zeta, m in {29,30,36})", ok_ranges)
     report("G4b G' < 0 on (0,1), from omega by numerical differentiation", ok_G, "max G'/A = %s" % mp.nstr(worstG, 4))
     report("G4c omega^(xi) >= omega^(0) exp(-xi^2/(2 lambda)) at xi = 1, 4, 9", ok_gauss)
-    report("G4d eq:poisson (truncated to |l| <= 3, relative tolerance 1e-4)", ok_poisson)
+    report("G4d eq:poisson for omega built from b_e(zeta_j; m^2 x^2), |l| <= 3 plus the tail of -omega'(0)/xi^2", ok_poisson,
+           "max rel. error %s" % mp.nstr(err_poisson, 3))
 
 
 def tilde_beta_row(m, zeta):

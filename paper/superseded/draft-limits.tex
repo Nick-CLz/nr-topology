@@ -1,0 +1,132 @@
+% DRAFT of new material for main.tex (not yet part of the paper). Part A goes into the introduction, after the paragraph that follows Theorem 1.5;
+% Part B becomes Section 8.4, at the end of Section 8 (after the proof of Theorem 1.3(i)). Labels and macros are those of main.tex:
+% \CC, \RR, \ZZ = complex, real, integer numbers; \mathcal L = O(1)+...+O(n-1) over CP^{n-1}; Lemma \ref{lem:nondeg} = Lemma 8.1 of main.tex.
+% ------------------------------------------------ Part A ------------------------------------------------
+How much of this can be obtained from topology alone, together with simple properties of the radial functions? For $H\ge-1$ we have $E_k(x;H)=\sum_jx_j^{\,k}g_k(|x_j|^2)$, where $g_k$ is a polynomial of degree at most $n-1-k$ with nonnegative coefficients, and $g_k(0)>0$ if $H>-1$. For every system of this form with nondecreasing functions $g_k$ that are positive on $(0,\infty)$, the regular $n$-gons are nondegenerate zeros of index $+1$ of a section of the same bundle (see Section~\ref{sec:limits}). The last result says when this suffices.
+
+\begin{theorem}\label{thm:limits}
+Let $n\ge2$. Consider the systems
+\[
+  \mathcal E_k(x)=\sum_{j=1}^nx_j^{\,k}\,g_k(|x_j|^2)\qquad(1\le k\le n-1),
+\]
+where $g_k\colon[0,\infty)\to[0,\infty)$ are nondecreasing $C^1$ functions which are positive on $(0,\infty)$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If $n\le4$, then for every such system the zeros $x\in\CC^n\setminus\{0\}$ of $\mathcal E=(\mathcal E_1,\dots,\mathcal E_{n-1})$ are exactly the regular $n$-gons.
+\item For every $n\ge5$ there are polynomials $g_1,\dots,g_{n-1}$ with nonnegative coefficients and $g_k(0)>0$, for which $\mathcal E$ has a zero $x\in\CC^n\setminus\{0\}$ that is not a regular $n$-gon.
+\end{enumerate}
+\end{theorem}
+
+Part (i) contains, for $n\le4$, an elementary proof of the first statement of Theorem~\ref{thm:main} and of its extension to $H\ge-1$. By part (ii), for $n\ge5$ the rigidity theorem does not follow from the symmetry of the system, the topology of the bundle, the nondegeneracy of the regular $n$-gons and the fact that the $g_k$ are polynomials with nonnegative coefficients. One has to use more about these polynomials, for instance a relation between the $g_k$ with different $k$ such as the positivity of the pair kernel.
+% ------------------------------------------------ Part B ------------------------------------------------
+\subsection{How far monotonicity and topology go: proof of Theorem~\ref{thm:limits}}\label{sec:limits}
+The systems in Theorem~\ref{thm:limits} have the topological properties which we used above. Let $\mathcal E$ be such a system and $\rho>0$. Since $\mathcal E_k(e^{i\vartheta}x)=e^{ik\vartheta}\mathcal E_k(x)$, the restriction of $\mathcal E$ to the sphere $\|x\|=\rho$ is a section of $\mathcal L$. By Lemma~\ref{lem:nondeg} the regular $n$-gons of norm $\rho$ are nondegenerate zeros of this section.
+The same is true for the systems with the functions $(1-t)g_k+t$, $0\le t\le1$, and for $t=1$ the derivative is complex linear; as in the proof of Theorem~\ref{thm:topology}(i) it follows that these zeros have index $+1$. There are $(n-1)!$ of them, which is the Euler number of $\mathcal L$. So if there are finitely many further zeros, their indices add up to $0$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:limits}\textup{(ii)}]
+\emph{A criterion.} Let $\Lambda_1,\dots,\Lambda_N$, $N\ge2$, be finite nonempty subsets of the unit circle which are invariant under complex conjugation and have $n$ elements altogether; they need not be disjoint. For $1\le k\le n-1$ and $1\le l\le N$ let $s_l(k)=\sum_{z\in\Lambda_l}z^k$ and $T_l(k)=s_1(k)+\dots+s_l(k)$; these numbers are real.
+We claim that there are polynomials as in (ii) if for every $k$ at least one of the numbers $T_1(k),\dots,T_N(k)$ is positive and at least one is negative.
+
+To prove this let $a\ge2$ be an integer. We put $r_1=1$ and $r_l=\exp\bigl(-\frac12a^{-2(N-l+1)}\bigr)$ for $2\le l\le N$, and $p_j=a^{2(N-j)+1}$ for $1\le j\le N-1$, $p_N=0$. If $a\to\infty$, then $r_l^{2p_j}\to1$ for $l\le j$ and $r_l^{2p_j}\to0$ for $l>j$, because $p_ja^{-2(N-l+1)}=a^{2(l-j)-1}$ for $l\geq2$ and $j<N$. Since also $r_l\to1$, we get
+\[
+  \widetilde T_j(k):=\sum_{l=1}^Nr_l^{\,k+2p_j}s_l(k)\ \longrightarrow\ \sum_{l\le j}s_l(k)=T_j(k)\qquad(a\to\infty).
+\]
+We fix $a$ so large that for each of the finitely many $k$ one of the numbers $\widetilde T_1(k),\dots,\widetilde T_N(k)$ is positive and one is negative. Then there are $c_1(k),\dots,c_N(k)>0$ with $\sum_jc_j(k)\widetilde T_j(k)=0$. Let $g_k(\tau)=\sum_jc_j(k)\tau^{p_j}$; this is a polynomial with nonnegative coefficients, and $g_k(0)=c_N(k)>0$.
+Let the coordinates of $x\in\CC^n$ be the numbers $r_lz$ with $z\in\Lambda_l$, $1\le l\le N$. Then
+\[
+  \mathcal E_k(x)=\sum_{l=1}^Nr_l^{\,k}g_k(r_l^2)s_l(k)=\sum_{j=1}^Nc_j(k)\widetilde T_j(k)=0\qquad(1\le k\le n-1),
+\]
+and $x$ is not a regular $n$-gon because its coordinates have different moduli. This proves the claim. We now find suitable sets; we write $\kappa=k\pi/n$.
+
+\emph{Odd $n\ge5$.} Let $n=2M+1$, $\theta_l=(2l-1)\pi/n$ and $\Lambda_l=\{e^{i\theta_l},e^{-i\theta_l}\}$ for $1\le l\le M$, and $\Lambda_{M+1}=\{-1\}$. Then
+\[
+  T_l(k)=2\sum_{q=1}^l\cos\bigl((2q-1)\kappa\bigr)=\frac{\sin(2l\kappa)}{\sin\kappa}\quad(1\le l\le M),\qquad T_{M+1}(k)=0 .
+\]
+Let $2\le k\le n-2$. If $k$ is replaced by $n-k$, then $\kappa$ is replaced by $\pi-\kappa$ and $T_l(k)$ changes its sign for $l\le M$. So we may assume $k<n/2$. The numbers $2\kappa,4\kappa,\dots,2M\kappa$ form an arithmetic progression with difference $2\kappa<\pi$ whose first member is in $(0,\pi)$ and whose last member is $(n-1)\kappa=k\pi-\kappa>\pi$. Hence its first member which is larger than $\pi$ lies in $(\pi,2\pi)$.
+So $T_1(k)>0$, and $T_l(k)<0$ for some $l\le M$. Moreover $T_1(1)>0$ and $T_1(n-1)=-T_1(1)<0$.
+
+Now we replace $\theta_1$ and $\theta_2$ by $\theta_1+\epsilon\sin\theta_2$ and $\theta_2-\epsilon\sin\theta_1$ with a small $\epsilon>0$. The strict inequalities just stated remain true. In $T_{M+1}(1)$ and $T_{M+1}(n-1)$ the terms of first order in $\epsilon$ cancel; since $\cos((n-1)(\theta_l+t))=-\cos(\theta_l-(n-1)t)$ for the old $\theta_l$, we get
+\[
+  T_{M+1}(1)=-\epsilon^2Q+O(\epsilon^3),\qquad T_{M+1}(n-1)=(n-1)^2\epsilon^2Q+O(\epsilon^3),\qquad Q=\sin^2\theta_2\cos\theta_1+\sin^2\theta_1\cos\theta_2 .
+\]
+With $\theta_1=\frac\pi n$ and $\theta_2=\frac{3\pi}n$ we have $Q=2\sin^2\frac\pi n\cos\frac\pi n\cos\frac{2\pi}n\,(3+2\cos\frac{2\pi}n)>0$, because $n>4$. So the criterion applies if $\epsilon$ is small.
+
+\emph{Even $n\ge8$.} Let $n=2M$ and $\theta_l=2\pi l/n$. We number the sets from $0$ to $M$: $\Lambda_0=\{1\}$, $\Lambda_l=\{e^{i\theta_l},e^{-i\theta_l}\}$ for $1\le l\le M-1$, and $\Lambda_M=\{-1\}$. Then
+\[
+  T_l(k)=1+2\sum_{q=1}^l\cos(2q\kappa)=\frac{\sin((2l+1)\kappa)}{\sin\kappa}\quad(0\le l\le M-1),\qquad T_M(k)=0 .
+\]
+Let $2\le k\le n-2$. Since $T_l(n-k)=T_l(k)$ for $l\le M-1$, we may assume $k\le n/2$. The numbers $\kappa,3\kappa,\dots,(n-1)\kappa$ form an arithmetic progression with difference $2\kappa\le\pi$ whose first member is in $(0,\frac\pi2]$ and whose last member is $k\pi-\kappa>\pi$. Its first member which is larger than $\pi$ lies in $(\pi,2\pi)$; it is not equal to $2\pi$, since this would require $\kappa=\frac\pi2$, and then all members are odd multiples of $\frac\pi2$.
+So $T_0(k)=1$, and $T_l(k)<0$ for some $l\le M-1$. Also $T_0(1)=T_0(n-1)=1$. We change $\theta_1$ and $\theta_2$ as before. Now $\cos((n-1)(\theta_l+t))=\cos(\theta_l-(n-1)t)$, so that
+$T_M(1)=-\epsilon^2Q+O(\epsilon^3)$ and $T_M(n-1)=-(n-1)^2\epsilon^2Q+O(\epsilon^3)$ with the same expression $Q$, and $Q>0$ because $0<\theta_1<\theta_2\le\frac\pi2$. So the criterion applies if $\epsilon$ is small.
+
+\emph{The case $n=6$.} Let $\Lambda_1=\{e^{i(\pi/2+\epsilon)},e^{-i(\pi/2+\epsilon)}\}$, $\Lambda_2=\{e^{i\pi/4},e^{-i\pi/4}\}$ and $\Lambda_3=\Lambda_4=\{1\}$. If $\epsilon>0$ is small, then
+\[
+\begin{aligned}
+  T_1(1)&=-2\sin\epsilon<0<\sqrt2-2\sin\epsilon=T_2(1), & T_1(2)&=-2\cos2\epsilon<0<2-2\cos2\epsilon=T_4(2),\\
+  T_1(3)&=2\sin3\epsilon>0>2\sin3\epsilon-\sqrt2=T_2(3), & T_1(4)&=2\cos4\epsilon>0>2\cos4\epsilon-2=T_2(4),\\
+  T_1(5)&=-2\sin5\epsilon<0<2-\sqrt2-2\sin5\epsilon=T_4(5), &&
+\end{aligned}
+\]
+and the criterion applies.
+\end{proof}
+
+For $n\ne6$ the zero $x$ in this proof can be chosen arbitrarily close to a regular $n$-gon. This does not contradict Lemma~\ref{lem:nondeg}, because the functions $g_k$ depend on $x$. The degrees of the polynomials $g_k$ in the proof are large. The polynomials which belong to $E_k(\cdot\,;H)$ have degree at most $n-1-k$; we do not know whether part (ii) remains true with this bound on the degrees.
+
+\begin{proof}[Proof of Theorem~\ref{thm:limits}\textup{(i)}]
+Regular $n$-gons are zeros by Lemma~\ref{lem:nondeg}. Conversely, let $x\ne0$ be a zero of $\mathcal E$. Let $q$ be the number of coordinates $x_j\ne0$. If $q=1$, then $\mathcal E_1(x)\ne0$. If $2\le q<n$, then by the statement for $q$ in place of $n$ the nonzero coordinates form a regular $q$-gon; so their $q$-th powers are equal, and $\mathcal E_q(x)\ne0$. Hence $q=n$. We number the coordinates such that $|x_1|\le\dots\le|x_n|$ and put $z_j=x_j/|x_j|$ and $w_j(k)=|x_j|^kg_k(|x_j|^2)$. Then
+\[
+  0<w_1(k)\le w_2(k)\le\dots\le w_n(k),\qquad\sum_{j=1}^nw_j(k)\,z_j^{\,k}=0\qquad(1\le k\le n-1),
+\]
+and $w_i(k)=w_j(k)$ only if $|x_i|=|x_j|$. For $n=2$ it follows that $z_2=-z_1$ and $w_1(1)=w_2(1)$, so $x$ is a regular $2$-gon.
+
+\emph{The case $n=3$.} The vectors $w_j(1)z_j$ are the sides of a triangle. It is not degenerate, since otherwise the numbers $z_j^{\,2}$ would be equal, in contradiction to the equation with $k=2$. Let $A_j$ be the angle opposite to the side $w_j(1)z_j$; then $A_1\le A_2\le A_3$. After a complex conjugation, if necessary, we have
+$z_2=z_1e^{i(\pi-A_3)}$, $z_3=z_2e^{i(\pi-A_1)}$, $z_1=z_3e^{i(\pi-A_2)}$. Hence the points $z_j^{\,2}$ divide the circle into arcs of lengths $2A_1$, $2A_2$, $2A_3$, where the arc of length $2A_j$ is the one opposite to $z_j^{\,2}$. Since $0$ is a combination of the $z_j^{\,2}$ with the positive coefficients $w_j(2)$, all arcs are shorter than $\pi$, and $w_j(2)$ is proportional to
+$\sin2A_j=\sin(\pi-2A_j)$. The numbers $\pi-2A_j$ are positive and have the sum $\pi$; so they are the angles of a triangle whose sides are proportional to the $w_j(2)$, and $\pi-2A_1\le\pi-2A_2\le\pi-2A_3$. Thus $A_1=A_2=A_3$, the numbers $w_j(1)$ are equal, and $x$ is a regular $3$-gon.
+
+\emph{The case $n=4$.} We show that $z_1,\dots,z_4$ are the vertices of a square. Then the equation with $k=1$ shows that opposite vertices have equal weights $w_j(1)$, hence equal moduli $|x_j|$, and the equation with $k=2$ shows that all moduli are equal. We measure angles in degrees. After a rotation and, if necessary, a complex conjugation we can write
+\[
+  z_4=e^{-i\alpha},\quad z_3=e^{i\alpha},\quad z_2=-e^{i(\Delta-\delta)},\quad z_1=-e^{i(\Delta+\delta)},\qquad 0^\circ\le\alpha\le90^\circ,\quad-90^\circ<\delta\le90^\circ .
+\]
+We write $w_j$ for $w_j(k)$; note that these numbers depend on $k$. For $k=1,2,3$ the equations are
+\[
+  P_k=(-1)^{k-1}e^{ik\Delta}R_k,\qquad P_k=w_4e^{-ik\alpha}+w_3e^{ik\alpha},\qquad R_k=w_2e^{-ik\delta}+w_1e^{ik\delta} .
+\]
+
+\emph{Lengths.} We claim that $|\cos k\alpha|\le|\cos k\delta|$ or $|\cos k\alpha|<\frac12$. We have $|P_k|^2=(w_4-w_3)^2+4w_3w_4\cos^2k\alpha\ge4w_3^2\cos^2k\alpha$ and $|R_k|\le(w_2-w_1)+2w_1|\cos k\delta|$. The last expression is at most $2w_2|\cos k\delta|$ if $|\cos k\delta|\ge\frac12$, and smaller than $w_2$ otherwise. Since $|P_k|=|R_k|$ and $w_2\le w_3$, the claim follows.
+
+\emph{Directions.} Let $w\ge w'>0$ and $\cos\psi\ne0$, and let $c$ be the multiple of $180^\circ$ which is nearest to $\psi$. Then the number $we^{-i\psi}+w'e^{i\psi}=2w'\cos\psi+(w-w')e^{-i\psi}$ is not zero and has the argument $-\sigma$ with some $\sigma$ between $c$ and $\psi$, and $\sigma\ne\psi$ if $\psi\ne c$. Indeed, it is a combination of $e^{-ic}=\pm1$ with a positive coefficient and of $e^{-i\psi}$ with a nonnegative coefficient.
+
+(a) \emph{Let $\alpha=90^\circ$.} Then $z_4=-i$ and $z_3=i$, and for $k=2$ we have $w_3+w_4=w_2z_2^{\,2}+w_1z_1^{\,2}$. As $w_1+w_2\le w_3+w_4$, this implies $z_1^{\,2}=z_2^{\,2}=1$. The real part of the equation with $k=1$ gives $z_1=-z_2$, and we have a square.
+
+(b) \emph{Let $\alpha=|\delta|=45^\circ$.} For $k=1$ we have $|P_1|^2=w_3^2+w_4^2$ and $|R_1|^2=w_1^2+w_2^2$. Hence the weights $w_j$ are equal, $P_1=R_1>0$ and $e^{i\Delta}=1$, and we have a square.
+
+(c) \emph{Let $\alpha\le45^\circ$, but not $\alpha=|\delta|=45^\circ$.} For $k=1$ the first observation gives $|\delta|\le\alpha$, hence $|\delta|<45^\circ$. By the second observation $\Delta\equiv\tau-\sigma\pmod{360^\circ}$ with $\sigma\in[0,\alpha]$ and $\tau$ between $0$ and $\delta$. For $k=2$ the number $R_2$ is not zero and has the argument $-\tau'$ with $\tau'$ between $0$ and $2\delta$; so $P_2\ne0$, and $P_2$ has the argument $-\sigma'$ with $\sigma'\in[0,2\alpha]$, also if $\alpha=45^\circ$. The equation yields $(2\sigma-\sigma')+(\tau'-2\tau)\equiv180^\circ\pmod{360^\circ}$.
+But $|2\sigma-\sigma'|\le2\alpha\le90^\circ$ and $|\tau'-2\tau|\le2|\delta|<90^\circ$, a contradiction.
+
+In the remaining cases $45^\circ<\alpha<90^\circ$, and we put $\alpha'=90^\circ-\alpha\in(0^\circ,45^\circ)$.
+
+(d) \emph{Let $45^\circ<\alpha<90^\circ$ and $|\delta|\le45^\circ$.} First we show $|\delta|\le30^\circ$. If $\alpha'\le30^\circ$, then $|\cos2\alpha|=\cos2\alpha'\ge\frac12$, so $\cos2\alpha'\le\cos2\delta$ and $|\delta|\le\alpha'$. If $\alpha'>30^\circ$, then $|\cos3\alpha|=\sin3\alpha'>\frac1{\sqrt2}$, so $|\cos3\delta|>\frac1{\sqrt2}$, and $3|\delta|\le135^\circ$ implies $3|\delta|<45^\circ$.
+Next, the second observation with $k=1$ gives $\Delta\equiv\tau-\sigma\pmod{360^\circ}$ with $\sigma\in[0,\alpha)$ and $\tau$ between $0$ and $\delta$. For $k=2$ the arguments of $P_2$ and $R_2$ are $-180^\circ+2\rho$ with $\rho\in[0,\alpha')$ and $-2\tau'$ with $\tau'$ between $0$ and $\delta$; hence $\Delta\equiv\rho+\tau'\pmod{180^\circ}$. The number $(\tau-\sigma)-(\rho+\tau')$ is a multiple of $180^\circ$ which is larger than $-120^\circ$ and at most $30^\circ$, so it is $0$.
+Therefore we may assume that $\Delta=\tau-\sigma=\rho+\tau'$, and then $\Delta$ lies between $0$ and $\delta$. Now let $k=3$. As $|3\Delta|\le90^\circ$, $|3(\Delta-\delta)|\le90^\circ$ and $\cos3\delta\ge0$, the real part of $e^{3i\Delta}R_3=2w_1\cos(3\delta)e^{3i\Delta}+(w_2-w_1)e^{3i(\Delta-\delta)}$ is nonnegative. But the real part of $P_3$ is $(w_3+w_4)\cos3\alpha=-(w_3+w_4)\sin3\alpha'<0$, a contradiction.
+
+(e) \emph{Let $45^\circ<\alpha<90^\circ$ and $|\delta|>45^\circ$.} Then we can write $z_1=ue^{i\eta}$, $z_2=-ue^{-i\eta}$ with $u=e^{i\phi}$ and $|\eta|<45^\circ$, and we have $z_3=ie^{-i\alpha'}$, $z_4=-ie^{i\alpha'}$. For $k=2$ the equation is $w_4e^{2i\alpha'}+w_3e^{-2i\alpha'}=e^{2i\phi}(w_2e^{-2i\eta}+w_1e^{2i\eta})$. By the second observation $\phi\equiv\rho+\tau\pmod{180^\circ}$, where $\rho\in[0,\alpha')$, and $\tau$ lies between $0$ and $\eta$ with $\tau\ne\eta$ if $\eta\ne0$. For $k=1$ the equation is
+\[
+  (w_4+w_3)\sin\alpha'-i(w_4-w_3)\cos\alpha'=u\bigl[(w_2-w_1)\cos\eta-i(w_2+w_1)\sin\eta\bigr],
+\]
+and the left-hand side has an argument in $(-90^\circ+\alpha',0^\circ]$.
+
+If $\eta<0$, then the bracket has an argument in $(|\eta|,90^\circ]$. So modulo $360^\circ$ we have $\phi\in(-180^\circ+\alpha',-|\eta|)$, whereas $\phi\in(-|\eta|,\alpha')$ modulo $180^\circ$, a contradiction. If $\eta=0$, then the bracket is $w_2-w_1$, which must be positive. So $\phi\in(-90^\circ+\alpha',0^\circ]$ modulo $360^\circ$ and $\phi\in[0^\circ,\alpha')$ modulo $180^\circ$; this gives $\phi=0^\circ$, $z_1=1$ and $z_2=-1$. Then for $k=3$ the real part of $\sum_jw_jz_j^{\,3}$ is $-(w_3+w_4)\sin3\alpha'-(w_2-w_1)<0$, a contradiction.
+
+Finally let $\eta>0$. Then the bracket has an argument in $[-90^\circ,-\eta)$, so $\phi\in(-90^\circ+\alpha'+\eta,90^\circ]$ modulo $360^\circ$, and $\phi\equiv\rho+\tau\in[0^\circ,\alpha'+\eta)$ modulo $180^\circ$. Since $\alpha'+\eta<90^\circ$, we may assume $0^\circ\le\phi<\alpha'+\eta$. For $k=3$ the equation can be written as
+\[
+  (w_4+w_3)\sin3\alpha'-i(w_4-w_3)\cos3\alpha'=iu^3\bigl[(w_2+w_1)\sin3\eta+i(w_2-w_1)\cos3\eta\bigr],
+\]
+where $\sin3\alpha'>0$ and $\sin3\eta>0$. The left-hand side has the argument $-\lambda$ and the bracket has the argument $\lambda'$, where $\lambda$ lies between $0^\circ$ and $90^\circ-3\alpha'$ and $\lambda'$ between $0^\circ$ and $90^\circ-3\eta$. So $90^\circ+3\phi+\lambda+\lambda'\equiv0\pmod{360^\circ}$. But $\lambda,\lambda'>-45^\circ$ and $\phi\ge0^\circ$, so this number is positive; and since $3\phi<3\alpha'+3\eta$, it is smaller than $90^\circ+\max(3\alpha',90^\circ)+\max(3\eta,90^\circ)<360^\circ$. This is a contradiction.
+\end{proof}
+
+\begin{remark}[Counting for $n=3$]\label{rem:three}
+For $n=3$ and $H\ge-1$ the solutions can also be found by counting. Let $s=H+1\ge0$ and $\rho>0$. Up to constant factors, $E_2$ is $\sum_jx_j^{\,2}$ and $E_1$ is $\sum_jx_j(s+|x_j|^2)$. The zeros of $E_2$ of norm $\rho$ are the vectors $x=\frac\rho{\sqrt2}(\mathsf u+i\mathsf v)$ with orthonormal $\mathsf u,\mathsf v\in\RR^3$. Modulo rotation they correspond to the points $\mathsf n=\mathsf u\times\mathsf v$ of the sphere $S^2$, and $|x_j|^2=\frac{\rho^2}2(1-\mathsf n_j^2)$. So $E_1(x)=0$ if and only if the vector $Y$ with the components $Y_j=s+\frac{\rho^2}2(1-\mathsf n_j^2)$ is a multiple $\kappa\mathsf n$ of $\mathsf n$,
+that is, if and only if $\mathsf n$ is a critical point of the function $\Phi(\mathsf n)=\sum_j\bigl((s+\frac{\rho^2}2)\mathsf n_j-\frac{\rho^2}6\mathsf n_j^3\bigr)$ on $S^2$. At a critical point all $Y_j$ are positive: they are nonnegative, and $Y_j=0$ would imply $\mathsf n_j=\pm1$, so that the other two components of $Y$ would be positive and those of $\mathsf n$ zero. So all $\mathsf n_j$ are different from $0$ and have the sign of $\kappa$. The Hessian of $\Phi|_{S^2}$ at $\mathsf n$ is the restriction of the quadratic form $-\sum_j(\rho^2\mathsf n_j+\kappa)t_j^2$ to $\mathsf n^\perp$, and hence it is definite.
+Thus all critical points are nondegenerate of index $+1$, and by the theorem of Poincar\'e and Hopf there are exactly $\chi(S^2)=2=(3-1)!$ of them. Since $\pm\frac1{\sqrt3}(1,1,1)$ are critical points, there are no others; they correspond to the two labelled equilateral triangles.
+
+For $H<-1$ the same description shows that there are solutions of norm $\rho$ which are not equilateral triangles if and only if $\frac{16-4\sqrt2}7\le\frac{\rho^2}{-1-H}\le\frac{16+4\sqrt2}7$. Indeed, the components of $\mathsf n$ are then roots of the quadratic equation $s+\frac{\rho^2}2(1-t^2)=\kappa t$, and up to the order $\mathsf n=(a,a,b)$ with $a\ne b$, $2a^2+b^2=1$ and $ab=-1-2s/\rho^2$; and under the condition $2a^2+b^2=1$ the product $ab$ takes exactly the values in $[-\frac1{2\sqrt2},\frac1{2\sqrt2}]$, each of them also with $a\ne b$.
+\end{remark}

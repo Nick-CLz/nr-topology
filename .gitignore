@@ -5,3 +5,4 @@ __pycache__/
 *.log.tex
 *.out
 *.synctex.gz
+code/attempts/degree-bound/pool/

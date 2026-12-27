@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""R10-new-claims, part 5: the compact family Psi(a; beta, s), (beta, s) in [0,1]^2, of Section 9.7
+"""R10-new-claims, part 5: the compact family Psi(a; beta, s), (beta, s) in [0,1]^2, of Section 9.6
 (Lemma lem:square2, Theorem thm:topneg (i), Theorem thm:topology (i)-(iii), Proposition prop:square).
 
 usage:  python3 R10-new-claims_5_search_square.py n [B]          (n = 3, 4, 5, 6)
