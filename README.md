@@ -226,3 +226,13 @@ python3 code/check_proof.py refined
 ```bash
 python3 code/check_proof.py degrees
 ```
+
+## Author and licence
+
+Author of the paper: Nitipon Chattrakul. The proofs, the programs and the texts were made by an AI system (Claude, by Anthropic) at
+the author's request; the last section of the paper describes how.
+
+- Programs, Lean files and everything that is not named below: Apache License 2.0 (`LICENSE`).
+- Texts (`paper/`, `notes/`, `referee/` and the README files): CC BY 4.0 (`paper/LICENSE.md`).
+- Not covered by these licences: `reference/` (documents of an earlier project) and the parts of KaTeX in the reading copy, which
+  have their own licences (`paper/THIRD-PARTY-NOTICES.md`).

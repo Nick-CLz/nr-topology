@@ -195,3 +195,6 @@ statement depends. Two AI runs compared the 19 statements that the first table h
 and derived the wording of the paper from them in Lean files of their own (`referee/V1-literal-1.md`, `referee/V2-literal-2.md`).
 The three statements added afterwards (`theorem_1_3_i_section`, `theorem_1_3_i_zeros`, `theorem_1_5_i_index`) and the extended
 `lemma_2_1_positive` were compared with the paper by a third run, by reading only (`referee/V3-notes.md`).
+
+The Lean files in this folder are available under the Apache License 2.0 (`LICENSE` in the main folder), the licence of Lean and
+Mathlib.
