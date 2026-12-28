@@ -391,8 +391,8 @@ in `referee/`, the readers' own test files in `code/referee/`): the file `Litera
    copy `paper/main.pdf` was made that way.
 4. Possible improvements: explicit constants in Theorems 1.3 and 1.5; the question of Proposition 8.5 for 11 ≤ n ≤ 44.
 5. The owner asked to move the session to the cloud environment. The app's automatic permission mode blocked that action; it
-   needs the owner's approval. The repository itself is on GitHub (private); on 28 December the owner asked to push the finished
-   state there.
+   needs the owner's approval. The repository itself is on GitHub; on 28 December the owner asked to push the finished
+   state there and then to make the repository public.
 
 ## 9. Rules for anyone who continues
 

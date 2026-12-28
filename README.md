@@ -95,8 +95,8 @@ Independent AI runs examined the text (details and honest labels in `notes/STATU
 argument for negative shifts, referee rounds on the paper itself, checkers of Theorem 1.6 and Proposition 8.5, and thirteen on
 the shorter proofs, the whole paper, the Lean statements, the notes and the last changes; two of
 them (A7 and R13) found the earlier proofs listed above. **No human expert has checked anything here**, neither the paper nor the
-statements in the Lean files; the LaTeX file has never been compiled with TeX, and nothing has been submitted or published. Treat
-it as an unrefereed manuscript.
+statements in the Lean files; the LaTeX file has never been compiled with TeX, and the paper has not been submitted anywhere; it is
+available only in this repository. Treat it as an unrefereed manuscript.
 
 ## The proof in five lines
 
@@ -127,7 +127,7 @@ equation, and a look at the minimum of the polynomials of step 5.
 | Path | Content |
 |------|---------|
 | `paper/main.tex` | the paper (LaTeX, amsart) — reference version |
-| `paper/main.pdf`, `paper/main.html` | reading copy, typeset without TeX by `code/make_pdf.sh` |
+| `paper/main.pdf`, `paper/main.html` | reading copy, typeset without TeX by `code/make_pdf.sh`; it contains parts of KaTeX, see `paper/THIRD-PARTY-NOTICES.md` |
 | `paper/superseded/` | the earlier draft with partial results (before the proof was found); the draft of Theorem 1.6 that round L checked |
 | `lean/` | proofs of most of the results in Lean 4; start with `lean/README.md` |
 | `code/check_proof.py`, `code/run_all_checks.sh` | checks of the displayed identities (directly or through their consequences) and of the main inequalities of the paper; logs in `logs/check_proof/` |
